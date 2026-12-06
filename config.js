@@ -41,7 +41,6 @@ window.SITE_CONFIG = {
     primaryCta: "get in touch",
     secondaryCta: "see my work"
   },
-
   // 4. about (minimal, real, zero jargon)
   about: {
     enabled: true,
