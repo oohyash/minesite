@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
   identity: {
     brandMark: "yash.",
     fullName: "Yash Nahata",
-    roleLine: "cse student & builder",
+    roleLine: "build & ship",
     location: "pune, india",
     timezone: "Asia/Kolkata",
     availabilityText: "open for work",
