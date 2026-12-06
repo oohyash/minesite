@@ -37,7 +37,6 @@ window.SITE_CONFIG = {
   // 3. hero
   hero: {
     headline: "hey, i'm yash.",
-    subtext: "cse student",
     primaryCta: "get in touch",
     secondaryCta: "see my work"
   },
