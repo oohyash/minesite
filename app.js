@@ -97,14 +97,24 @@
     }
   }
 
+  function getWhatsAppDigits() {
+    const rawWa = (cfg.contact && cfg.contact.whatsappNumber) || "";
+    const waDigits = rawWa.replace(/\D/g, "");
+    if (!/X/i.test(rawWa) && waDigits.length >= 10) return waDigits;
+
+    const rawPhone = (cfg.contact && cfg.contact.phoneDisplay) || "";
+    const phoneDigits = rawPhone.replace(/\D/g, "");
+    if (phoneDigits.length >= 10) return phoneDigits;
+
+    return "";
+  }
+
   function isPlaceholderWhatsApp() {
-    const num = (cfg.contact && cfg.contact.whatsappNumber) || "";
-    return !num || /X/i.test(num) || num.replace(/\D/g, "").length < 8;
+    return getWhatsAppDigits().length < 10;
   }
 
   function buildWhatsAppUrl(messageText) {
-    const raw = ((cfg.contact && cfg.contact.whatsappNumber) || "").replace(/\D/g, "");
-    const target = raw || "910000000000";
+    const target = getWhatsAppDigits() || "910000000000";
     return `https://wa.me/${target}?text=${encodeURIComponent(messageText)}`;
   }
 
