@@ -37,6 +37,7 @@ window.SITE_CONFIG = {
   // 3. hero
   hero: {
     headline: "hey, i'm yash.",
+    subtext: "i'm yash nahata — a CSE student who likes building fast websites for businesses , tinkering with ai automations, and designing clean interfaces.when i'm not coding, i'm usually reading a novel 📚 or playing the flute 🪈.",
     primaryCta: "get in touch",
     secondaryCta: "see my work"
   },
@@ -47,8 +48,6 @@ window.SITE_CONFIG = {
     title: "about",
     caption: "yash nahata · pune",
     paragraphs: [
-      "i'm yash nahata — a CSE student who likes building fast websites for businesses , tinkering with ai automations, and designing clean interfaces.",
-      "when i'm not coding, i'm usually reading a novel 📚 or playing the flute 🪈."
     ],
     focusLabel: "things i actually work with",
     focus: [
