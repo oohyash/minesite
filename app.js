@@ -507,7 +507,7 @@
       .join("");
   }
 
-  /* ---------- 5. Decluttered What I Do + Services Modal + Niches Modal ---------- */
+  /* ---------- 5. Decluttered What I Do + Visual Skills Demo Studio + Modals ---------- */
   function hydrateWhatIDo() {
     const sec = $("what-i-do");
     const data = cfg.whatIDo;
@@ -524,70 +524,286 @@
 
     $("skills-compact-list").innerHTML = visibleItems
       .map(
-        (item) => `
-      <button type="button" class="skill-row-btn" data-open-services="1">
+        (item, idx) => `
+      <button type="button" class="skill-row-btn" data-open-skill-idx="${idx}">
         <span class="skill-row-idx">${escapeHtml(item.index || "")}</span>
         <span class="skill-row-swatch" style="background:${escapeHtml(item.colorHex || "#E05A47")}" aria-hidden="true"></span>
         <span class="skill-row-main">
           <span class="skill-row-title">${escapeHtml(item.title)}</span>
           <span class="skill-row-short">${escapeHtml(item.short || "")}</span>
         </span>
-        <span class="skill-row-cue">view -&gt;</span>
+        <span class="skill-row-cue">demo -&gt;</span>
       </button>`
       )
       .join("");
 
-    initServicesModal(data, visibleItems);
+    initServicesDemoStudio(data, visibleItems);
     initNichesModal();
   }
 
-  function initServicesModal(data, items) {
+  function initServicesDemoStudio(data, items) {
     const modal = $("services-modal");
     $("services-modal-title").textContent = data.modalTitle || "what i do";
     $("services-modal-sub").textContent = data.modalSubtitle || "";
 
-    const renderGrid = () => {
-      $("services-modal-grid").innerHTML = items
-        .map(
-          (item) => `
-        <article class="service-modal-card">
-          <span class="pixel-cross tl" aria-hidden="true"></span>
-          <span class="pixel-cross br" aria-hidden="true"></span>
-          <div class="service-art">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy" decoding="async">
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-            <span class="service-idx">${escapeHtml(item.index || "")}</span>
-          </div>
-          <h4 class="service-title">${escapeHtml(item.title)}</h4>
-          <p class="service-summary">${escapeHtml(item.summary)}</p>
-          <button type="button" class="service-enquire" data-enquiry-id="${escapeHtml(item.enquiryTypeId || "general")}">
-            <span>enquire about this</span>
-            <span aria-hidden="true">-&gt;</span>
-          </button>
-        </article>`
-        )
-        .join("");
+    let activeIdx = 0;
 
-      $("services-modal-grid").querySelectorAll(".service-enquire").forEach((btn) => {
+    const renderDemoStage = (skill) => {
+      const stage = $("demo-stage");
+      const id = skill.id;
+
+      if (id === "websites") {
+        stage.innerHTML = `
+          <div class="demo-bar">
+            <span class="mono-meta">live responsive layout preview</span>
+            <div class="filter-bar">
+              <button type="button" class="filter-btn active" data-wire-mode="desktop">laptop view</button>
+              <button type="button" class="filter-btn" data-wire-mode="mobile">phone view</button>
+            </div>
+          </div>
+          <div class="demo-frame-wrap">
+            <div class="demo-browser" id="demo-wire-browser">
+              <div class="demo-browser-top">
+                <div class="demo-dots"><i></i><i></i><i></i></div>
+                <span class="mono-meta">yourbusiness.in</span>
+                <span class="pixel-tag pixel-tag-emerald">0.4s load</span>
+              </div>
+              <div class="demo-wire-body">
+                <div class="demo-wire-hero">
+                  <div>
+                    <strong style="display:block;font-size:0.98rem;">Your Brand Studio</strong>
+                    <span style="font-size:0.78rem;color:var(--ink-2);">Clear headline · Photos · Direct WhatsApp</span>
+                  </div>
+                  <span class="pixel-tag pixel-tag-coral">whatsapp ↗</span>
+                </div>
+                <div class="demo-wire-grid">
+                  <div class="demo-wire-card"><b>01 · Gallery</b><span>High-speed WebP shots</span></div>
+                  <div class="demo-wire-card"><b>02 · Services</b><span>Clean readable menu</span></div>
+                  <div class="demo-wire-card"><b>03 · Google Map</b><span>1-tap directions</span></div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        stage.querySelectorAll("[data-wire-mode]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const isMob = b.getAttribute("data-wire-mode") === "mobile";
+            $("demo-wire-browser").classList.toggle("is-mobile", isMob);
+            stage.querySelectorAll("[data-wire-mode]").forEach((x) => x.classList.toggle("active", x === b));
+          });
+        });
+        return;
+      }
+
+      if (id === "web-ai-bot") {
+        const qaMap = {
+          pricing: { q: "Do you have bridal or ceramic packages?", a: "Yes! We have 3 options starting with a basic wash up to 9H ceramic & PPF. Want me to send the full rate card on WhatsApp?" },
+          book: { q: "Can I book a slot for tomorrow 4 PM?", a: "Sure — tomorrow 4:00 PM is open. Tap below and your booking note goes straight to the owner on WhatsApp." },
+          location: { q: "Where is your studio located?", a: "Near Rajgurav Colony, Talegaon Dabhade — open 9:30 AM to 8:30 PM. Free pickup & drop available!" }
+        };
+        stage.innerHTML = `
+          <div class="demo-bot-shell">
+            <div class="demo-bot-prompts">
+              <span class="mono-label" style="margin-bottom:4px;">tap a visitor question</span>
+              <button type="button" class="quick-chip" data-bot-q="pricing">💬 Packages &amp; rates?</button>
+              <button type="button" class="quick-chip" data-bot-q="book">📅 Book a slot tomorrow</button>
+              <button type="button" class="quick-chip" data-bot-q="location">📍 Timing &amp; location?</button>
+            </div>
+            <div class="demo-chat-window">
+              <div class="demo-chat-head">
+                <span>● Site AI Assistant</span>
+                <span>24×7 active</span>
+              </div>
+              <div class="demo-chat-log" id="demo-chat-log">
+                <div class="chat-msg bot">Hey! Ask me anything about services, timings, or bookings.</div>
+              </div>
+            </div>
+          </div>`;
+        stage.querySelectorAll("[data-bot-q]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = qaMap[btn.getAttribute("data-bot-q")];
+            const log = $("demo-chat-log");
+            log.innerHTML = `<div class="chat-msg user">${escapeHtml(item.q)}</div><div class="chat-msg bot" id="bot-typing">...</div>`;
+            setTimeout(() => {
+              const tEl = $("bot-typing");
+              if (tEl) tEl.textContent = item.a;
+              log.scrollTop = log.scrollHeight;
+            }, 260);
+          });
+        });
+        return;
+      }
+
+      if (id === "ai-automations") {
+        stage.innerHTML = `
+          <div class="demo-flow-board">
+            <div class="demo-bar" style="margin-bottom:0;">
+              <span class="mono-meta">n8n workflow simulation</span>
+              <button type="button" class="btn btn-ink" id="run-flow-btn" style="padding:6px 14px;font-size:0.78rem;">▶ run demo</button>
+            </div>
+            <div class="flow-nodes">
+              <div class="flow-node" data-step="0"><strong>1. Form / WA</strong><span>new lead arrives</span></div>
+              <div class="flow-arrow">-&gt;</div>
+              <div class="flow-node" data-step="1"><strong>2. AI Filter</strong><span>reads intent &amp; lang</span></div>
+              <div class="flow-arrow">-&gt;</div>
+              <div class="flow-node" data-step="2"><strong>3. Google Sheet</strong><span>logs row auto</span></div>
+              <div class="flow-arrow">-&gt;</div>
+              <div class="flow-node" data-step="3"><strong>4. Instant Alert</strong><span>pings your phone</span></div>
+            </div>
+          </div>`;
+        let flowTimers = [];
+        $("run-flow-btn").addEventListener("click", () => {
+          flowTimers.forEach(clearTimeout);
+          flowTimers = [];
+          const nodes = stage.querySelectorAll(".flow-node");
+          nodes.forEach((n) => n.classList.remove("is-active"));
+          nodes.forEach((node, i) => {
+            flowTimers.push(setTimeout(() => node.classList.add("is-active"), i * 320));
+          });
+        });
+        return;
+      }
+
+      if (id === "creative-packaging") {
+        const themes = {
+          sage: { name: "Sage Kraft", boxBg: "#3D5A4C", boxFg: "#FBF7EE", sealBg: "#E05A47" },
+          gold: { name: "Obsidian Gold", boxBg: "#181920", boxFg: "#F4D06F", sealBg: "#E09F24" },
+          coral: { name: "Terracotta Pop", boxBg: "#E05A47", boxFg: "#FFFDF9", sealBg: "#2E5CE6" }
+        };
+        stage.innerHTML = `
+          <div class="demo-pack-wrap">
+            <div class="pack-stage">
+              <div class="pack-box-mock" id="pack-box-mock" style="background:${themes.sage.boxBg};color:${themes.sage.boxFg};">
+                <span class="pixel-micro" style="border-color:currentColor;color:currentColor;">BOX SLEEVE</span>
+                <strong style="font-size:0.9rem;line-height:1.2;">CRAFT<br>EDITION</strong>
+                <span style="font-family:var(--font-mono);font-size:0.62rem;">100% custom</span>
+              </div>
+              <div class="pack-tag-mock">
+                <span style="width:8px;height:8px;border-radius:50%;border:1px solid var(--ink);"></span>
+                <span style="font-family:var(--font-mono);font-size:0.62rem;text-align:center;">QR + TAG</span>
+                <span class="pack-seal" id="pack-seal-mock" style="background:${themes.sage.sealBg};"></span>
+              </div>
+            </div>
+            <div class="demo-bot-prompts">
+              <span class="mono-label" style="margin-bottom:4px;">switch finish &amp; palette</span>
+              <button type="button" class="quick-chip" data-pack="sage">🌿 Sage Kraft</button>
+              <button type="button" class="quick-chip" data-pack="gold">✨ Obsidian Gold</button>
+              <button type="button" class="quick-chip" data-pack="coral">🎨 Terracotta Pop</button>
+            </div>
+          </div>`;
+        stage.querySelectorAll("[data-pack]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const t = themes[btn.getAttribute("data-pack")];
+            $("pack-box-mock").style.background = t.boxBg;
+            $("pack-box-mock").style.color = t.boxFg;
+            $("pack-seal-mock").style.background = t.sealBg;
+          });
+        });
+        return;
+      }
+
+      // 05: gbp-seo
+      stage.innerHTML = `
+        <div class="demo-bar">
+          <span class="mono-meta">google maps &amp; local search</span>
+          <div class="filter-bar">
+            <button type="button" class="filter-btn" data-gbp="before">before</button>
+            <button type="button" class="filter-btn active" data-gbp="after">after setup ✓</button>
+          </div>
+        </div>
+        <div class="gbp-card" id="gbp-card-preview"></div>`;
+
+      const renderGbp = (mode) => {
+        const card = $("gbp-card-preview");
+        if (mode === "before") {
+          card.innerHTML = `
+            <div class="gbp-head">
+              <div>
+                <strong style="font-size:1rem;">Unclaimed Shop Listing</strong>
+                <div class="mono-meta" style="margin-top:3px;">No website · Missing categories · No photos</div>
+              </div>
+              <span class="pixel-tag">page 3</span>
+            </div>
+            <div class="gbp-bars">
+              <div class="gbp-stat"><strong>Low</strong><span>Map Views</span></div>
+              <div class="gbp-stat"><strong>0</strong><span>Website Clicks</span></div>
+              <div class="gbp-stat"><strong>Missed</strong><span>Direct Calls</span></div>
+            </div>`;
+        } else {
+          card.innerHTML = `
+            <div class="gbp-head">
+              <div>
+                <strong style="font-size:1.05rem;">Your Business Studio · Pune</strong>
+                <div class="gbp-stars">★★★★★ 4.9 <span class="mono-meta">(120+ reviews) · Open now</span></div>
+              </div>
+              <span class="pixel-tag pixel-tag-emerald">#1 map pack</span>
+            </div>
+            <div class="gbp-pills">
+              <span class="pixel-tag pixel-tag-cobalt">website ↗</span>
+              <span class="pixel-tag pixel-tag-emerald">call now</span>
+              <span class="pixel-tag">directions 📍</span>
+            </div>
+            <div class="gbp-bars">
+              <div class="gbp-stat"><strong>+3x</strong><span>Map Discovery</span></div>
+              <div class="gbp-stat"><strong>Verified</strong><span>Categories &amp; Photos</span></div>
+              <div class="gbp-stat"><strong>Direct</strong><span>Calls &amp; WhatsApp</span></div>
+            </div>`;
+        }
+      };
+
+      renderGbp("after");
+      stage.querySelectorAll("[data-gbp]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const typeId = btn.getAttribute("data-enquiry-id") || "website";
-          closeModal(modal);
-          openEnquiryModal(state.lang, typeId);
+          renderGbp(btn.getAttribute("data-gbp"));
+          stage.querySelectorAll("[data-gbp]").forEach((x) => x.classList.toggle("active", x === btn));
         });
       });
     };
 
-    const openServicesModal = () => {
-      renderGrid();
+    const renderDemoStudio = () => {
+      const skill = items[activeIdx] || items[0];
+      $("demo-tabs").innerHTML = items
+        .map(
+          (item, i) => `
+        <button type="button" class="demo-tab-btn ${i === activeIdx ? "active" : ""}" data-demo-tab="${i}" role="tab" aria-selected="${i === activeIdx}">
+          <span class="demo-tab-dot" style="background:${escapeHtml(item.colorHex || "#E05A47")}"></span>
+          <span>${escapeHtml(item.index)} · ${escapeHtml(item.title)}</span>
+        </button>`
+        )
+        .join("");
+
+      $("demo-tabs").querySelectorAll("[data-demo-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeIdx = Number(btn.getAttribute("data-demo-tab"));
+          renderDemoStudio();
+        });
+      });
+
+      $("demo-footer-art").src = skill.image;
+      $("demo-footer-art").alt = skill.imageAlt || skill.title;
+      $("demo-footer-title").textContent = skill.title;
+      $("demo-footer-summary").textContent = skill.summary;
+
+      $("demo-enquire-btn").onclick = () => {
+        closeModal(modal);
+        openEnquiryModal(state.lang, skill.enquiryTypeId || "website");
+      };
+
+      renderDemoStage(skill);
+    };
+
+    const openServicesModal = (startIdx = 0) => {
+      activeIdx = Math.max(0, Math.min(items.length - 1, startIdx));
+      renderDemoStudio();
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       $("services-close").focus();
     };
 
-    $("open-services-btn").addEventListener("click", openServicesModal);
-    $("skills-compact-list").querySelectorAll("[data-open-services]").forEach((btn) => {
-      btn.addEventListener("click", openServicesModal);
+    $("open-services-btn").addEventListener("click", () => openServicesModal(0));
+    $("skills-compact-list").querySelectorAll("[data-open-skill-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openServicesModal(Number(btn.getAttribute("data-open-skill-idx")) || 0);
+      });
     });
     $("services-close").addEventListener("click", () => closeModal(modal));
     $("services-backdrop").addEventListener("click", () => closeModal(modal));
@@ -599,8 +815,7 @@
   function closeModal(modalEl) {
     if (!modalEl || modalEl.hidden) return;
     modalEl.hidden = true;
-    // Restore scroll only if no other modal is open
-    const anyOpen = ["services-modal", "niches-modal", "enquiry-modal", "customer-lightbox"]
+    const anyOpen = ["services-modal", "why-website-modal", "niches-modal", "enquiry-modal", "customer-lightbox"]
       .some((id) => $(id) && !$(id).hidden);
     if (!anyOpen) document.body.style.overflow = "";
   }
@@ -614,8 +829,11 @@
       return;
     }
 
-    $("niches-trigger-btn").textContent = niches.triggerBtn || "explore 12 business categories";
-    $("niches-modal-title").textContent = niches.title || "who i build for";
+    if ($("niches-card-tag")) $("niches-card-tag").textContent = niches.cardTag || "12 business types";
+    if ($("niches-card-title")) $("niches-card-title").textContent = niches.title || "industries i build for";
+    if ($("niches-card-summary")) $("niches-card-summary").textContent = niches.cardSummary || "";
+    $("niches-trigger-btn").textContent = niches.triggerBtn || "browse all 12";
+    $("niches-modal-title").textContent = niches.title || "industries i build for";
     $("niches-modal-sub").textContent = niches.subtitle || "";
 
     const renderGrid = () => {
@@ -830,29 +1048,52 @@
   }
 
   function hydrateWhyWebsite() {
-    const sec = $("why-website");
+    const triggerBtn = $("open-why-website-btn");
+    const modal = $("why-website-modal");
     const data = cfg.whyWebsite;
     if (!data || data.enabled === false || !data.items || data.items.length === 0) {
-      if (sec) sec.hidden = true;
+      if (triggerBtn) triggerBtn.hidden = true;
       return;
     }
 
-    $("why-web-title").textContent = data.title || "why your business needs a website";
-    $("why-web-subtitle").textContent = data.subtitle || "";
+    if ($("why-web-card-tag")) $("why-web-card-tag").textContent = data.cardTag || "5 key reasons";
+    if ($("why-web-card-title")) $("why-web-card-title").textContent = data.title || "why your business needs a website";
+    if ($("why-web-card-summary")) $("why-web-card-summary").textContent = data.cardSummary || "";
+    if ($("why-web-trigger-btn")) $("why-web-trigger-btn").textContent = data.triggerBtn || "see why it matters";
+
+    $("why-web-modal-title").textContent = data.title || "why your business needs a website";
+    $("why-web-modal-sub").textContent = data.subtitle || "";
 
     $("benefits-grid").innerHTML = data.items
       .map(
         (item) => `
-      <article class="benefit-card reveal-block" data-accent="${escapeHtml(item.accent || "cobalt")}">
+      <article class="benefit-card" data-accent="${escapeHtml(item.accent || "cobalt")}">
         <div class="benefit-head">
           <div class="why-icon-box">${getBenefitPixelIcon(item.icon)}</div>
           <span class="pixel-index" style="margin-bottom:0;">${escapeHtml(item.index || "")}</span>
         </div>
-        <h3 class="why-card-title">${escapeHtml(item.title)}</h3>
+        <h4 class="why-card-title">${escapeHtml(item.title)}</h4>
         <p class="why-card-desc">${escapeHtml(item.desc)}</p>
       </article>`
       )
       .join("");
+
+    const openWhyWebModal = () => {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("why-web-close").focus();
+    };
+
+    triggerBtn.addEventListener("click", openWhyWebModal);
+    $("why-web-close").addEventListener("click", () => closeModal(modal));
+    $("why-web-backdrop").addEventListener("click", () => closeModal(modal));
+    $("why-web-enquire-btn").addEventListener("click", () => {
+      closeModal(modal);
+      openEnquiryModal(state.lang, "website");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!modal.hidden && e.key === "Escape") closeModal(modal);
+    });
   }
 
   function getWhyPixelIcon(type) {
@@ -1016,13 +1257,23 @@
       dock.classList.toggle("is-playing", playing);
       document.body.classList.toggle("is-music-playing", playing);
       if (headerBtn) headerBtn.classList.toggle("is-playing", playing);
-      $("mini-play-label").textContent = playing ? "pause" : "play";
+      $("mini-play-label").textContent = playing ? "playing" : "paused";
       $("deck-play").textContent = playing ? "❚❚ pause" : "▶ play";
       if (playing) {
         setTrackAuraColors(tracks[state.trackIndex]);
       } else {
         setTrackAuraColors({ aura: DEFAULT_WAVE });
       }
+      syncDockVisibility();
+    };
+
+    const syncDockVisibility = () => {
+      const showSideTab = state.isPlaying && !state.deckOpen;
+      const showAny = state.deckOpen || state.isPlaying;
+      dock.hidden = !showAny;
+      $("music-deck").hidden = !state.deckOpen;
+      $("music-pill-toggle").hidden = !showSideTab;
+      $("music-pill-toggle").setAttribute("aria-expanded", String(state.deckOpen));
     };
 
     const renderTrackPills = () => {
@@ -1076,9 +1327,7 @@
 
     const toggleDeck = (forceOpen = null) => {
       state.deckOpen = forceOpen !== null ? forceOpen : !state.deckOpen;
-      $("music-deck").hidden = !state.deckOpen;
-      $("music-pill-toggle").hidden = state.deckOpen;
-      $("music-pill-toggle").setAttribute("aria-expanded", String(state.deckOpen));
+      syncDockVisibility();
     };
 
     const togglePlay = () => {
@@ -1138,6 +1387,15 @@
     const emailStr = contact.email || "yashnahata933@gmail.com";
     $("contact-phone-display").textContent = phoneStr;
     $("contact-email-display").textContent = emailStr;
+
+    const waStarter = (enq.types && enq.types[0] && enq.types[0].quickMessages && enq.types[0].quickMessages.en) || "Hi Yash!";
+    const waLink = $("direct-wa-link");
+    if (waLink) waLink.href = buildWhatsAppUrl(waStarter);
+
+    const emailLink = $("direct-email-link");
+    const gmailLink = $("direct-gmail-link");
+    if (emailLink) emailLink.href = `mailto:${emailStr}`;
+    if (gmailLink) gmailLink.href = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(emailStr)}`;
 
     $("copy-phone-btn").addEventListener("click", () => copyText(phoneStr));
     $("copy-email-btn").addEventListener("click", () => copyText(emailStr));

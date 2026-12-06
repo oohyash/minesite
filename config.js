@@ -112,14 +112,14 @@ window.SITE_CONFIG = {
     ]
   },
 
-  // 6. what i do (compact homepage list + detailed illustrated modal)
+  // 6. what i do (compact homepage list + visual interactive demo studio)
   whatIDo: {
     enabled: true,
     title: "what i do",
-    subtitle: "five things i actually build — click any row or explore the visual guide.",
+    subtitle: "five things i build — click any row to see a visual demo.",
     triggerBtn: "explore my 5 skills",
     modalTitle: "what i do",
-    modalSubtitle: "five focused things i build — click any card to start an enquiry.",
+    modalSubtitle: "pick any skill to test a quick visual demo — minimal text, straight to the point.",
     items: [
       {
         id: "websites",
@@ -189,11 +189,13 @@ window.SITE_CONFIG = {
     ]
   },
 
-  // 7. who i build for (opens in an interactive modal on click)
+  // 7. industries i build for (medium card below clients -> opens 12-category modal)
   whoIBuildFor: {
     enabled: true,
-    triggerBtn: "explore 12 business categories",
-    title: "who i build for",
+    cardTag: "12 business types",
+    cardSummary: "jewellery, clinics, cafes, real estate, coaching & 7 more.",
+    triggerBtn: "browse all 12",
+    title: "industries i build for",
     subtitle: "tailor-made designs for indian businesses — built to bring real calls and enquiries.",
     items: [
       { id: "jewellery", name: "Jewellery Shops", popular: true, image: "assets/niches/jewellery.webp", benefit: "Showcase gold, polki & diamond designs and get high-value buyer calls." },
@@ -333,11 +335,14 @@ window.SITE_CONFIG = {
     ]
   },
 
-  // 11. why your business needs a website
+  // 11. why your business needs a website (medium card below clients -> opens 5-reason modal)
   whyWebsite: {
     enabled: true,
+    cardTag: "5 key reasons",
+    cardSummary: "instagram & justdial get crowded fast. see what a real website changes.",
+    triggerBtn: "see why it matters",
     title: "why your business needs a website",
-    subtitle: "having only instagram or justdial is not enough. here is how a real website grows your cash flow.",
+    subtitle: "instagram & justdial get crowded fast. here is how a real website brings more calls and trust.",
     items: [
       {
         index: "01",

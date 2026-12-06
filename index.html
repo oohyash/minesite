@@ -39,7 +39,7 @@
   <!-- Crisp 3px Scroll Progress Rule -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Subtle Always-On Waving Colorful Screen Border (intensifies gently while music plays) -->
+  <!-- Subtle Always-On Waving Colorful Screen Border -->
   <div class="screen-wave-border" id="screen-wave-border" aria-hidden="true"></div>
 
   <!-- Minimal Unhurried Type Reveal Curtain (~2.0s, once per session) -->
@@ -75,10 +75,14 @@
           <span class="theme-label" id="theme-label">paper</span>
         </button>
 
-        <button type="button" class="header-music-btn" id="header-music-btn" title="Open vinyl music player">
-          <span class="music-bars-mini" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
+        <!-- Prominent Vinyl Music Icon in Header -->
+        <button type="button" class="header-music-btn" id="header-music-btn" title="Play music" aria-label="Open music player">
+          <svg class="header-vinyl-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.5" fill="#171614" stroke="currentColor" stroke-width="1"/>
+            <circle cx="12" cy="12" r="7.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+            <circle cx="12" cy="12" r="4.2" fill="#E05A47"/>
+            <circle cx="12" cy="12" r="1.4" fill="#FFFDF9"/>
+          </svg>
           <span class="music-btn-text">music</span>
         </button>
 
@@ -146,7 +150,7 @@
       </div>
     </section>
 
-    <!-- ================= 2. ABOUT ================= -->
+    <!-- ================= 2. ABOUT (INCLUDES COLLAPSIBLE MY PROJECTS INSIDE) ================= -->
     <section class="section" id="about" data-tint="about">
       <div class="container">
         <div class="section-header">
@@ -178,10 +182,35 @@
             </div>
           </div>
         </div>
+
+        <!-- Collapsible My Projects inside About -->
+        <div class="about-projects-wrap reveal-block" id="projects">
+          <div class="projects-accordion" id="projects-accordion">
+            <button type="button" class="projects-toggle-bar" id="projects-toggle-btn" aria-expanded="false" aria-controls="projects-drawer">
+              <div class="projects-toggle-left">
+                <div class="projects-toggle-meta">
+                  <span class="pixel-tag pixel-tag-cobalt">personal builds</span>
+                  <span class="mono-meta" id="projects-count">1 project</span>
+                </div>
+                <h3 class="projects-toggle-title" id="projects-title">my projects</h3>
+                <p class="projects-toggle-sub" id="projects-teaser"></p>
+              </div>
+              <span class="projects-toggle-pill" id="projects-toggle-pill">
+                <span id="projects-toggle-label">expand</span>
+                <span class="projects-plus" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div class="projects-drawer" id="projects-drawer" aria-hidden="true">
+              <div class="projects-drawer-inner">
+                <div class="showcase-grid" id="projects-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ================= 3. WHAT I DO (DECLUTTERED COMPACT INDEX + MODAL TRIGGERS) ================= -->
+    <!-- ================= 3. WHAT I DO (COMPACT INDEX -> VISUAL DEMO MODAL) ================= -->
     <section class="section" id="what-i-do" data-tint="services">
       <div class="container">
         <div class="section-header section-header-split">
@@ -199,15 +228,11 @@
             <span id="services-trigger-btn">explore my 5 skills</span>
             <span class="btn-arrow" aria-hidden="true">-&gt;</span>
           </button>
-          <button type="button" class="btn btn-paper" id="open-niches-btn">
-            <span id="niches-trigger-btn">explore 12 business categories</span>
-            <span class="btn-arrow" aria-hidden="true">-&gt;</span>
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- ================= 4. CLIENTS & REVIEW ================= -->
+    <!-- ================= 4. CLIENTS, REVIEW + 2 MEDIUM EXPLORE CARDS ================= -->
     <section class="section" id="clients" data-tint="clients">
       <div class="container">
         <div class="section-header section-header-split">
@@ -221,58 +246,53 @@
         <div class="showcase-grid" id="clients-grid"></div>
 
         <div class="reviews-wrap" id="reviews-wrap"></div>
-      </div>
-    </section>
 
-    <!-- ================= 5. MY PROJECTS (COLLAPSIBLE DROPDOWN BELOW CLIENTS) ================= -->
-    <section class="section projects-section" id="projects" data-tint="projects">
-      <div class="container">
-        <div class="projects-accordion reveal-block" id="projects-accordion">
-          <button type="button" class="projects-toggle-bar" id="projects-toggle-btn" aria-expanded="false" aria-controls="projects-drawer">
-            <div class="projects-toggle-left">
-              <div class="projects-toggle-meta">
-                <span class="pixel-index" style="margin-bottom:0;">04</span>
-                <span class="pixel-tag pixel-tag-cobalt">personal builds</span>
-                <span class="mono-meta" id="projects-count">1 project</span>
-              </div>
-              <h2 class="projects-toggle-title" id="projects-title">my projects</h2>
-              <p class="projects-toggle-sub" id="projects-teaser"></p>
+        <!-- Two Medium Click-to-Open Cards Below Clients -->
+        <div class="business-cards-grid reveal-block" id="business-cards-grid">
+          <button type="button" class="medium-action-card card-accent-coral" id="open-niches-btn">
+            <div class="medium-card-top">
+              <span class="pixel-tag pixel-tag-coral" id="niches-card-tag">12 business types</span>
+              <span class="medium-preview-dots" aria-hidden="true">
+                <i style="background:var(--marigold)"></i>
+                <i style="background:var(--coral)"></i>
+                <i style="background:var(--emerald)"></i>
+                <i style="background:var(--cobalt)"></i>
+              </span>
             </div>
-            <span class="projects-toggle-pill" id="projects-toggle-pill">
-              <span id="projects-toggle-label">expand</span>
-              <span class="projects-plus" aria-hidden="true">+</span>
+            <h3 class="medium-card-title" id="niches-card-title">industries i build for</h3>
+            <p class="medium-card-summary" id="niches-card-summary"></p>
+            <span class="medium-card-cta">
+              <span id="niches-trigger-btn">browse all 12</span>
+              <span class="btn-arrow" aria-hidden="true">-&gt;</span>
             </span>
           </button>
-          <div class="projects-drawer" id="projects-drawer" aria-hidden="true">
-            <div class="projects-drawer-inner">
-              <div class="showcase-grid" id="projects-grid"></div>
+
+          <button type="button" class="medium-action-card card-accent-cobalt" id="open-why-website-btn">
+            <div class="medium-card-top">
+              <span class="pixel-tag pixel-tag-cobalt" id="why-web-card-tag">5 key reasons</span>
+              <span class="medium-preview-dots" aria-hidden="true">
+                <i style="background:var(--cobalt)"></i>
+                <i style="background:var(--violet)"></i>
+                <i style="background:var(--emerald)"></i>
+              </span>
             </div>
-          </div>
+            <h3 class="medium-card-title" id="why-web-card-title">why your business needs a website</h3>
+            <p class="medium-card-summary" id="why-web-card-summary"></p>
+            <span class="medium-card-cta">
+              <span id="why-web-trigger-btn">see why it matters</span>
+              <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ================= 6. WHY YOUR BUSINESS NEEDS A WEBSITE ================= -->
-    <section class="section" id="why-website" data-tint="whyWebsite">
-      <div class="container">
-        <div class="section-header section-header-split">
-          <div>
-            <span class="pixel-index">05</span>
-            <h2 class="section-title" id="why-web-title">why your business needs a website</h2>
-          </div>
-          <p class="section-sub" id="why-web-subtitle"></p>
-        </div>
-
-        <div class="benefits-grid" id="benefits-grid"></div>
-      </div>
-    </section>
-
-    <!-- ================= 7. WHY WORK WITH ME ================= -->
+    <!-- ================= 5. WHY WORK WITH ME ================= -->
     <section class="section" id="why-me" data-tint="why">
       <div class="container">
         <div class="section-header section-header-split">
           <div>
-            <span class="pixel-index">06</span>
+            <span class="pixel-index">04</span>
             <h2 class="section-title" id="why-title">why work with me</h2>
           </div>
           <p class="section-sub" id="why-subtitle"></p>
@@ -282,53 +302,25 @@
       </div>
     </section>
 
-    <!-- ================= 8. REACH OUT (COMPACT + ACTION-TRIGGERED FORM MODAL) ================= -->
+    <!-- ================= 6. REACH OUT (SEND ENQUIRY FIRST, DIRECT LINES SECOND) ================= -->
     <section class="section contact-section" id="contact" data-tint="contact">
       <div class="container">
         <div class="section-header section-header-split">
           <div>
-            <span class="pixel-index">07</span>
+            <span class="pixel-index">05</span>
             <h2 class="section-title" id="contact-title">reach out</h2>
           </div>
           <p class="section-sub" id="contact-subtitle"></p>
         </div>
 
         <div class="contact-layout">
-          <div class="paper-panel">
-            <span class="mono-label">direct lines</span>
-            <div class="direct-rows">
-              <div class="direct-row">
-                <span class="direct-key">phone / whatsapp</span>
-                <div class="direct-val-group">
-                  <span class="mono-val" id="contact-phone-display">+91 00000 00000</span>
-                  <button type="button" class="mini-copy-btn" id="copy-phone-btn" aria-label="Copy phone number">copy</button>
-                </div>
-              </div>
-              <div class="direct-row">
-                <span class="direct-key">email</span>
-                <div class="direct-val-group">
-                  <span class="mono-val" id="contact-email-display">yashnahata933@gmail.com</span>
-                  <button type="button" class="mini-copy-btn" id="copy-email-btn" aria-label="Copy email">copy</button>
-                </div>
-              </div>
-              <div class="direct-row" id="socials-row" hidden>
-                <span class="direct-key">elsewhere</span>
-                <div class="socials-links" id="socials-links"></div>
-              </div>
-            </div>
-
-            <div class="quick-divider">
-              <div class="quick-head">
-                <span class="mono-label" id="quick-title">quick whatsapp enquiries</span>
-              </div>
-              <div class="quick-chips" id="quick-chips"></div>
-            </div>
-          </div>
-
+          <!-- First: Send an Enquiry Launcher -->
           <div class="paper-panel enquiry-launcher-panel" id="enquiry-launcher">
-            <span class="pixel-tag pixel-tag-emerald">EN / मराठी / हिन्दी</span>
-            <h3 class="launcher-title" id="launcher-title">send an enquiry</h3>
-            <p class="launcher-sub" id="launcher-sub">available in English, मराठी &amp; हिन्दी — formats your message ready to open in WhatsApp.</p>
+            <div>
+              <span class="pixel-tag pixel-tag-emerald">EN / मराठी / हिन्दी</span>
+              <h3 class="launcher-title" id="launcher-title">send an enquiry</h3>
+              <p class="launcher-sub" id="launcher-sub">available in English, मराठी &amp; हिन्दी — formats your message ready to open in WhatsApp.</p>
+            </div>
 
             <div class="launcher-actions">
               <button type="button" class="btn btn-ink" id="open-enquiry-btn">
@@ -344,6 +336,48 @@
                 <button type="button" class="quick-chip launch-lang-btn" data-open-lang="mr">मराठी -&gt;</button>
                 <button type="button" class="quick-chip launch-lang-btn" data-open-lang="hi">हिन्दी -&gt;</button>
               </div>
+            </div>
+          </div>
+
+          <!-- Second: Direct Lines with WhatsApp & Gmail Redirects -->
+          <div class="paper-panel direct-panel">
+            <span class="mono-label">direct lines</span>
+            <div class="direct-rows">
+              <div class="direct-row">
+                <span class="direct-key">phone / whatsapp (tap to chat)</span>
+                <div class="direct-val-group">
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="mono-val direct-action-link" id="direct-wa-link">
+                    <span id="contact-phone-display">+91 00000 00000</span>
+                    <span class="pixel-micro direct-badge-wa">whatsapp ↗</span>
+                  </a>
+                  <button type="button" class="mini-copy-btn" id="copy-phone-btn" aria-label="Copy phone number">copy</button>
+                </div>
+              </div>
+
+              <div class="direct-row">
+                <span class="direct-key">email / gmail (tap to write)</span>
+                <div class="direct-val-group">
+                  <div class="direct-email-links">
+                    <a href="mailto:yashnahata933@gmail.com" class="mono-val direct-action-link" id="direct-email-link">
+                      <span id="contact-email-display">yashnahata933@gmail.com</span>
+                    </a>
+                    <a href="https://mail.google.com/mail/?view=cm&to=yashnahata933@gmail.com" target="_blank" rel="noopener noreferrer" class="pixel-micro direct-gmail-pill" id="direct-gmail-link" title="Compose in Gmail">gmail ↗</a>
+                  </div>
+                  <button type="button" class="mini-copy-btn" id="copy-email-btn" aria-label="Copy email">copy</button>
+                </div>
+              </div>
+
+              <div class="direct-row" id="socials-row" hidden>
+                <span class="direct-key">elsewhere</span>
+                <div class="socials-links" id="socials-links"></div>
+              </div>
+            </div>
+
+            <div class="quick-divider">
+              <div class="quick-head">
+                <span class="mono-label" id="quick-title">quick whatsapp enquiries</span>
+              </div>
+              <div class="quick-chips" id="quick-chips"></div>
             </div>
           </div>
         </div>
@@ -366,9 +400,10 @@
     </div>
   </footer>
 
-  <!-- ================= FLOATING VINYL DISC MUSIC WIDGET ================= -->
-  <aside class="music-dock" id="music-dock" aria-label="Music player" hidden>
-    <button type="button" class="music-pill" id="music-pill-toggle" aria-expanded="false">
+  <!-- ================= SIDE SLIDE-IN MUSIC PLAYER (HIDDEN UNTIL CLICKED / PLAYING) ================= -->
+  <aside class="music-side-dock" id="music-dock" aria-label="Music player" hidden>
+    <!-- Mini Side Tab (ONLY shown when music is actively playing & deck collapsed) -->
+    <button type="button" class="music-side-tab" id="music-pill-toggle" aria-expanded="false" hidden>
       <span class="mini-vinyl" id="mini-vinyl">
         <img id="mini-vinyl-cover" src="" alt="" decoding="async">
         <span class="vinyl-spindle"></span>
@@ -377,15 +412,16 @@
         <strong id="mini-track-title">Comfortably Numb</strong>
         <span id="mini-track-artist">Pink Floyd</span>
       </span>
-      <span class="pixel-micro" id="mini-play-label">play</span>
+      <span class="pixel-micro" id="mini-play-label">playing</span>
     </button>
 
+    <!-- Slide-In Side Deck -->
     <div class="music-deck" id="music-deck" hidden>
       <div class="deck-prism-bar" id="deck-prism-bar" aria-hidden="true"></div>
 
       <div class="deck-header">
         <span class="pixel-tag" id="deck-album-tag">THE WALL / PRISM</span>
-        <button type="button" class="deck-collapse-btn" id="deck-collapse-btn" aria-label="Minimize music player">–</button>
+        <button type="button" class="deck-collapse-btn" id="deck-collapse-btn" aria-label="Close music deck">✕</button>
       </div>
 
       <div class="turntable-stage">
@@ -430,31 +466,72 @@
     <audio id="bg-audio" preload="none"></audio>
   </aside>
 
-  <!-- ================= WHAT I DO (5 SKILLS) MODAL ================= -->
+  <!-- ================= VISUAL SKILLS DEMO STUDIO MODAL ================= -->
   <div class="lightbox" id="services-modal" role="dialog" aria-modal="true" aria-labelledby="services-modal-title" hidden>
     <div class="lightbox-backdrop" id="services-backdrop"></div>
-    <div class="lightbox-sheet niches-sheet">
+    <div class="lightbox-sheet demo-studio-sheet">
       <div class="lightbox-header sticky-modal-head">
         <div>
-          <span class="pixel-tag pixel-tag-cobalt">5 core skills</span>
+          <span class="pixel-tag pixel-tag-cobalt">interactive previews</span>
           <h3 class="lightbox-title" id="services-modal-title" style="margin-top:8px;">what i do</h3>
           <p class="niches-modal-sub" id="services-modal-sub"></p>
         </div>
         <button type="button" class="lb-close" id="services-close" aria-label="Close">✕</button>
       </div>
 
-      <div class="services-modal-grid" id="services-modal-grid"></div>
+      <div class="demo-tabs" id="demo-tabs" role="tablist" aria-label="Select a skill demo"></div>
+
+      <div class="demo-stage" id="demo-stage"></div>
+
+      <div class="demo-studio-footer">
+        <div class="demo-footer-thumb">
+          <img id="demo-footer-art" src="" alt="" decoding="async">
+          <div>
+            <strong id="demo-footer-title">websites</strong>
+            <p id="demo-footer-summary"></p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ink" id="demo-enquire-btn">
+          <span>enquire about this</span>
+          <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- ================= WHO I BUILD FOR (12 NICHES) MODAL ================= -->
+  <!-- ================= WHY YOUR BUSINESS NEEDS A WEBSITE MODAL ================= -->
+  <div class="lightbox" id="why-website-modal" role="dialog" aria-modal="true" aria-labelledby="why-web-modal-title" hidden>
+    <div class="lightbox-backdrop" id="why-web-backdrop"></div>
+    <div class="lightbox-sheet niches-sheet">
+      <div class="lightbox-header sticky-modal-head">
+        <div>
+          <span class="pixel-tag pixel-tag-cobalt">5 key reasons</span>
+          <h3 class="lightbox-title" id="why-web-modal-title" style="margin-top:8px;">why your business needs a website</h3>
+          <p class="niches-modal-sub" id="why-web-modal-sub"></p>
+        </div>
+        <button type="button" class="lb-close" id="why-web-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="benefits-grid" id="benefits-grid"></div>
+
+      <div class="modal-cta-footer">
+        <span class="mono-meta">want to build one for your business?</span>
+        <button type="button" class="btn btn-ink" id="why-web-enquire-btn">
+          <span>send an enquiry</span>
+          <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INDUSTRIES I BUILD FOR (12 NICHES) MODAL ================= -->
   <div class="lightbox" id="niches-modal" role="dialog" aria-modal="true" aria-labelledby="niches-modal-title" hidden>
     <div class="lightbox-backdrop" id="niches-backdrop"></div>
     <div class="lightbox-sheet niches-sheet">
       <div class="lightbox-header sticky-modal-head">
         <div>
           <span class="pixel-tag pixel-tag-coral">tailor-made for indian businesses</span>
-          <h3 class="lightbox-title" id="niches-modal-title" style="margin-top:8px;">who i build for</h3>
+          <h3 class="lightbox-title" id="niches-modal-title" style="margin-top:8px;">industries i build for</h3>
           <p class="niches-modal-sub" id="niches-modal-sub"></p>
         </div>
         <button type="button" class="lb-close" id="niches-close" aria-label="Close">✕</button>
