@@ -19,7 +19,7 @@ window.SITE_CONFIG = {
     //   "paper" -> warm archival paper with soft section color shifts
     //   "pop"   -> bold colorful risograph paper (red, green, blue, purple)
     //   "dusk"  -> moody midnight archival cotton paper (dark mode)
-    defaultTheme: "paper"
+    defaultTheme: "pop"
   },
 
   // 2. contact & links (swap whatsappNumber & phoneDisplay with your real number anytime)
