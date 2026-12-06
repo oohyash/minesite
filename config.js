@@ -25,7 +25,7 @@ window.SITE_CONFIG = {
   // 2. contact & links (swap whatsappNumber & phoneDisplay with your real number anytime)
   contact: {
     whatsappNumber: "91XXXXXXXXXX",       // digits only with country code, e.g. "919876543210"
-    phoneDisplay: "+91 00000 00000",      // displayed & copied phone string
+    phoneDisplay: "+91 73501 44306",      // displayed & copied phone string
     email: "yashnahata933@gmail.com",
     githubUrl: "https://github.com/oohyash", // icon-only subtle link in About
     socials: [
@@ -36,8 +36,8 @@ window.SITE_CONFIG = {
 
   // 3. hero
   hero: {
-    headline: "hey, i'm yash. i build websites, ai automations & designs.",
-    subtext: "cse student from pune. i make fast websites for businesses, set up ai bots & workflows, and build side projects on the side.",
+    headline: "hey, i'm yash.",
+    subtext: "cse student from pune, i build websites, ai automations & designs.i make fast websites for businesses, set up ai bots & workflows, and build side projects on the side.",
     primaryCta: "get in touch",
     secondaryCta: "see my work"
   },
