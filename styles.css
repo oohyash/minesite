@@ -3,10 +3,16 @@
    subtle rainbow 4-edge aura + decluttered modals + mobile polish
    ========================================================================== */
 
-@property --aura-angle {
+@property --wave-a {
   syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
+}
+
+@property --wave-b {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 180deg;
 }
 
 :root,
@@ -49,7 +55,8 @@ html[data-theme="paper"] {
   --violet: #7A5AF8;
   --violet-soft: rgba(122, 90, 248, 0.13);
 
-  --aura-glow-opacity: 0.24;
+  --wave-rim-opacity: 0.56;
+  --wave-halo-opacity: 0.17;
 }
 
 html[data-theme="pop"] {
@@ -91,7 +98,8 @@ html[data-theme="pop"] {
   --violet: #7C3AED;
   --violet-soft: rgba(124, 58, 237, 0.16);
 
-  --aura-glow-opacity: 0.28;
+  --wave-rim-opacity: 0.72;
+  --wave-halo-opacity: 0.24;
 }
 
 html[data-theme="dusk"] {
@@ -133,7 +141,8 @@ html[data-theme="dusk"] {
   --violet: #A68BFF;
   --violet-soft: rgba(166, 139, 255, 0.18);
 
-  --aura-glow-opacity: 0.36;
+  --wave-rim-opacity: 0.74;
+  --wave-halo-opacity: 0.30;
 }
 
 :root {
@@ -144,12 +153,12 @@ html[data-theme="dusk"] {
   --radius: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --aura-c1: #E05A47;
-  --aura-c2: #E09F24;
-  --aura-c3: #F2D03B;
-  --aura-c4: #2B8A63;
-  --aura-c5: #2E5CE6;
-  --aura-c6: #7A5AF8;
+  --wave-c1: #E05A47;
+  --wave-c2: #E09F24;
+  --wave-c3: #2B8A63;
+  --wave-c4: #2E5CE6;
+  --wave-c5: #7A5AF8;
+  --wave-c6: #F2B84B;
 }
 
 /* Base Reset */
@@ -226,55 +235,84 @@ html[data-theme="dusk"] .paper-grain {
   transition: width 0.08s linear;
 }
 
-/* Subtle 4-Edge Rainbow / Track Screen Glow While Music Plays */
-.music-aura {
+/* Always-On Subtle Waving Colorful Screen Border (4 Sides, Shifts Pattern Continuously) */
+.screen-wave-border {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 940;
-  opacity: 0;
-  transition: opacity 0.65s ease;
-}
-
-body.is-music-playing .music-aura {
   opacity: 1;
 }
 
-.music-aura::before,
-.music-aura::after {
+.screen-wave-border::before,
+.screen-wave-border::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: conic-gradient(
-    from var(--aura-angle),
-    var(--aura-c1),
-    var(--aura-c2),
-    var(--aura-c3),
-    var(--aura-c4),
-    var(--aura-c5),
-    var(--aura-c6),
-    var(--aura-c1)
-  );
-  animation: auraSpin 9s linear infinite;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+  transition: opacity 0.55s ease;
 }
 
-.music-aura::before {
-  padding: 2px;
-  opacity: 0.75;
+.screen-wave-border::before {
+  padding: 2.5px;
+  opacity: var(--wave-rim-opacity);
+  background: conic-gradient(
+    from var(--wave-a),
+    var(--wave-c1) 0deg,
+    transparent 26deg,
+    var(--wave-c2) 56deg,
+    transparent 88deg,
+    var(--wave-c3) 122deg,
+    transparent 154deg,
+    var(--wave-c4) 190deg,
+    transparent 224deg,
+    var(--wave-c5) 262deg,
+    transparent 296deg,
+    var(--wave-c6) 330deg,
+    var(--wave-c1) 360deg
+  );
+  animation: waveSwingA 15s linear infinite;
 }
 
-.music-aura::after {
-  padding: 9px;
-  filter: blur(11px);
-  opacity: var(--aura-glow-opacity);
+.screen-wave-border::after {
+  padding: 8px;
+  filter: blur(8px);
+  opacity: var(--wave-halo-opacity);
+  background: conic-gradient(
+    from var(--wave-b),
+    var(--wave-c4) 0deg,
+    var(--wave-c5) 45deg,
+    transparent 85deg,
+    var(--wave-c1) 130deg,
+    var(--wave-c2) 175deg,
+    transparent 215deg,
+    var(--wave-c3) 265deg,
+    var(--wave-c6) 310deg,
+    var(--wave-c4) 360deg
+  );
+  animation: waveSwingB 23s linear infinite;
 }
 
-@keyframes auraSpin {
-  from { --aura-angle: 0deg; }
-  to { --aura-angle: 360deg; }
+body.is-music-playing .screen-wave-border::before {
+  opacity: calc(var(--wave-rim-opacity) + 0.16);
+  animation-duration: 9s;
+}
+
+body.is-music-playing .screen-wave-border::after {
+  opacity: calc(var(--wave-halo-opacity) + 0.14);
+  animation-duration: 14s;
+}
+
+@keyframes waveSwingA {
+  from { --wave-a: 0deg; }
+  to { --wave-a: 360deg; }
+}
+
+@keyframes waveSwingB {
+  from { --wave-b: 360deg; }
+  to { --wave-b: 0deg; }
 }
 
 main, .site-header, .site-footer { position: relative; z-index: 2; }
@@ -635,6 +673,81 @@ body.is-ready .hero-stagger:nth-child(4) { transition-delay: 0.29s; }
 }
 .tool-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
 
+/* Interlocking 5x3 App Puzzle Grid */
+.profiles-block { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: 58px;
+  gap: 8px;
+  max-width: 500px;
+}
+
+.puzzle-piece {
+  background: var(--paper-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s var(--ease), border-color 0.18s ease, box-shadow 0.2s var(--ease), background-color 0.18s ease;
+}
+
+.puzzle-piece svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
+}
+
+.p-github svg,
+.p-steam svg { width: 28px; height: 28px; }
+
+.puzzle-piece-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.puzzle-piece-sub {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.puzzle-piece:hover,
+.puzzle-piece:focus-visible {
+  transform: translate(-1px, -2px);
+  border-color: var(--piece-color, var(--ink));
+  box-shadow: 3px 3px 0 var(--piece-color, var(--ink));
+  outline: none;
+}
+
+.puzzle-piece:hover svg { transform: scale(1.08); }
+
+/* Exact interlocking 5x3 piece geometry */
+.p-github     { grid-column: 1 / 3; grid-row: 1 / 3; flex-direction: column; gap: 6px; }
+.p-letterboxd { grid-column: 3 / 5; grid-row: 1 / 2; }
+.p-strava     { grid-column: 5 / 6; grid-row: 1 / 3; flex-direction: column; gap: 5px; }
+.p-duolingo   { grid-column: 3 / 4; grid-row: 2 / 3; }
+.p-chess      { grid-column: 4 / 5; grid-row: 2 / 4; flex-direction: column; gap: 5px; }
+.p-steam      { grid-column: 1 / 4; grid-row: 3 / 4; justify-content: flex-start; padding-left: 14px; }
+.p-geoguessr  { grid-column: 5 / 6; grid-row: 3 / 4; }
+
+.p-duolingo .puzzle-piece-text,
+.p-geoguessr .puzzle-piece-text { display: none; }
+.p-strava .puzzle-piece-text,
+.p-chess .puzzle-piece-text,
+.p-github .puzzle-piece-text { text-align: center; }
+
 .pixel-cross { position: absolute; width: 9px; height: 9px; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; }
 .pixel-cross::before, .pixel-cross::after { content: ""; position: absolute; background: var(--ink); }
 .pixel-cross::before { width: 9px; height: 1px; top: 4px; left: 0; }
@@ -810,7 +923,147 @@ body.is-ready .hero-stagger:nth-child(4) { transition-delay: 0.29s; }
 .review-name { font-weight: 600; font-size: 0.9rem; }
 
 /* ==========================================================================
-   6. WHY WORK WITH ME
+   5. COLLAPSIBLE MY PROJECTS DROPDOWN (BELOW CLIENTS)
+   ========================================================================== */
+.projects-accordion {
+  background: var(--paper-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--cobalt-soft);
+  overflow: hidden;
+}
+
+.projects-toggle-bar {
+  width: 100%;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  transition: background-color 0.18s ease;
+}
+
+.projects-toggle-bar:hover {
+  background: var(--paper-tint);
+}
+
+.projects-toggle-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.projects-toggle-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.projects-toggle-sub {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.projects-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper-tint);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.projects-toggle-bar:hover .projects-toggle-pill,
+.projects-accordion.is-open .projects-toggle-pill {
+  background: var(--btn-ink-bg);
+  color: var(--btn-ink-fg);
+}
+
+.projects-plus {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.25s var(--ease);
+}
+
+.projects-accordion.is-open .projects-plus {
+  transform: rotate(45deg);
+}
+
+.projects-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease);
+}
+
+.projects-accordion.is-open .projects-drawer {
+  grid-template-rows: 1fr;
+  border-top: 1px solid var(--line);
+}
+
+.projects-drawer-inner {
+  overflow: hidden;
+}
+
+.projects-drawer-inner .showcase-grid {
+  padding: 20px;
+}
+
+/* ==========================================================================
+   6. WHY YOUR BUSINESS NEEDS A WEBSITE (BALANCED 5-CARD GRID)
+   ========================================================================== */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.benefit-card {
+  grid-column: span 2;
+  background: var(--paper-elevated);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  transition: transform 0.22s var(--ease), border-color 0.2s ease, box-shadow 0.22s var(--ease);
+}
+
+.benefit-card:nth-child(1),
+.benefit-card:nth-child(2) {
+  grid-column: span 3;
+}
+
+.benefit-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.benefit-card[data-accent="cobalt"]:hover { box-shadow: 3px 3px 0 var(--cobalt); }
+.benefit-card[data-accent="marigold"]:hover { box-shadow: 3px 3px 0 var(--marigold); }
+.benefit-card[data-accent="emerald"]:hover { box-shadow: 3px 3px 0 var(--emerald); }
+.benefit-card[data-accent="coral"]:hover { box-shadow: 3px 3px 0 var(--coral); }
+.benefit-card[data-accent="violet"]:hover { box-shadow: 3px 3px 0 var(--violet); }
+
+.benefit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.benefit-head .why-icon-box { margin-bottom: 0; }
+
+/* ==========================================================================
+   7. WHY WORK WITH ME
    ========================================================================== */
 .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .why-card {
@@ -1291,6 +1544,8 @@ body.is-ready .hero-stagger:nth-child(4) { transition-delay: 0.29s; }
   .about-layout, .contact-layout, .showcase-card { grid-template-columns: 1fr; }
   .portrait-frame { max-width: 260px; }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .benefit-card, .benefit-card:nth-child(1), .benefit-card:nth-child(2) { grid-column: span 1; }
   .niches-grid, .services-modal-grid { grid-template-columns: repeat(2, 1fr); }
   .site-nav { gap: 14px; }
 }
@@ -1301,19 +1556,34 @@ body.is-ready .hero-stagger:nth-child(4) { transition-delay: 0.29s; }
 }
 
 @media (max-width: 680px) {
-  .container { padding: 0 18px; }
-  .header-inner { height: 58px; gap: 8px; }
+  .container { padding: 0 16px; }
+  .header-inner { height: 56px; gap: 8px; }
   .theme-label, .music-btn-text { display: none; }
   .theme-toggle-btn, .header-music-btn { padding: 7px 9px; }
 
-  .section { padding: 52px 0; }
-  .hero-section { padding: 54px 0 48px; }
+  .screen-wave-border::before { padding: 2px; }
+  .screen-wave-border::after { padding: 6px; filter: blur(6px); }
+
+  .section { padding: 48px 0; }
+  .hero-section { padding: 48px 0 44px; }
+  .hero-actions .btn { min-height: 42px; }
+
+  .puzzle-grid { grid-auto-rows: 52px; gap: 6px; max-width: 100%; }
+  .puzzle-piece { padding: 6px 7px; gap: 6px; }
+  .puzzle-piece svg { width: 22px; height: 22px; }
+  .p-github svg, .p-steam svg { width: 24px; height: 24px; }
+  .puzzle-piece-label { font-size: 0.68rem; }
+  .puzzle-piece-sub { font-size: 0.58rem; }
+
+  .projects-toggle-bar { flex-direction: column; align-items: flex-start; padding: 16px; gap: 12px; }
+  .projects-toggle-pill { width: 100%; justify-content: space-between; }
+  .projects-drawer-inner .showcase-grid { padding: 14px; }
 
   .skill-row-btn { grid-template-columns: 32px 10px 1fr auto; gap: 10px; padding: 13px 14px; }
   .skill-row-short { display: block; width: 100%; font-size: 0.82rem; }
   .explore-actions-bar .btn { width: 100%; justify-content: space-between; }
 
-  .why-grid, .niches-grid, .services-modal-grid, .field-row-2 { grid-template-columns: 1fr; }
+  .why-grid, .benefits-grid, .niches-grid, .services-modal-grid, .field-row-2 { grid-template-columns: 1fr; }
   .review-card { grid-template-columns: 1fr; gap: 14px; }
   .footer-hint { display: none; }
 
@@ -1346,6 +1616,7 @@ body.is-ready .hero-stagger:nth-child(4) { transition-delay: 0.29s; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .intro-curtain, .bg-pixel-canvas, .screen-wave-border::before, .screen-wave-border::after { animation: none !important; }
   .intro-curtain, .bg-pixel-canvas { display: none !important; }
   .hero-stagger, .reveal-block { opacity: 1 !important; transform: none !important; }
 }
@@ -1355,7 +1626,7 @@ body.is-ready .hero-stagger:nth-child(4) { transition-delay: 0.29s; }
    ========================================================================== */
 @media print {
   body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt; }
-  .paper-grain, .bg-pixel-canvas, .scroll-progress, .music-aura, .intro-curtain, .site-nav, .menu-toggle,
+  .paper-grain, .bg-pixel-canvas, .scroll-progress, .screen-wave-border, .intro-curtain, .site-nav, .menu-toggle,
   .mobile-nav, .theme-toggle-btn, .header-music-btn, .hero-actions, .explore-actions-bar,
   .quick-chips, .enquiry-launcher-panel, .mini-copy-btn, .music-dock,
   .footer-pixel-canvas, .back-top, .footer-hint, .lightbox, .pixel-toast { display: none !important; }

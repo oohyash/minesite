@@ -14,8 +14,9 @@
       hero: "#FAF4E6",
       about: "#F6E8D5",
       services: "#E5F2E9",
-      projects: "#EAE5F6",
       clients: "#F8EBCC",
+      projects: "#EAE5F6",
+      whyWebsite: "#E6EEF7",
       why: "#E2F0F1",
       contact: "#F6E6DD"
     },
@@ -23,8 +24,9 @@
       hero: "#FFE2DB",
       about: "#D8F4E4",
       services: "#DBE9FF",
-      projects: "#E8DFFF",
       clients: "#FFE6D1",
+      projects: "#E8DFFF",
+      whyWebsite: "#DCE9FF",
       why: "#D5F1EC",
       contact: "#F0DFFF"
     },
@@ -32,8 +34,9 @@
       hero: "#14151C",
       about: "#191622",
       services: "#121C1A",
-      projects: "#171525",
       clients: "#1D1914",
+      projects: "#171525",
+      whyWebsite: "#141923",
       why: "#121B21",
       contact: "#1B151C"
     }
@@ -447,11 +450,23 @@
     }
   }
 
+  function getAppLogoSvg(id) {
+    const logos = {
+      github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
+      letterboxd: `<svg viewBox="0 0 36 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#FF8000"/><circle cx="18" cy="8" r="6" fill="#00E054"/><circle cx="28" cy="8" r="6" fill="#40BCF4"/><circle cx="13" cy="8" r="2.2" fill="#171614" opacity="0.22"/><circle cx="23" cy="8" r="2.2" fill="#171614" opacity="0.22"/></svg>`,
+      strava: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 3L4 15.6h3.8l2.6-5.2 2.6 5.2h3.8L10.4 3z" fill="#FC4C02"/><path d="M15.6 15.6L13.7 12h-2.5l4.4 9 4.4-9h-2.5l-1.9 3.6z" fill="#F99D75"/></svg>`,
+      duolingo: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l3 2.5C9.2 6 10.6 5.7 12 5.7s2.8.3 4 .8L19 4v4.2c1.2 1.4 2 3.3 2 5.4C21 18.4 17 21.5 12 21.5S3 18.4 3 13.6c0-2.1.8-4 2-5.4V4z" fill="#58CC02"/><circle cx="8.6" cy="12.2" r="3.1" fill="#FFFFFF"/><circle cx="15.4" cy="12.2" r="3.1" fill="#FFFFFF"/><circle cx="9.1" cy="12.3" r="1.4" fill="#171614"/><circle cx="14.9" cy="12.3" r="1.4" fill="#171614"/><path d="M10.2 15.3L12 18l1.8-2.7c-.6-.4-1.2-.5-1.8-.5s-1.2.1-1.8.5z" fill="#FFC800"/></svg>`,
+      chess: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6" fill="#81B64C"/><path d="M8.5 12.2c0-1 .8-1.7 1.8-1.7h3.4c1 0 1.8.7 1.8 1.7 0 .7-.4 1.3-1 1.6l1.7 4.4H7.8l1.7-4.4c-.6-.3-1-.9-1-1.6z" fill="#81B64C"/><rect x="6" y="18.6" width="12" height="2.6" rx="1" fill="#5D8C32"/></svg>`,
+      steam: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M15.6 7.4a3.2 3.2 0 10-3.15 3.77l-2.3 3.32a2.55 2.55 0 00-1.92.2L2.4 12.3l-.5 2.15 4.76 1.97a2.56 2.56 0 004.74-.5l3.35-2.37a3.2 3.2 0 00.85-6.15zm-4.12 8.75a1.55 1.55 0 11-1.45-2.1l1.02.42a1.15 1.15 0 10.92 2.1l-.49-.42zm4.12-3.95a2.1 2.1 0 110-4.2 2.1 2.1 0 010 4.2z" fill="var(--paper-elevated)"/><circle cx="15.6" cy="10.1" r="1.25" fill="#66C0F4"/></svg>`,
+      geoguessr: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.45"/><ellipse cx="12" cy="14" rx="3.2" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.45"/><path d="M12 2.5c-3.1 0-5.5 2.3-5.5 5.3 0 3.7 5.5 9.2 5.5 9.2s5.5-5.5 5.5-9.2c0-3-2.4-5.3-5.5-5.3z" fill="#E12D39"/><circle cx="12" cy="7.8" r="2.1" fill="#FFFDF9"/></svg>`
+    };
+    return logos[id] || logos.github;
+  }
+
   function hydrateAbout() {
     const sec = $("about");
     const about = cfg.about;
     const id = cfg.identity || {};
-    const contact = cfg.contact || {};
     if (!about || about.enabled === false) {
       if (sec) sec.hidden = true;
       return;
@@ -463,15 +478,33 @@
     const pfp = $("about-pfp");
     if (pfp && id.profileImage) pfp.src = id.profileImage;
 
-    const ghLink = $("about-github-link");
-    if (ghLink) {
-      if (contact.githubUrl) ghLink.href = contact.githubUrl;
-      else ghLink.hidden = true;
-    }
-
     $("about-paragraphs").innerHTML = (about.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
     $("focus-label").textContent = about.focusLabel || "things i actually work with";
     $("focus-list").innerHTML = (about.focus || []).map((t) => `<span class="tool-chip">${escapeHtml(t)}</span>`).join("");
+
+    const profBlock = $("profiles-block");
+    const profiles = (about.profiles || []).filter((p) => p.url);
+    if (!profiles.length) {
+      if (profBlock) profBlock.hidden = true;
+      return;
+    }
+    $("profiles-label").textContent = about.profilesLabel || "find me around";
+    $("puzzle-grid").innerHTML = profiles
+      .map(
+        (p) => `
+      <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"
+         class="puzzle-piece ${escapeHtml(p.slot || "")}"
+         style="--piece-color:${escapeHtml(p.color || "#171614")}"
+         aria-label="${escapeHtml(p.name)} (${escapeHtml(p.handle || "")})"
+         title="${escapeHtml(p.name)}${p.handle ? ` · ${escapeHtml(p.handle)}` : ""}">
+        ${getAppLogoSvg(p.id)}
+        <span class="puzzle-piece-text">
+          <span class="puzzle-piece-label">${escapeHtml(p.name)}</span>
+          ${p.handle ? `<span class="puzzle-piece-sub">${escapeHtml(p.handle)}</span>` : ""}
+        </span>
+      </a>`
+      )
+      .join("");
   }
 
   /* ---------- 5. Decluttered What I Do + Services Modal + Niches Modal ---------- */
@@ -707,8 +740,37 @@
     }
 
     $("projects-title").textContent = data.title || "my projects";
-    $("projects-subtitle").textContent = data.subtitle || "";
+    $("projects-teaser").textContent = data.teaser || data.subtitle || "side builds & experiments — tap to expand";
+    $("projects-count").textContent = `${visible.length} ${visible.length === 1 ? "project" : "projects"}`;
+
     renderShowcaseCards($("projects-grid"), visible, "personal project", "projects", false);
+
+    const acc = $("projects-accordion");
+    const btn = $("projects-toggle-btn");
+    const drawer = $("projects-drawer");
+    const lbl = $("projects-toggle-label");
+
+    const setProjectsOpen = (isOpen) => {
+      acc.classList.toggle("is-open", isOpen);
+      btn.setAttribute("aria-expanded", String(isOpen));
+      drawer.setAttribute("aria-hidden", String(!isOpen));
+      lbl.textContent = isOpen ? "close" : "expand";
+    };
+
+    setProjectsOpen(Boolean(data.defaultOpen));
+
+    btn.addEventListener("click", () => {
+      const next = !acc.classList.contains("is-open");
+      setProjectsOpen(next);
+    });
+
+    // Auto-expand when jumping via header or mobile "projects" link
+    [navLink, mnavLink].forEach((link) => {
+      if (!link) return;
+      link.addEventListener("click", () => {
+        setProjectsOpen(true);
+      });
+    });
   }
 
   function hydrateClientsAndReviews() {
@@ -755,7 +817,44 @@
       .join("");
   }
 
-  /* ---------- 7. Why Work With Me ---------- */
+  /* ---------- 7. Why Your Business Needs A Website & Why Work With Me ---------- */
+  function getBenefitPixelIcon(type) {
+    const svgs = {
+      search: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="6" height="2" fill="#2E5CE6"/><rect x="2" y="4" width="2" height="4" fill="#2E5CE6"/><rect x="8" y="4" width="2" height="4" fill="#2E5CE6"/><rect x="3" y="8" width="6" height="2" fill="#2E5CE6"/><rect x="4" y="4" width="4" height="4" fill="#DBE9FF"/><rect x="9" y="9" width="2" height="2" fill="#171614"/><rect x="11" y="11" width="3" height="3" fill="#E05A47"/></svg>`,
+      crown: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="4" width="2" height="6" fill="#E09F24"/><rect x="7" y="3" width="2" height="7" fill="#E09F24"/><rect x="12" y="4" width="2" height="6" fill="#E09F24"/><rect x="4" y="7" width="3" height="3" fill="#F6B940"/><rect x="9" y="7" width="3" height="3" fill="#F6B940"/><rect x="2" y="10" width="12" height="3" fill="#E05A47"/><rect x="7" y="11" width="2" height="1" fill="#FFFDF9"/></svg>`,
+      phone24: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="5" fill="#2B8A63"/><rect x="3" y="7" width="6" height="5" fill="#2B8A63"/><rect x="9" y="9" width="5" height="5" fill="#2B8A63"/><rect x="9" y="2" width="5" height="5" fill="#E09F24"/><rect x="11" y="3" width="1" height="3" fill="#171614"/><rect x="10" y="4" width="3" height="1" fill="#171614"/></svg>`,
+      rocket: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="3" fill="#E05A47"/><rect x="6" y="4" width="4" height="6" fill="#2E5CE6"/><rect x="7" y="5" width="2" height="2" fill="#FFFDF9"/><rect x="4" y="8" width="2" height="3" fill="#E05A47"/><rect x="10" y="8" width="2" height="3" fill="#E05A47"/><rect x="7" y="11" width="2" height="3" fill="#E09F24"/></svg>`,
+      growth: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="10" width="3" height="4" fill="#2E5CE6"/><rect x="6" y="7" width="3" height="7" fill="#2B8A63"/><rect x="10" y="3" width="3" height="11" fill="#7A5AF8"/><rect x="10" y="1" width="4" height="2" fill="#E09F24"/></svg>`
+    };
+    return svgs[type] || svgs.search;
+  }
+
+  function hydrateWhyWebsite() {
+    const sec = $("why-website");
+    const data = cfg.whyWebsite;
+    if (!data || data.enabled === false || !data.items || data.items.length === 0) {
+      if (sec) sec.hidden = true;
+      return;
+    }
+
+    $("why-web-title").textContent = data.title || "why your business needs a website";
+    $("why-web-subtitle").textContent = data.subtitle || "";
+
+    $("benefits-grid").innerHTML = data.items
+      .map(
+        (item) => `
+      <article class="benefit-card reveal-block" data-accent="${escapeHtml(item.accent || "cobalt")}">
+        <div class="benefit-head">
+          <div class="why-icon-box">${getBenefitPixelIcon(item.icon)}</div>
+          <span class="pixel-index" style="margin-bottom:0;">${escapeHtml(item.index || "")}</span>
+        </div>
+        <h3 class="why-card-title">${escapeHtml(item.title)}</h3>
+        <p class="why-card-desc">${escapeHtml(item.desc)}</p>
+      </article>`
+      )
+      .join("");
+  }
+
   function getWhyPixelIcon(type) {
     const svgs = {
       bolt: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="5" height="2" fill="#E09F24"/><rect x="5" y="3" width="5" height="2" fill="#E09F24"/><rect x="3" y="5" width="9" height="2" fill="#E09F24"/><rect x="7" y="7" width="4" height="2" fill="#E05A47"/><rect x="5" y="9" width="4" height="3" fill="#E05A47"/><rect x="4" y="12" width="2" height="3" fill="#E05A47"/></svg>`,
@@ -903,11 +1002,12 @@
       return `${m}:${s < 10 ? "0" : ""}${s}`;
     };
 
+    const DEFAULT_WAVE = ["#E05A47", "#E09F24", "#2B8A63", "#2E5CE6", "#7A5AF8", "#F2B84B"];
     const setTrackAuraColors = (track) => {
-      const cols = (track && track.aura) || ["#E05A47", "#E09F24", "#F2D03B", "#2B8A63", "#2E5CE6", "#7A5AF8"];
+      const cols = (track && track.aura) || DEFAULT_WAVE;
       const root = document.documentElement.style;
       cols.forEach((c, idx) => {
-        if (idx < 6) root.setProperty(`--aura-c${idx + 1}`, c);
+        if (idx < 6) root.setProperty(`--wave-c${idx + 1}`, c);
       });
     };
 
@@ -918,6 +1018,11 @@
       if (headerBtn) headerBtn.classList.toggle("is-playing", playing);
       $("mini-play-label").textContent = playing ? "pause" : "play";
       $("deck-play").textContent = playing ? "❚❚ pause" : "▶ play";
+      if (playing) {
+        setTrackAuraColors(tracks[state.trackIndex]);
+      } else {
+        setTrackAuraColors({ aura: DEFAULT_WAVE });
+      }
     };
 
     const renderTrackPills = () => {
@@ -1315,8 +1420,9 @@
     hydrateIdentityAndHero();
     hydrateAbout();
     hydrateWhatIDo();
-    hydrateProjects();
     hydrateClientsAndReviews();
+    hydrateProjects();
+    hydrateWhyWebsite();
     hydrateWhyMe();
     initLightboxEvents();
     initMusicPlayer();

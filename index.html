@@ -39,8 +39,8 @@
   <!-- Crisp 3px Scroll Progress Rule -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Subtle 4-Edge Rainbow / Track Aura While Music Plays -->
-  <div class="music-aura" id="music-aura" aria-hidden="true"></div>
+  <!-- Subtle Always-On Waving Colorful Screen Border (intensifies gently while music plays) -->
+  <div class="screen-wave-border" id="screen-wave-border" aria-hidden="true"></div>
 
   <!-- Minimal Unhurried Type Reveal Curtain (~2.0s, once per session) -->
   <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
@@ -62,8 +62,8 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="#about">about</a>
         <a href="#what-i-do">what i do</a>
-        <a href="#projects" id="nav-projects">projects</a>
         <a href="#clients" id="nav-clients">clients</a>
+        <a href="#projects" id="nav-projects">projects</a>
         <a href="#contact">contact</a>
       </nav>
 
@@ -100,8 +100,8 @@
       <div class="container mobile-nav-inner">
         <a href="#about" class="mobile-nav-link">about</a>
         <a href="#what-i-do" class="mobile-nav-link">what i do</a>
-        <a href="#projects" class="mobile-nav-link" id="mnav-projects">projects</a>
         <a href="#clients" class="mobile-nav-link" id="mnav-clients">clients</a>
+        <a href="#projects" class="mobile-nav-link" id="mnav-projects">projects</a>
         <a href="#contact" class="mobile-nav-link">contact</a>
         <div class="mobile-nav-meta">
           <span class="status-pill mobile-status-pill" id="mobile-status">
@@ -163,11 +163,6 @@
             </div>
             <figcaption class="portrait-caption">
               <span class="mono-meta" id="about-caption">yash nahata · pune</span>
-              <a href="https://github.com/oohyash" target="_blank" rel="noopener noreferrer" class="github-icon-link" id="about-github-link" aria-label="GitHub profile" title="GitHub">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                </svg>
-              </a>
             </figcaption>
           </figure>
 
@@ -176,6 +171,10 @@
             <div class="focus-block">
               <span class="mono-label" id="focus-label">things i actually work with</span>
               <div class="tools-list" id="focus-list"></div>
+            </div>
+            <div class="profiles-block" id="profiles-block">
+              <span class="mono-label" id="profiles-label">find me around</span>
+              <div class="puzzle-grid" id="puzzle-grid"></div>
             </div>
           </div>
         </div>
@@ -208,27 +207,12 @@
       </div>
     </section>
 
-    <!-- ================= 4. PERSONAL PROJECTS ================= -->
-    <section class="section" id="projects" data-tint="projects">
-      <div class="container">
-        <div class="section-header section-header-split">
-          <div>
-            <span class="pixel-index">03</span>
-            <h2 class="section-title" id="projects-title">my projects</h2>
-          </div>
-          <p class="section-sub" id="projects-subtitle"></p>
-        </div>
-
-        <div class="showcase-grid" id="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- ================= 5. CLIENTS & REVIEW ================= -->
+    <!-- ================= 4. CLIENTS & REVIEW ================= -->
     <section class="section" id="clients" data-tint="clients">
       <div class="container">
         <div class="section-header section-header-split">
           <div>
-            <span class="pixel-index">04</span>
+            <span class="pixel-index">03</span>
             <h2 class="section-title" id="clients-title">clients</h2>
           </div>
           <p class="section-sub" id="clients-subtitle"></p>
@@ -240,12 +224,55 @@
       </div>
     </section>
 
-    <!-- ================= 6. WHY WORK WITH ME ================= -->
-    <section class="section" id="why-me" data-tint="why">
+    <!-- ================= 5. MY PROJECTS (COLLAPSIBLE DROPDOWN BELOW CLIENTS) ================= -->
+    <section class="section projects-section" id="projects" data-tint="projects">
+      <div class="container">
+        <div class="projects-accordion reveal-block" id="projects-accordion">
+          <button type="button" class="projects-toggle-bar" id="projects-toggle-btn" aria-expanded="false" aria-controls="projects-drawer">
+            <div class="projects-toggle-left">
+              <div class="projects-toggle-meta">
+                <span class="pixel-index" style="margin-bottom:0;">04</span>
+                <span class="pixel-tag pixel-tag-cobalt">personal builds</span>
+                <span class="mono-meta" id="projects-count">1 project</span>
+              </div>
+              <h2 class="projects-toggle-title" id="projects-title">my projects</h2>
+              <p class="projects-toggle-sub" id="projects-teaser"></p>
+            </div>
+            <span class="projects-toggle-pill" id="projects-toggle-pill">
+              <span id="projects-toggle-label">expand</span>
+              <span class="projects-plus" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="projects-drawer" id="projects-drawer" aria-hidden="true">
+            <div class="projects-drawer-inner">
+              <div class="showcase-grid" id="projects-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. WHY YOUR BUSINESS NEEDS A WEBSITE ================= -->
+    <section class="section" id="why-website" data-tint="whyWebsite">
       <div class="container">
         <div class="section-header section-header-split">
           <div>
             <span class="pixel-index">05</span>
+            <h2 class="section-title" id="why-web-title">why your business needs a website</h2>
+          </div>
+          <p class="section-sub" id="why-web-subtitle"></p>
+        </div>
+
+        <div class="benefits-grid" id="benefits-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 7. WHY WORK WITH ME ================= -->
+    <section class="section" id="why-me" data-tint="why">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <span class="pixel-index">06</span>
             <h2 class="section-title" id="why-title">why work with me</h2>
           </div>
           <p class="section-sub" id="why-subtitle"></p>
@@ -255,12 +282,12 @@
       </div>
     </section>
 
-    <!-- ================= 7. REACH OUT (COMPACT + ACTION-TRIGGERED FORM MODAL) ================= -->
+    <!-- ================= 8. REACH OUT (COMPACT + ACTION-TRIGGERED FORM MODAL) ================= -->
     <section class="section contact-section" id="contact" data-tint="contact">
       <div class="container">
         <div class="section-header section-header-split">
           <div>
-            <span class="pixel-index">06</span>
+            <span class="pixel-index">07</span>
             <h2 class="section-title" id="contact-title">reach out</h2>
           </div>
           <p class="section-sub" id="contact-subtitle"></p>

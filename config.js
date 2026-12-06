@@ -58,6 +58,17 @@ window.SITE_CONFIG = {
       "n8n",
       "antigravity",
       "google business profile & local seo"
+    ],
+    profilesLabel: "find me around",
+    // Tip: for GeoGuessr, you can replace "/me/profile" with your public "/user/<id>" link anytime
+    profiles: [
+      { id: "github", name: "GitHub", handle: "@oohyash", url: "https://github.com/oohyash", color: "#24292F", slot: "p-github" },
+      { id: "letterboxd", name: "Letterboxd", handle: "films", url: "https://boxd.it/8KzQV", color: "#00E054", slot: "p-letterboxd" },
+      { id: "strava", name: "Strava", handle: "runs", url: "https://strava.app.link/FvIWy8twE8b", color: "#FC4C02", slot: "p-strava" },
+      { id: "duolingo", name: "Duolingo", handle: "streak", url: "https://www.duolingo.com/profile/oohyash?via=share_profile_link", color: "#58CC02", slot: "p-duolingo" },
+      { id: "chess", name: "Chess.com", handle: "@ooohyash", url: "https://www.chess.com/member/ooohyash", color: "#81B64C", slot: "p-chess" },
+      { id: "steam", name: "Steam", handle: "noandyash", url: "https://steamcommunity.com/id/noandyash/", color: "#2A75BB", slot: "p-steam" },
+      { id: "geoguessr", name: "GeoGuessr", handle: "maps", url: "https://www.geoguessr.com/me/profile", color: "#E12D39", slot: "p-geoguessr" }
     ]
   },
 
@@ -203,11 +214,12 @@ window.SITE_CONFIG = {
     ]
   },
 
-  // 8. personal projects (strictly separate from clients!)
+  // 8. personal projects (collapsible below clients — separate from client work!)
   projects: {
     enabled: true,
+    defaultOpen: false,
     title: "my projects",
-    subtitle: "things i built for myself — separate from client work.",
+    teaser: "side builds & experiments i made for myself — tap to expand",
     items: [
       {
         id: "typeinflow",
@@ -324,7 +336,51 @@ window.SITE_CONFIG = {
     ]
   },
 
-  // 11. the personal touch / why work with me
+  // 11. why your business needs a website
+  whyWebsite: {
+    enabled: true,
+    title: "why your business needs a website",
+    subtitle: "having only instagram or justdial is not enough. here is how a real website grows your cash flow.",
+    items: [
+      {
+        index: "01",
+        icon: "search",
+        accent: "cobalt",
+        title: "Customers Find You on Google",
+        desc: "When people search for your service in your city, your website shows up right alongside your Google Business listing."
+      },
+      {
+        index: "02",
+        icon: "crown",
+        accent: "marigold",
+        title: "Look 100% Trustworthy",
+        desc: "People check online before they call. A clean, fast site proves you're a real, established business from the first tap."
+      },
+      {
+        index: "03",
+        icon: "phone24",
+        accent: "emerald",
+        title: "Calls & Orders 24×7",
+        desc: "Your website works day and night — visitors check your work, menu, or catalog and send direct WhatsApp messages anytime."
+      },
+      {
+        index: "04",
+        icon: "rocket",
+        accent: "coral",
+        title: "Stand Out Locally",
+        desc: "Show your best photos, reviews, and offers in one clean place instead of getting buried inside noisy social feeds."
+      },
+      {
+        index: "05",
+        icon: "growth",
+        accent: "violet",
+        title: "Grow Faster With One Link",
+        desc: "Share one neat link across Instagram bio, WhatsApp status, visiting cards, and your Google Business profile."
+      }
+    ]
+  },
+
+  // 12. the personal touch / why work with me
   whyWorkWithMe: {
     enabled: true,
     title: "why work with me",
