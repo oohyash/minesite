@@ -37,7 +37,7 @@ window.SITE_CONFIG = {
   // 3. hero
   hero: {
     headline: "hey, i'm yash.",
-    subtext: "cse student from pune, i build websites, ai automations & designs.i make fast websites for businesses, set up ai bots & workflows, and build side projects on the side.",
+    subtext: "cse student",
     primaryCta: "get in touch",
     secondaryCta: "see my work"
   },
@@ -48,7 +48,7 @@ window.SITE_CONFIG = {
     title: "about",
     caption: "yash nahata · pune",
     paragraphs: [
-      "i'm yash nahata — a CSE student who likes building fast websites, tinkering with ai automations, and designing clean interfaces.",
+      "i'm yash nahata — a CSE student who likes building fast websites for businesses , tinkering with ai automations, and designing clean interfaces.",
       "when i'm not coding, i'm usually reading a novel 📚 or playing the flute 🪈."
     ],
     focusLabel: "things i actually work with",
