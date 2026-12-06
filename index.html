@@ -1,884 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- ================= META & SEO TAGS ================= -->
-  <title>Viren Jain | Luxury & Modern Websites for Indian Businesses</title>
-  <meta name="description" content="I build high-converting, modern, and luxurious websites for Indian businesses (jewellers, clinics, restaurants, real estate, salons). Get more calls and paying customers.">
-  <meta name="keywords" content="web designer india, website designer for jewellery, restaurant website, clinic website, real estate website designer, viren jain">
-  <meta name="author" content="Viren Jain">
-  <meta name="theme-color" content="#08090D">
-  
-  <!-- Open Graph / WhatsApp Preview Tags -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Viren Jain - Luxury Websites That Bring More Customers">
-  <meta property="og:description" content="Modern, fast, mobile-friendly websites for local Indian businesses. Get more calls and orders 24x7.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80">
+  <title>yash. — Yash Nahata</title>
+  <meta name="description" content="Yash Nahata — CSE student & builder from Pune. Websites, AI bots, n8n automations, creative packaging & local SEO.">
+  <meta name="author" content="Yash Nahata">
+  <meta name="theme-color" content="#FAF4E6">
 
-  <!-- Google Fonts: Syne (Display) & Plus Jakarta Sans (Clean Modern Body) -->
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="yash. — Yash Nahata">
+  <meta property="og:description" content="Websites, AI automations, and thoughtful design.">
+
+  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Silkscreen:wght@400&display=swap" rel="stylesheet">
 
-  <style>
-    /* ==========================================================================
-       CSS VARIABLES (EASY EDITING FOR COLOURS, FONTS & SPACING)
-       ========================================================================== */
-    :root {
-      --bg-dark: #08090D;
-      --bg-surface: #10121A;
-      --bg-card: rgba(20, 24, 36, 0.75);
-      --bg-card-hover: rgba(28, 34, 52, 0.9);
-      
-      /* Royal Indian Gold & Accents */
-      --gold-primary: #D4AF37;
-      --gold-light: #F6E27A;
-      --gold-dark: #AA771C;
-      --gold-gradient: linear-gradient(135deg, #F6E27A 0%, #D4AF37 50%, #AA771C 100%);
-      
-      /* WhatsApp Green */
-      --whatsapp-green: #25D366;
-      --whatsapp-dark: #128C7E;
-      --whatsapp-glow: rgba(37, 211, 102, 0.35);
+  <!-- Pixel favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23FAF4E6'/%3E%3Crect x='3' y='4' width='2' height='4' fill='%23171614'/%3E%3Crect x='7' y='4' width='2' height='4' fill='%23171614'/%3E%3Crect x='5' y='8' width='2' height='4' fill='%23171614'/%3E%3Crect x='11' y='10' width='2' height='2' fill='%23E05A47'/%3E%3C/svg%3E">
 
-      /* Accent & System Colors */
-      --accent-coral: #FF5A5F;
-      --accent-blue: #3B82F6;
-      --text-main: #FFFFFF;
-      --text-muted: #94A3B8;
-      --text-light: #E2E8F0;
-      
-      /* Borders & Shadows */
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(212, 175, 55, 0.35);
-      --border-gold-strong: rgba(212, 175, 55, 0.7);
-      --shadow-luxury: 0 20px 50px -10px rgba(0, 0, 0, 0.7), 0 0 30px -5px rgba(212, 175, 55, 0.15);
-
-      /* Typography */
-      --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Playfair Display', Georgia, serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      /* Spacing & Radius */
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 22px;
-      --radius-full: 9999px;
-      --container-width: 1180px;
-    }
-
-    /* ==========================================================================
-       GLOBAL RESETS & BASE STYLES
-       ========================================================================== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; color-scheme: dark; }
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 65%, rgba(37, 211, 102, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
-      background-attachment: fixed;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none;
-      z-index: -1;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
-    .container { width: 100%; max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
-
-    /* Section Headings */
-    .section-head { text-align: center; max-width: 680px; margin: 0 auto 50px auto; }
-    .section-tag {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
-      border-radius: var(--radius-full); background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--border-gold); color: var(--gold-light);
-      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; margin-bottom: 14px;
-    }
-    .section-title {
-      font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.8rem);
-      font-weight: 800; line-height: 1.2; color: var(--text-main);
-      margin-bottom: 12px; letter-spacing: -0.02em;
-    }
-    .section-title span.gold-text {
-      background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .section-desc { color: var(--text-muted); font-size: 1.05rem; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 14px 26px; border-radius: var(--radius-full); font-weight: 700;
-      font-size: 0.98rem; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      text-align: center; cursor: pointer; position: relative; overflow: hidden;
-    }
-    .btn-whatsapp {
-      background: var(--whatsapp-green); color: #052410;
-      box-shadow: 0 10px 25px var(--whatsapp-glow);
-    }
-    .btn-whatsapp:hover {
-      background: #2fe772; transform: translateY(-2px);
-      box-shadow: 0 15px 30px var(--whatsapp-glow);
-    }
-    .btn-call {
-      background: rgba(255, 255, 255, 0.06); color: var(--text-main);
-      border: 1px solid var(--border-subtle); backdrop-filter: blur(10px);
-    }
-    .btn-call:hover {
-      background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-2px);
-    }
-    .btn-gold {
-      background: var(--gold-gradient); color: #1a1200; font-weight: 800;
-      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
-    }
-    .btn-gold:hover {
-      transform: translateY(-2px); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.45);
-      filter: brightness(1.08);
-    }
-
-    /* 3D Tilt Card Base with Specular Reflection */
-    .tilt-card {
-      transform-style: preserve-3d; perspective: 1000px;
-      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-    }
-    .tilt-card::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit;
-      pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
-      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 175, 55, 0.15) 0%, transparent 60%);
-    }
-    .tilt-card:hover::after { opacity: 1; }
-
-    /* ==========================================================================
-       HEADER & NAVIGATION
-       ========================================================================== */
-    .site-header {
-      position: sticky; top: 0; left: 0; width: 100%; z-index: 100;
-      padding: 16px 0; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      background: rgba(8, 9, 13, 0.85); border-bottom: 1px solid var(--border-subtle);
-    }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-    .brand-logo { display: flex; align-items: center; gap: 12px; }
-    .logo-badge {
-      width: 42px; height: 42px; border-radius: 12px; background: var(--gold-gradient);
-      display: flex; align-items: center; justify-content: center; color: #120e03;
-      font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
-    }
-    .brand-text h1 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
-    .brand-text p { font-size: 0.75rem; color: var(--gold-light); font-weight: 600; letter-spacing: 0.05em; }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
-    .nav-phone-link {
-      display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600;
-      color: var(--text-light); padding: 8px 14px; border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle);
-      transition: all 0.2s ease;
-    }
-    .nav-phone-link:hover { color: var(--gold-light); border-color: var(--border-gold); }
-
-    /* ==========================================================================
-       SECTION 1: HERO
-       ========================================================================== */
-    .hero-section { padding: 60px 0 80px 0; position: relative; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 50px; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
-      border-radius: var(--radius-full); background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border-gold); color: var(--gold-light); font-size: 0.82rem;
-      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px;
-    }
-    .hero-badge .pulsing-dot {
-      width: 8px; height: 8px; background: var(--whatsapp-green); border-radius: 50%;
-      box-shadow: 0 0 10px var(--whatsapp-green); animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-      70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-    }
-    .hero-title {
-      font-family: var(--font-display); font-size: clamp(2.3rem, 5vw, 3.8rem);
-      font-weight: 800; line-height: 1.12; margin-bottom: 20px; letter-spacing: -0.03em;
-    }
-    .hero-title .gold-gradient-text {
-      background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      display: inline-block;
-    }
-    .hero-subtitle { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--text-light); margin-bottom: 34px; line-height: 1.6; max-width: 540px; }
-    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
-    .hero-trust-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
-    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
-    .trust-item svg { color: var(--gold-light); flex-shrink: 0; }
-
-    /* Hero 3D Interactive Device Card */
-    .hero-visual { position: relative; }
-    .hero-device-wrapper {
-      position: relative; background: linear-gradient(145deg, rgba(30, 35, 55, 0.7) 0%, rgba(14, 16, 24, 0.9) 100%);
-      border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 16px;
-      box-shadow: var(--shadow-luxury); transform-style: preserve-3d;
-    }
-    .hero-device-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-    .browser-dots { display: flex; gap: 6px; }
-    .browser-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .browser-dot.red { background: #FF5F56; }
-    .browser-dot.yellow { background: #FFBD2E; }
-    .browser-dot.green { background: #27C93F; }
-    .browser-address {
-      background: rgba(0, 0, 0, 0.4); padding: 4px 14px; border-radius: var(--radius-full);
-      font-size: 0.75rem; color: var(--gold-light); display: flex; align-items: center; gap: 6px;
-      border: 1px solid rgba(212, 175, 55, 0.2);
-    }
-    .hero-mockup-inner { background: #090B10; border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.05); }
-    .mockup-gold-banner {
-      background: radial-gradient(circle at 50% 30%, #2a200f 0%, #0d0e14 100%);
-      padding: 24px 20px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-    }
-    .mockup-gold-badge { font-size: 0.7rem; color: var(--gold-light); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
-    .mockup-gold-title { font-family: var(--font-serif); font-size: 1.35rem; color: #FFFFFF; font-weight: 700; margin-bottom: 4px; }
-    .mockup-gold-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
-    .mockup-gold-btn {
-      display: inline-flex; align-items: center; gap: 6px; background: var(--whatsapp-green);
-      color: #03210d; font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: var(--radius-full);
-    }
-    .mockup-grid-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
-    .mockup-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 10px; text-align: center; }
-    .mockup-item-img {
-      height: 48px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(0, 0, 0, 0.5));
-      border-radius: 6px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
-    }
-    .mockup-item-title { font-size: 0.72rem; font-weight: 600; color: var(--text-light); }
-    .mockup-item-price { font-size: 0.72rem; color: var(--gold-light); font-weight: 700; }
-
-    /* Floating Badges */
-    .hero-floating-badge {
-      position: absolute; background: rgba(16, 18, 26, 0.9); backdrop-filter: blur(12px);
-      border: 1px solid var(--border-gold); border-radius: var(--radius-md); padding: 10px 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); display: flex; align-items: center; gap: 10px;
-      z-index: 10; animation: floatBadge 4s ease-in-out infinite;
-    }
-    .badge-top-right { top: -15px; right: -15px; }
-    .badge-bottom-left { bottom: -15px; left: -15px; animation-delay: -2s; }
-    @keyframes floatBadge {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    .floating-badge-icon {
-      width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
-    }
-    .badge-top-right .floating-badge-icon { background: rgba(37, 211, 102, 0.15); color: var(--whatsapp-green); }
-    .badge-bottom-left .floating-badge-icon { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); }
-    .floating-badge-text strong { display: block; font-size: 0.85rem; font-weight: 700; color: #FFFFFF; }
-    .floating-badge-text span { display: block; font-size: 0.72rem; color: var(--text-muted); }
-
-    /* ==========================================================================
-       SECTION 2: WHY YOU NEED A WEBSITE (BENEFITS)
-       ========================================================================== */
-    .benefits-section { padding: 80px 0; }
-    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
-    .benefit-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-      padding: 30px 24px; backdrop-filter: blur(10px); transition: all 0.3s ease;
-    }
-    .benefit-card:hover {
-      border-color: var(--border-gold); transform: translateY(-6px);
-      box-shadow: var(--shadow-luxury); background: var(--bg-card-hover);
-    }
-    .benefit-icon-wrapper {
-      width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.25); display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem; margin-bottom: 20px; transition: transform 0.3s ease;
-    }
-    .benefit-card:hover .benefit-icon-wrapper { transform: scale(1.1); background: rgba(212, 175, 55, 0.2); }
-    .benefit-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin-bottom: 10px; }
-    .benefit-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; }
-
-    /* ==========================================================================
-       SECTION 3: WHO I BUILD FOR (BUSINESS TYPES)
-       ========================================================================== */
-    .business-section { padding: 80px 0; }
-    .business-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .business-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-      padding: 22px 20px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: all 0.3s ease; backdrop-filter: blur(8px); position: relative;
-    }
-    .business-card:hover {
-      border-color: var(--border-gold); transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5); background: var(--bg-card-hover);
-    }
-    .business-card.popular-card {
-      border-color: rgba(212, 175, 55, 0.45);
-      background: linear-gradient(145deg, rgba(28, 32, 48, 0.75) 0%, rgba(14, 16, 25, 0.85) 100%);
-    }
-    .business-popular-tag {
-      position: absolute; top: 14px; right: 14px; font-size: 0.7rem; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 10px;
-      border-radius: var(--radius-full); background: var(--gold-gradient); color: #120e03;
-      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.35);
-    }
-    .business-icon-name { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-    .business-icon { font-size: 1.8rem; line-height: 1; }
-    .business-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--text-main); }
-    .business-benefit { font-size: 0.88rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 14px; }
-    .business-action-link {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem;
-      font-weight: 700; color: var(--gold-light); margin-top: auto;
-    }
-    .business-card:hover .business-action-link { gap: 10px; }
-
-    /* ==========================================================================
-       SECTION 4: DESIGN STYLES / DEMO GALLERY (3D CSS THUMBNAILS & MODAL)
-       ========================================================================== */
-    .demos-section { padding: 80px 0; }
-    .demos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-    .demo-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-      overflow: hidden; cursor: pointer; transition: all 0.35s ease; display: flex; flex-direction: column;
-    }
-    .demo-card:hover {
-      border-color: var(--border-gold-strong); transform: translateY(-8px); box-shadow: var(--shadow-luxury);
-    }
-    .demo-thumbnail {
-      height: 220px; position: relative; overflow: hidden; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .demo-pill-badge {
-      align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; padding: 4px 12px; border-radius: var(--radius-full);
-      background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #FFFFFF; z-index: 2;
-    }
-    .demo-sample-label {
-      align-self: flex-end; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.06em; padding: 4px 10px; border-radius: var(--radius-full);
-      background: var(--gold-gradient); color: #1a1200; z-index: 2;
-    }
-
-    /* CSS Website Flavors */
-    .thumb-jewellery { background: radial-gradient(circle at 60% 40%, #3d2a0d 0%, #150f05 70%, #080602 100%); }
-    .thumb-jewellery::after {
-      content: "👑 SHREE RATNAM JEWELLERS"; position: absolute; inset: 0; display: flex;
-      align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 1.1rem;
-      color: var(--gold-light); letter-spacing: 0.1em; text-shadow: 0 4px 20px rgba(212, 175, 55, 0.6); pointer-events: none;
-    }
-    .thumb-restaurant { background: radial-gradient(circle at 50% 50%, #4a150e 0%, #220805 70%, #0d0302 100%); }
-    .thumb-restaurant::after {
-      content: "🍷 ZAFRAN ROYAL DINE"; position: absolute; inset: 0; display: flex; align-items: center;
-      justify-content: center; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800;
-      color: #FFB37C; letter-spacing: 0.08em; text-shadow: 0 4px 20px rgba(255, 90, 95, 0.5); pointer-events: none;
-    }
-    .thumb-dental { background: radial-gradient(circle at 30% 30%, #093b32 0%, #051d18 70%, #020c0a 100%); }
-    .thumb-dental::after {
-      content: "✨ DR. MEHTA SMILE CARE"; position: absolute; inset: 0; display: flex; align-items: center;
-      justify-content: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
-      color: #5EEAD4; letter-spacing: 0.06em; text-shadow: 0 4px 20px rgba(45, 212, 191, 0.4); pointer-events: none;
-    }
-    .thumb-salon { background: radial-gradient(circle at 70% 30%, #461456 0%, #1d0726 70%, #0c0211 100%); }
-    .thumb-salon::after {
-      content: "⚡ THE VELVET LOUNGE & SPA"; position: absolute; inset: 0; display: flex; align-items: center;
-      justify-content: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
-      color: #F472B6; letter-spacing: 0.08em; text-shadow: 0 4px 20px rgba(244, 114, 182, 0.5); pointer-events: none;
-    }
-    .thumb-ngo { background: radial-gradient(circle at 40% 40%, #0f2d4a 0%, #071524 70%, #020810 100%); }
-    .thumb-ngo::after {
-      content: "🙏 SAMARPAN FOUNDATION"; position: absolute; inset: 0; display: flex; align-items: center;
-      justify-content: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
-      color: #93C5FD; letter-spacing: 0.06em; text-shadow: 0 4px 20px rgba(147, 197, 253, 0.4); pointer-events: none;
-    }
-    .thumb-realestate { background: radial-gradient(circle at 50% 30%, #382c16 0%, #161208 70%, #0a0803 100%); }
-    .thumb-realestate::after {
-      content: "🏛️ EMPIRE SIGNATURE ESTATES"; position: absolute; inset: 0; display: flex; align-items: center;
-      justify-content: center; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
-      color: var(--gold-light); letter-spacing: 0.08em; text-shadow: 0 4px 20px rgba(212, 175, 55, 0.5); pointer-events: none;
-    }
-
-    .demo-info { padding: 22px 20px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-    .demo-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
-    .demo-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 16px; }
-    .demo-click-btn {
-      display: inline-flex; align-items: center; justify-content: space-between; width: 100%; font-size: 0.85rem;
-      font-weight: 700; color: var(--gold-light); padding: 10px 14px; border-radius: var(--radius-sm);
-      background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.2s ease;
-    }
-    .demo-card:hover .demo-click-btn { background: var(--gold-gradient); color: #140e02; border-color: transparent; }
-
-    /* Interactive Preview Modal */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(4, 5, 8, 0.9); backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px); z-index: 1000; display: flex; align-items: center;
-      justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-    }
-    .modal-overlay.active { opacity: 1; pointer-events: auto; }
-    .modal-container {
-      background: #0D0F17; border: 1px solid var(--border-gold); border-radius: var(--radius-lg);
-      width: 100%; max-width: 860px; max-height: 90vh; display: flex; flex-direction: column;
-      overflow: hidden; box-shadow: var(--shadow-luxury); transform: scale(0.94) translateY(20px);
-      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .modal-overlay.active .modal-container { transform: scale(1) translateY(0); }
-    .modal-header {
-      display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(16, 18, 26, 0.8);
-    }
-    .modal-device-toggles { display: flex; gap: 8px; }
-    .device-toggle-btn {
-      padding: 6px 14px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700;
-      color: var(--text-muted); border: 1px solid var(--border-subtle); transition: all 0.2s ease;
-    }
-    .device-toggle-btn.active { color: #120e03; background: var(--gold-gradient); border-color: transparent; }
-    .modal-close-btn {
-      width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main); display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; transition: all 0.2s ease;
-    }
-    .modal-close-btn:hover { background: rgba(255, 255, 255, 0.2); transform: rotate(90deg); }
-    .modal-body { padding: 24px; overflow-y: auto; flex-grow: 1; }
-    .modal-preview-screen {
-      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); overflow: hidden;
-      margin-bottom: 24px; background: #06070A; transition: max-width 0.3s ease; margin-left: auto; margin-right: auto;
-    }
-    .modal-preview-screen.mobile-view {
-      max-width: 380px; border-radius: 28px; border: 4px solid #232738; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-    }
-    .preview-header-bar {
-      background: rgba(255, 255, 255, 0.04); padding: 12px 18px; display: flex;
-      align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .preview-brand-tag { font-family: var(--font-serif); font-size: 1.1rem; color: var(--gold-light); font-weight: 700; }
-    .preview-hero-showcase { padding: 36px 20px; text-align: center; background-size: cover; background-position: center; }
-    .preview-hero-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: #FFFFFF; margin-bottom: 10px; }
-    .preview-hero-sub { color: var(--text-light); font-size: 0.95rem; max-width: 480px; margin: 0 auto 20px auto; }
-    .preview-features-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; background: rgba(255, 255, 255, 0.02); }
-    .preview-feat { background: rgba(255, 255, 255, 0.03); padding: 12px; border-radius: 8px; text-align: center; }
-    .preview-feat-icon { font-size: 1.4rem; margin-bottom: 4px; }
-    .preview-feat-title { font-size: 0.8rem; font-weight: 700; color: #FFFFFF; }
-    .preview-feat-sub { font-size: 0.72rem; color: var(--text-muted); }
-    .modal-footer {
-      display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;
-      background: rgba(16, 18, 26, 0.95); border-top: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap; gap: 12px;
-    }
-    .modal-footer-info h4 { font-size: 1rem; font-weight: 700; }
-    .modal-footer-info p { font-size: 0.82rem; color: var(--text-muted); }
-
-    /* ==========================================================================
-       SECTION 5: HOW IT WORKS (3 SIMPLE STEPS)
-       ========================================================================== */
-    .steps-section { padding: 80px 0; }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .step-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-      padding: 34px 26px; backdrop-filter: blur(8px); transition: all 0.3s ease;
-    }
-    .step-card:hover { border-color: var(--border-gold); transform: translateY(-6px); box-shadow: var(--shadow-luxury); }
-    .step-number {
-      font-family: var(--font-display); font-size: 3.5rem; font-weight: 800; line-height: 1;
-      background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      opacity: 0.35; margin-bottom: 12px;
-    }
-    .step-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text-main); margin-bottom: 10px; }
-    .step-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.5; }
-
-    /* ==========================================================================
-       SECTION 6: PRICING (3 PLANS IN INR)
-       ========================================================================== */
-    .pricing-section { padding: 80px 0; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
-    .pricing-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-      padding: 36px 28px; display: flex; flex-direction: column; backdrop-filter: blur(10px);
-      transition: all 0.35s ease; position: relative;
-    }
-    .pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-luxury); }
-    .pricing-card.popular-plan {
-      border-color: var(--gold-primary);
-      background: linear-gradient(160deg, rgba(32, 38, 58, 0.9) 0%, rgba(16, 18, 28, 0.95) 100%);
-      box-shadow: 0 15px 40px -5px rgba(212, 175, 55, 0.2); transform: scale(1.03);
-    }
-    .pricing-card.popular-plan:hover { transform: scale(1.03) translateY(-6px); }
-    .plan-badge-top {
-      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-      background: var(--gold-gradient); color: #120e03; font-size: 0.72rem; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 16px; border-radius: var(--radius-full);
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); white-space: nowrap;
-    }
-    .plan-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
-    .plan-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 22px; }
-    .plan-price-wrap {
-      display: flex; align-items: baseline; gap: 6px; padding-bottom: 24px; margin-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .price-currency { font-size: 1.4rem; font-weight: 700; color: var(--gold-light); }
-    .price-amount { font-family: var(--font-display); font-size: 2.8rem; font-weight: 800; color: #FFFFFF; line-height: 1; }
-    .price-period { font-size: 0.85rem; color: var(--text-muted); }
-    .plan-features-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 30px; flex-grow: 1; }
-    .plan-feature-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: var(--text-light); }
-    .plan-feature-item svg { width: 18px; height: 18px; color: var(--whatsapp-green); flex-shrink: 0; margin-top: 3px; }
-
-    /* ==========================================================================
-       SECTION 7: WHY CHOOSE ME (REASONS & TESTIMONIAL PLACEHOLDER)
-       ========================================================================== */
-    .why-me-section { padding: 80px 0; }
-    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-bottom: 40px; }
-    .why-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-      padding: 26px 22px; transition: all 0.3s ease;
-    }
-    .why-card:hover { border-color: var(--border-gold); transform: translateY(-4px); }
-    .why-card-icon { font-size: 1.8rem; margin-bottom: 14px; }
-    .why-card-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
-    .why-card-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.45; }
-
-    .testimonial-placeholder-block {
-      background: rgba(212, 175, 55, 0.04); border: 2px dashed rgba(212, 175, 55, 0.3);
-      border-radius: var(--radius-lg); padding: 34px 28px; text-align: center;
-    }
-    .placeholder-badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--gold-light); background: rgba(212, 175, 55, 0.15);
-      padding: 4px 14px; border-radius: var(--radius-full); margin-bottom: 12px;
-    }
-    .placeholder-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #FFFFFF; margin-bottom: 8px; }
-    .placeholder-text { color: var(--text-muted); font-size: 0.92rem; max-width: 580px; margin: 0 auto; }
-
-    /* ==========================================================================
-       SECTION 8: FAQ (SIMPLE ACCORDION)
-       ========================================================================== */
-    .faq-section { padding: 80px 0; }
-    .faq-wrapper { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-    .faq-item {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-      overflow: hidden; transition: all 0.25s ease;
-    }
-    .faq-item.active { border-color: var(--border-gold); background: var(--bg-card-hover); }
-    .faq-question {
-      width: 100%; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;
-      text-align: left; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
-      color: var(--text-main); cursor: pointer;
-    }
-    .faq-icon {
-      width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.06);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: transform 0.3s ease, background 0.3s ease; color: var(--gold-light);
-    }
-    .faq-item.active .faq-icon { transform: rotate(45deg); background: var(--gold-gradient); color: #120e03; }
-    .faq-answer {
-      max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease;
-      padding: 0 24px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;
-    }
-    .faq-item.active .faq-answer { padding: 0 24px 22px 24px; max-height: 200px; }
-
-    /* ==========================================================================
-       SECTION 9: FINAL CALL TO ACTION & CONTACT
-       ========================================================================== */
-    .final-cta-section { padding: 80px 0 100px 0; }
-    .final-cta-card {
-      background: radial-gradient(circle at 50% 0%, rgba(38, 44, 68, 0.9) 0%, rgba(14, 16, 26, 0.95) 100%);
-      border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 60px 30px;
-      text-align: center; box-shadow: var(--shadow-luxury); position: relative; overflow: hidden;
-    }
-    .final-cta-card::before {
-      content: ""; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
-      width: 300px; height: 200px; background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .final-cta-title { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
-    .final-cta-desc { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-light); max-width: 580px; margin: 0 auto 34px auto; }
-    .final-cta-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-bottom: 30px; }
-    .phone-direct-display { display: inline-flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; color: var(--gold-light); }
-
-    /* Floating WhatsApp Button */
-    .floating-whatsapp {
-      position: fixed; bottom: 26px; right: 26px; z-index: 999; display: flex; align-items: center; gap: 10px;
-      background: var(--whatsapp-green); color: #03210d; padding: 12px 20px 12px 16px; border-radius: var(--radius-full);
-      font-weight: 700; font-size: 0.95rem; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .floating-whatsapp:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6); background: #2fe772; }
-    .floating-whatsapp svg { width: 26px; height: 26px; flex-shrink: 0; }
-    .whatsapp-ping {
-      position: absolute; top: -3px; right: -3px; width: 14px; height: 14px;
-      background: #FF3B30; border: 2px solid #08090D; border-radius: 50%;
-    }
-
-    .site-footer { padding: 30px 0; border-top: 1px solid var(--border-subtle); text-align: center; color: var(--text-muted); font-size: 0.85rem; }
-
-    /* Responsive */
-    @media (max-width: 992px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-subtitle { margin-left: auto; margin-right: auto; }
-      .hero-cta-group, .hero-trust-bar { justify-content: center; }
-      .steps-grid, .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
-      .pricing-card.popular-plan { transform: none; }
-      .pricing-card.popular-plan:hover { transform: translateY(-6px); }
-      .hero-visual { max-width: 540px; margin: 0 auto; }
-    }
-    @media (max-width: 640px) {
-      .site-header { padding: 12px 0; }
-      .nav-phone-link span { display: none; }
-      .hero-section { padding: 40px 0 60px 0; }
-      .hero-title { font-size: 2.2rem; }
-      .hero-cta-group .btn { width: 100%; }
-      .floating-whatsapp span { display: none; }
-      .floating-whatsapp { padding: 14px; bottom: 20px; right: 20px; }
-      .modal-footer { flex-direction: column; align-items: stretch; text-align: center; }
-      .modal-footer .btn { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Scroll-Reactive Subtle Pixel Polygon Canvas -->
+  <canvas class="bg-pixel-canvas" id="bg-pixel-canvas" aria-hidden="true"></canvas>
 
-  <!-- ================= HEADER & NAV ================= -->
+  <!-- Tactile SVG Paper Grain Overlay -->
+  <svg class="paper-grain" aria-hidden="true" width="100%" height="100%">
+    <filter id="archival-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#archival-grain)" />
+  </svg>
+
+  <!-- Crisp 3px Scroll Progress Rule -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle 4-Edge Rainbow / Track Aura While Music Plays -->
+  <div class="music-aura" id="music-aura" aria-hidden="true"></div>
+
+  <!-- Minimal Unhurried Type Reveal Curtain (~2.0s, once per session) -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="intro-inner">
+      <div class="intro-wordmark">
+        <span id="intro-typed"></span><span id="intro-dot" class="intro-dot"></span><span class="pixel-cursor" aria-hidden="true"></span>
+      </div>
+      <div class="intro-prism-bar" id="intro-prism-bar">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Minimal Header -->
   <header class="site-header" id="site-header">
-    <div class="container nav-inner">
-      <a href="#" class="brand-logo">
-        <div class="logo-badge" id="header-logo-badge">V</div>
-        <div class="brand-text">
-          <h1 id="header-name">Viren Jain</h1>
-          <p id="header-tagline">Freelance Web Designer</p>
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" id="brand-mark">yash.</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#about">about</a>
+        <a href="#what-i-do">what i do</a>
+        <a href="#projects" id="nav-projects">projects</a>
+        <a href="#clients" id="nav-clients">clients</a>
+        <a href="#contact">contact</a>
+      </nav>
+
+      <div class="header-meta">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch color theme" aria-label="Switch color theme">
+          <span class="theme-swatches" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="theme-label" id="theme-label">paper</span>
+        </button>
+
+        <button type="button" class="header-music-btn" id="header-music-btn" title="Open vinyl music player">
+          <span class="music-bars-mini" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="music-btn-text">music</span>
+        </button>
+
+        <span class="live-clock" id="live-clock" title="Local time (IST)">IST --:--</span>
+
+        <span class="status-pill" id="header-status">
+          <span class="pixel-dot" aria-hidden="true"></span>
+          <span id="header-status-text">open for work</span>
+        </span>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span class="menu-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link">about</a>
+        <a href="#what-i-do" class="mobile-nav-link">what i do</a>
+        <a href="#projects" class="mobile-nav-link" id="mnav-projects">projects</a>
+        <a href="#clients" class="mobile-nav-link" id="mnav-clients">clients</a>
+        <a href="#contact" class="mobile-nav-link">contact</a>
+        <div class="mobile-nav-meta">
+          <span class="status-pill mobile-status-pill" id="mobile-status">
+            <span class="pixel-dot" aria-hidden="true"></span>
+            <span id="mobile-status-text">open for work</span>
+          </span>
+          <span class="mono-meta" id="mobile-clock">IST --:--</span>
         </div>
-      </a>
-      <div class="nav-actions">
-        <a href="tel:7350144306" class="nav-phone-link" id="header-call-btn">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
-          </svg>
-          <span id="header-phone-text">Call 7350144306</span>
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="header-wa-btn" style="padding: 9px 18px; font-size: 0.88rem;">
-          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
-          </svg>
-          <span>WhatsApp</span>
-        </a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ================= 1. HERO SECTION ================= -->
-    <section class="hero-section" id="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="pulsing-dot"></span>
-            <span id="hero-availability">Available for New Projects in India</span>
-          </div>
-          <h1 class="hero-title" id="hero-headline">
-            Get A Website That Brings <span class="gold-gradient-text">More Customers</span> To Your Doorstep.
-          </h1>
-          <p class="hero-subtitle" id="hero-subheadline">
-            Hi, I'm Viren Jain. I design luxury, modern websites for Indian businesses that look stunning, build deep trust, and bring daily calls & orders.
-          </p>
-          <div class="hero-cta-group">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="hero-whatsapp-btn">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
-              </svg>
-              <span>Chat on WhatsApp</span>
-            </a>
-            <a href="tel:7350144306" class="btn btn-call" id="hero-call-btn">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
-              </svg>
-              <span>Call Now</span>
-            </a>
-          </div>
-          <div class="hero-trust-bar" id="hero-trust-bar"></div>
+  <main id="top">
+    <!-- ================= 1. HERO ================= -->
+    <section class="section hero-section" id="hero" data-tint="hero">
+      <div class="container">
+        <div class="hero-eyebrow hero-stagger">
+          <span class="pixel-tag pixel-tag-coral" id="hero-role">cse student &amp; builder</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span class="mono-meta" id="hero-location">pune, india</span>
         </div>
 
-        <!-- 3D Interactive Hero Showcase Card -->
-        <div class="hero-visual">
-          <div class="hero-floating-badge badge-top-right">
-            <div class="floating-badge-icon">📞</div>
-            <div class="floating-badge-text">
-              <strong>+45% More Calls</strong>
-              <span>Direct via WhatsApp</span>
-            </div>
-          </div>
+        <h1 class="hero-headline hero-stagger" id="hero-headline">
+          hey, i'm yash. i build websites, ai automations &amp; designs.
+        </h1>
 
-          <div class="hero-device-wrapper tilt-card" id="hero-tilt-card">
-            <div class="hero-device-header">
-              <div class="browser-dots">
-                <span class="browser-dot red"></span>
-                <span class="browser-dot yellow"></span>
-                <span class="browser-dot green"></span>
-              </div>
-              <div class="browser-address"><span>🔒</span> yourbusiness.in</div>
-              <span style="font-size: 0.72rem; color: var(--gold-light);">★ 5.0 Star</span>
-            </div>
-            <div class="hero-mockup-inner">
-              <div class="mockup-gold-banner">
-                <span class="mockup-gold-badge">Royal Craftsmanship</span>
-                <div class="mockup-gold-title">Shree Ratnam Jewellers</div>
-                <div class="mockup-gold-sub">22K Gold & Solitaire Diamonds • Jaipur & Mumbai</div>
-                <div class="mockup-gold-btn"><span>💬 WhatsApp Inquiry</span></div>
-              </div>
-              <div class="mockup-grid-preview">
-                <div class="mockup-item">
-                  <div class="mockup-item-img">💍</div>
-                  <div class="mockup-item-title">Bridal Polki Set</div>
-                  <div class="mockup-item-price">Inquire on WhatsApp</div>
-                </div>
-                <div class="mockup-item">
-                  <div class="mockup-item-img">✨</div>
-                  <div class="mockup-item-title">Diamond Bangles</div>
-                  <div class="mockup-item-price">Inquire on WhatsApp</div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <p class="hero-subtext hero-stagger" id="hero-subtext"></p>
 
-          <div class="hero-floating-badge badge-bottom-left">
-            <div class="floating-badge-icon">⚡</div>
-            <div class="floating-badge-text">
-              <strong>Ready in 3-5 Days</strong>
-              <span>Fast & Hassle-free</span>
+        <div class="hero-actions hero-stagger">
+          <a href="#contact" class="btn btn-ink" id="hero-primary-cta">
+            <span id="hero-primary-label">get in touch</span>
+            <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+          </a>
+          <a href="#clients" class="btn btn-paper" id="hero-secondary-cta">
+            <span id="hero-secondary-label">see my work</span>
+          </a>
+          <button type="button" class="btn-ghost-copy" id="hero-copy-email" title="Copy email">
+            <span class="mono-meta" id="hero-email-label">yashnahata933@gmail.com</span>
+            <span class="pixel-micro">copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. ABOUT ================= -->
+    <section class="section" id="about" data-tint="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="pixel-index">01</span>
+          <h2 class="section-title" id="about-title">about</h2>
+        </div>
+
+        <div class="about-layout">
+          <figure class="portrait-frame reveal-block">
+            <span class="pixel-cross tl" aria-hidden="true"></span>
+            <span class="pixel-cross br" aria-hidden="true"></span>
+            <div class="portrait-img-wrap">
+              <img id="about-pfp" src="" alt="Yash Nahata" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="portrait-caption">
+              <span class="mono-meta" id="about-caption">yash nahata · pune</span>
+              <a href="https://github.com/oohyash" target="_blank" rel="noopener noreferrer" class="github-icon-link" id="about-github-link" aria-label="GitHub profile" title="GitHub">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+            </figcaption>
+          </figure>
+
+          <div class="about-copy reveal-block">
+            <div id="about-paragraphs"></div>
+            <div class="focus-block">
+              <span class="mono-label" id="focus-label">things i actually work with</span>
+              <div class="tools-list" id="focus-list"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 2. WHY YOU NEED A WEBSITE ================= -->
-    <section class="benefits-section" id="why-website">
+    <!-- ================= 3. WHAT I DO (DECLUTTERED COMPACT INDEX + MODAL TRIGGERS) ================= -->
+    <section class="section" id="what-i-do" data-tint="services">
       <div class="container">
-        <div class="section-head">
-          <div class="section-tag">Direct Growth</div>
-          <h2 class="section-title">Why Your Business <span class="gold-text">Needs A Website</span></h2>
-          <p class="section-desc">Having only Instagram or JustDial is not enough. Here is how a real website grows your cash flow.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="pixel-index">02</span>
+            <h2 class="section-title" id="whatido-title">what i do</h2>
+          </div>
+          <p class="section-sub" id="whatido-subtitle"></p>
         </div>
-        <div class="benefits-grid" id="benefits-grid"></div>
+
+        <div class="skills-compact-list reveal-block" id="skills-compact-list"></div>
+
+        <div class="explore-actions-bar reveal-block" id="explore-actions-bar">
+          <button type="button" class="btn btn-ink" id="open-services-btn">
+            <span id="services-trigger-btn">explore my 5 skills</span>
+            <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+          </button>
+          <button type="button" class="btn btn-paper" id="open-niches-btn">
+            <span id="niches-trigger-btn">explore 12 business categories</span>
+            <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ================= 3. WHO I BUILD FOR ================= -->
-    <section class="business-section" id="who-i-build-for">
+    <!-- ================= 4. PERSONAL PROJECTS ================= -->
+    <section class="section" id="projects" data-tint="projects">
       <div class="container">
-        <div class="section-head">
-          <div class="section-tag">Custom Crafted</div>
-          <h2 class="section-title">Who I <span class="gold-text">Build For</span></h2>
-          <p class="section-desc">Tailor-made designs for Indian businesses with one goal: more genuine client inquiries.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="pixel-index">03</span>
+            <h2 class="section-title" id="projects-title">my projects</h2>
+          </div>
+          <p class="section-sub" id="projects-subtitle"></p>
         </div>
-        <div class="business-grid" id="business-grid"></div>
+
+        <div class="showcase-grid" id="projects-grid"></div>
       </div>
     </section>
 
-    <!-- ================= 4. DESIGN STYLES / DEMO GALLERY ================= -->
-    <section class="demos-section" id="demo-gallery">
+    <!-- ================= 5. CLIENTS & REVIEW ================= -->
+    <section class="section" id="clients" data-tint="clients">
       <div class="container">
-        <div class="section-head">
-          <div class="section-tag">Click To Preview</div>
-          <h2 class="section-title">Design Styles & <span class="gold-text">Demo Gallery</span></h2>
-          <p class="section-desc">Click any style card to view a live interactive mockup designed for Indian clientele.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="pixel-index">04</span>
+            <h2 class="section-title" id="clients-title">clients</h2>
+          </div>
+          <p class="section-sub" id="clients-subtitle"></p>
         </div>
-        <div class="demos-grid" id="demos-grid"></div>
+
+        <div class="showcase-grid" id="clients-grid"></div>
+
+        <div class="reviews-wrap" id="reviews-wrap"></div>
       </div>
     </section>
 
-    <!-- ================= 5. HOW IT WORKS ================= -->
-    <section class="steps-section" id="how-it-works">
+    <!-- ================= 6. WHY WORK WITH ME ================= -->
+    <section class="section" id="why-me" data-tint="why">
       <div class="container">
-        <div class="section-head">
-          <div class="section-tag">Super Easy Process</div>
-          <h2 class="section-title">How It <span class="gold-text">Works</span></h2>
-          <p class="section-desc">No complicated tech work for you. I handle design, setup, and launch from start to finish.</p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="pixel-index">05</span>
+            <h2 class="section-title" id="why-title">why work with me</h2>
+          </div>
+          <p class="section-sub" id="why-subtitle"></p>
         </div>
-        <div class="steps-grid" id="steps-grid"></div>
-      </div>
-    </section>
 
-    <!-- ================= 6. PRICING ================= -->
-    <section class="pricing-section" id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-tag">Honest Pricing</div>
-          <h2 class="section-title">Simple Plans in <span class="gold-text">INR (₹)</span></h2>
-          <p class="section-desc">Clear prices with zero hidden charges. Choose what fits your business stage.</p>
-        </div>
-        <div class="pricing-grid" id="pricing-grid"></div>
-      </div>
-    </section>
-
-    <!-- ================= 7. WHY CHOOSE ME ================= -->
-    <section class="why-me-section" id="why-choose-me">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-tag">The Personal Touch</div>
-          <h2 class="section-title">Why Work With <span class="gold-text">Viren Jain</span></h2>
-          <p class="section-desc">Big agencies charge heavy fees and disappear. You deal directly with me, every single time.</p>
-        </div>
         <div class="why-grid" id="why-grid"></div>
-
-        <!-- Clearly Marked Placeholder Block for Client Reviews to fill later -->
-        <div class="testimonial-placeholder-block">
-          <span class="placeholder-badge">Client Reviews (Space Reserved)</span>
-          <h3 class="placeholder-title">Recent Client Experiences Coming Soon</h3>
-          <p class="placeholder-text">
-            I believe in 100% honesty. As your website launches and delivers real inquiries, I'll place genuine business owner video & text feedback right here.
-          </p>
-        </div>
       </div>
     </section>
 
-    <!-- ================= 8. FAQ ================= -->
-    <section class="faq-section" id="faq">
+    <!-- ================= 7. REACH OUT (COMPACT + ACTION-TRIGGERED FORM MODAL) ================= -->
+    <section class="section contact-section" id="contact" data-tint="contact">
       <div class="container">
-        <div class="section-head">
-          <div class="section-tag">Clear Answers</div>
-          <h2 class="section-title">Frequently Asked <span class="gold-text">Questions</span></h2>
-          <p class="section-desc">Quick answers to common questions asked by Indian shop and business owners.</p>
-        </div>
-        <div class="faq-wrapper" id="faq-wrapper"></div>
-      </div>
-    </section>
-
-    <!-- ================= 9. FINAL CALL TO ACTION & CONTACT ================= -->
-    <section class="final-cta-section" id="contact">
-      <div class="container">
-        <div class="final-cta-card">
-          <div class="section-tag" style="margin-bottom: 20px;">Ready For More Calls?</div>
-          <h2 class="final-cta-title">
-            Let's Build A Website That <br><span class="gold-text">Makes Your Rivals Jealous</span>.
-          </h2>
-          <p class="final-cta-desc">
-            Send me a WhatsApp message or call me directly. Tell me your business name, and I will share free suggestions today.
-          </p>
-          <div class="final-cta-buttons">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="final-whatsapp-btn">
-              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
-              </svg>
-              <span>Chat on WhatsApp</span>
-            </a>
-            <a href="tel:7350144306" class="btn btn-call" id="final-call-btn">
-              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
-              </svg>
-              <span>Call 7350144306</span>
-            </a>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="pixel-index">06</span>
+            <h2 class="section-title" id="contact-title">reach out</h2>
           </div>
-          <div class="phone-direct-display">
-            <span>Direct Line:</span>
-            <a href="tel:7350144306" style="text-decoration: underline; color: #FFFFFF;">+91 73501 44306</a>
+          <p class="section-sub" id="contact-subtitle"></p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="paper-panel">
+            <span class="mono-label">direct lines</span>
+            <div class="direct-rows">
+              <div class="direct-row">
+                <span class="direct-key">phone / whatsapp</span>
+                <div class="direct-val-group">
+                  <span class="mono-val" id="contact-phone-display">+91 00000 00000</span>
+                  <button type="button" class="mini-copy-btn" id="copy-phone-btn" aria-label="Copy phone number">copy</button>
+                </div>
+              </div>
+              <div class="direct-row">
+                <span class="direct-key">email</span>
+                <div class="direct-val-group">
+                  <span class="mono-val" id="contact-email-display">yashnahata933@gmail.com</span>
+                  <button type="button" class="mini-copy-btn" id="copy-email-btn" aria-label="Copy email">copy</button>
+                </div>
+              </div>
+              <div class="direct-row" id="socials-row" hidden>
+                <span class="direct-key">elsewhere</span>
+                <div class="socials-links" id="socials-links"></div>
+              </div>
+            </div>
+
+            <div class="quick-divider">
+              <div class="quick-head">
+                <span class="mono-label" id="quick-title">quick whatsapp enquiries</span>
+              </div>
+              <div class="quick-chips" id="quick-chips"></div>
+            </div>
+          </div>
+
+          <div class="paper-panel enquiry-launcher-panel" id="enquiry-launcher">
+            <span class="pixel-tag pixel-tag-emerald">EN / मराठी / हिन्दी</span>
+            <h3 class="launcher-title" id="launcher-title">send an enquiry</h3>
+            <p class="launcher-sub" id="launcher-sub">available in English, मराठी &amp; हिन्दी — formats your message ready to open in WhatsApp.</p>
+
+            <div class="launcher-actions">
+              <button type="button" class="btn btn-ink" id="open-enquiry-btn">
+                <span id="launcher-btn-text">open enquiry form</span>
+                <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+              </button>
+            </div>
+
+            <div class="launcher-langs">
+              <span class="mono-meta">jump straight in:</span>
+              <div class="launcher-lang-pills">
+                <button type="button" class="quick-chip launch-lang-btn" data-open-lang="en">English -&gt;</button>
+                <button type="button" class="quick-chip launch-lang-btn" data-open-lang="mr">मराठी -&gt;</button>
+                <button type="button" class="quick-chip launch-lang-btn" data-open-lang="hi">हिन्दी -&gt;</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -886,581 +325,236 @@
   </main>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="current-year"></span> Viren Jain. Crafted for Indian businesses with luxury & precision.</p>
+  <footer class="site-footer" id="site-footer">
+    <canvas class="footer-pixel-canvas" id="footer-pixel-canvas" aria-hidden="true"></canvas>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark-sm" id="footer-brand">yash.</span>
+        <span class="mono-meta" id="footer-copy">yash nahata — 2026</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono-meta footer-hint">move cursor across paper</span>
+        <a href="#top" class="back-top">back to top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
-  <a href="#" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" id="floating-whatsapp-btn" aria-label="Chat with Viren on WhatsApp">
-    <span class="whatsapp-ping"></span>
-    <svg fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
-    </svg>
-    <span>Chat with Viren</span>
-  </a>
+  <!-- ================= FLOATING VINYL DISC MUSIC WIDGET ================= -->
+  <aside class="music-dock" id="music-dock" aria-label="Music player" hidden>
+    <button type="button" class="music-pill" id="music-pill-toggle" aria-expanded="false">
+      <span class="mini-vinyl" id="mini-vinyl">
+        <img id="mini-vinyl-cover" src="" alt="" decoding="async">
+        <span class="vinyl-spindle"></span>
+      </span>
+      <span class="mini-track-info">
+        <strong id="mini-track-title">Comfortably Numb</strong>
+        <span id="mini-track-artist">Pink Floyd</span>
+      </span>
+      <span class="pixel-micro" id="mini-play-label">play</span>
+    </button>
 
-  <!-- ================= INTERACTIVE PREVIEW MODAL ================= -->
-  <div class="modal-overlay" id="demo-modal" role="dialog" aria-modal="true">
-    <div class="modal-container">
-      <div class="modal-header">
-        <div class="modal-device-toggles">
-          <button class="device-toggle-btn active" id="toggle-desktop">💻 Laptop View</button>
-          <button class="device-toggle-btn" id="toggle-mobile">📱 Phone View</button>
-        </div>
-        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Preview">✕</button>
+    <div class="music-deck" id="music-deck" hidden>
+      <div class="deck-prism-bar" id="deck-prism-bar" aria-hidden="true"></div>
+
+      <div class="deck-header">
+        <span class="pixel-tag" id="deck-album-tag">THE WALL / PRISM</span>
+        <button type="button" class="deck-collapse-btn" id="deck-collapse-btn" aria-label="Minimize music player">–</button>
       </div>
 
-      <div class="modal-body">
-        <div class="modal-preview-screen" id="modal-preview-screen">
-          <div class="preview-header-bar">
-            <div class="preview-brand-tag" id="modal-preview-brand">Brand Name</div>
-            <div style="font-size: 0.75rem; color: var(--gold-light); border: 1px solid rgba(212, 175, 55, 0.3); padding: 4px 10px; border-radius: 20px;">
-              Live Interactive Demo
+      <div class="turntable-stage">
+        <div class="vinyl-platter" id="vinyl-platter">
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">
+              <img id="deck-cover-img" src="" alt="" decoding="async">
             </div>
+            <div class="vinyl-spindle-lg"></div>
           </div>
-          <div class="preview-hero-showcase" id="modal-preview-banner">
-            <h3 class="preview-hero-title" id="modal-preview-title">Luxury Sample Design</h3>
-            <p class="preview-hero-sub" id="modal-preview-sub">Crafted for maximum visual grandeur and direct customer calls.</p>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="modal-whatsapp-cta" style="padding: 10px 20px; font-size: 0.85rem;">
-              <span>Request A Site Like This</span>
-            </a>
+          <div class="tonearm" id="tonearm" aria-hidden="true">
+            <span class="tonearm-pivot"></span>
+            <span class="tonearm-stick"></span>
+            <span class="tonearm-head"></span>
           </div>
-          <div class="preview-features-row" id="modal-preview-features"></div>
+        </div>
+
+        <div class="deck-track-meta">
+          <h3 class="deck-title" id="deck-track-title">Comfortably Numb</h3>
+          <p class="deck-artist" id="deck-track-artist">Pink Floyd</p>
         </div>
       </div>
 
-      <div class="modal-footer">
-        <div class="modal-footer-info">
-          <h4 id="modal-footer-style-name">Selected Style</h4>
-          <p>Every website is 100% custom-tailored with your photos, logo, and phone number.</p>
+      <div class="deck-progress-wrap">
+        <input type="range" id="deck-seek" class="deck-seek" min="0" max="100" value="0" aria-label="Seek track">
+        <div class="deck-times">
+          <span class="mono-meta" id="deck-time-cur">0:00</span>
+          <span class="mono-meta" id="deck-time-dur">0:30</span>
         </div>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="modal-footer-book-btn">
-          <span>Get This Style on WhatsApp</span>
+      </div>
+
+      <div class="deck-controls">
+        <button type="button" class="deck-ctrl-btn" id="deck-prev" aria-label="Previous track">◀◀</button>
+        <button type="button" class="deck-play-btn" id="deck-play" aria-label="Play or pause">▶ play</button>
+        <button type="button" class="deck-ctrl-btn" id="deck-next" aria-label="Next track">▶▶</button>
+      </div>
+
+      <div class="deck-tracks-list" id="deck-tracks-list"></div>
+    </div>
+
+    <audio id="bg-audio" preload="none"></audio>
+  </aside>
+
+  <!-- ================= WHAT I DO (5 SKILLS) MODAL ================= -->
+  <div class="lightbox" id="services-modal" role="dialog" aria-modal="true" aria-labelledby="services-modal-title" hidden>
+    <div class="lightbox-backdrop" id="services-backdrop"></div>
+    <div class="lightbox-sheet niches-sheet">
+      <div class="lightbox-header sticky-modal-head">
+        <div>
+          <span class="pixel-tag pixel-tag-cobalt">5 core skills</span>
+          <h3 class="lightbox-title" id="services-modal-title" style="margin-top:8px;">what i do</h3>
+          <p class="niches-modal-sub" id="services-modal-sub"></p>
+        </div>
+        <button type="button" class="lb-close" id="services-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="services-modal-grid" id="services-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- ================= WHO I BUILD FOR (12 NICHES) MODAL ================= -->
+  <div class="lightbox" id="niches-modal" role="dialog" aria-modal="true" aria-labelledby="niches-modal-title" hidden>
+    <div class="lightbox-backdrop" id="niches-backdrop"></div>
+    <div class="lightbox-sheet niches-sheet">
+      <div class="lightbox-header sticky-modal-head">
+        <div>
+          <span class="pixel-tag pixel-tag-coral">tailor-made for indian businesses</span>
+          <h3 class="lightbox-title" id="niches-modal-title" style="margin-top:8px;">who i build for</h3>
+          <p class="niches-modal-sub" id="niches-modal-sub"></p>
+        </div>
+        <button type="button" class="lb-close" id="niches-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="niches-toolbar">
+        <div class="filter-bar" id="niches-filter-bar">
+          <button type="button" class="filter-btn active" data-niche-filter="all">all (12)</button>
+          <button type="button" class="filter-btn" data-niche-filter="popular">popular (5)</button>
+        </div>
+      </div>
+
+      <div class="niches-grid" id="niches-grid"></div>
+    </div>
+  </div>
+
+  <!-- ================= ENQUIRY FORM MODAL (EN / मराठी / हिन्दी) ================= -->
+  <div class="lightbox" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="form-heading" hidden>
+    <div class="lightbox-backdrop" id="enquiry-backdrop"></div>
+    <div class="lightbox-sheet enquiry-sheet" id="enquiry-panel">
+      <div class="lightbox-header sticky-modal-head">
+        <div>
+          <h3 class="form-heading" id="form-heading">send an enquiry</h3>
+          <p class="form-sub" id="form-sub"></p>
+        </div>
+        <button type="button" class="lb-close" id="enquiry-close" aria-label="Close enquiry form">✕</button>
+      </div>
+
+      <div class="enquiry-lang-row">
+        <span class="mono-meta">language:</span>
+        <div class="lang-switch" role="group" aria-label="Form language">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+      </div>
+
+      <form id="enquiry-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" id="label-type">what is this about?</label>
+          <div class="type-chips" id="form-type-chips"></div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="input-name" id="label-name">your name</label>
+            <input type="text" id="input-name" class="paper-input" autocomplete="name" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-org" id="label-org">business / college / project (optional)</label>
+            <input type="text" id="input-org" class="paper-input" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-note" id="label-note">short note</label>
+          <textarea id="input-note" class="paper-input paper-textarea" rows="3" required></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" id="label-reply">preferred reply</label>
+          <div class="reply-toggle" id="reply-toggle"></div>
+        </div>
+
+        <div class="preview-box">
+          <span class="mono-label" id="label-preview">message preview</span>
+          <pre class="preview-text" id="message-preview"></pre>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <p class="placeholder-hint" id="placeholder-hint" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-ink" id="submit-wa-btn">
+            <span id="submit-btn-text">open in whatsapp</span>
+            <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+          </button>
+          <button type="button" class="btn btn-paper" id="copy-msg-btn">
+            <span id="copy-btn-text">copy message</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SCREENSHOT LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="customer-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lightbox-backdrop" id="lb-backdrop"></div>
+    <div class="lightbox-sheet">
+      <div class="lightbox-header sticky-modal-head">
+        <div class="lightbox-title-wrap">
+          <span class="pixel-tag" id="lb-year">2026</span>
+          <h3 class="lightbox-title" id="lb-title">9INE ALPHA</h3>
+          <span class="mono-meta" id="lb-location">talegaon dabhade, pune</span>
+        </div>
+        <button type="button" class="lb-close" id="lb-close" aria-label="Close preview">✕</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <div class="lb-image-frame" id="lb-image-frame">
+          <img id="lb-active-img" src="" alt="" decoding="async">
+        </div>
+        <div class="lb-caption-bar">
+          <span class="mono-meta" id="lb-caption"></span>
+          <span class="mono-meta" id="lb-counter">1 / 3</span>
+        </div>
+      </div>
+
+      <div class="lightbox-thumbs" id="lb-thumbs"></div>
+
+      <div class="lightbox-footer">
+        <div class="lb-meta">
+          <p class="lb-summary" id="lb-summary"></p>
+          <div class="lb-tags" id="lb-tags"></div>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ink lb-visit-btn" id="lb-visit">
+          <span id="lb-visit-label">visit site</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       JAVASCRIPT LOGIC & CONFIG (EASY EDITING IN ONE PLACE)
-       ========================================================================== -->
-  <script>
-    /* ==========================================================================
-       CONFIG OBJECT: EDIT ALL WEBSITE TEXTS, NUMBERS & CONTENT HERE!
-       Everything on the page is automatically rendered from this CONFIG object.
-       ========================================================================== */
-    const CONFIG = {
-      // 1. Personal & Contact Info
-      designerName: "Viren Jain",
-      phone: "7350144306",
-      phoneFormatted: "+91 73501 44306",
-      whatsappNumber: "917350144306",
-      whatsappMessage: "Hi Viren, I saw your website and want a best website for my business.",
-      tagline: "Freelance Web Designer in India",
-      availabilityText: "Available for New Projects in India",
+  <!-- Quiet Pixel Toast -->
+  <div class="pixel-toast" id="pixel-toast" role="status" aria-live="polite" hidden>copied.</div>
 
-      // 2. Hero Section Content
-      hero: {
-        headline: 'Get A Website That Brings <span class="gold-gradient-text">More Customers</span> To Your Doorstep.',
-        subheadline: "Hi, I'm Viren Jain. I design luxury, modern websites for Indian businesses that look stunning, build deep trust, and bring daily calls & orders.",
-        trustItems: [
-          "⚡ Delivery in 3-5 Days",
-          "📱 100% Mobile Friendly",
-          "💬 WhatsApp Ordering Ready",
-          "📍 Google Maps Integration"
-        ]
-      },
-
-      // 3. Why You Need A Website (Benefits)
-      benefits: [
-        {
-          icon: "🔍",
-          title: "Customers Find You on Google",
-          desc: "When people search for your business or service in your city, your professional website appears on top."
-        },
-        {
-          icon: "👑",
-          title: "Look 100% Trustworthy",
-          desc: "A rich, modern website proves you are a genuine, premium business and beats small local competitors."
-        },
-        {
-          icon: "📞",
-          title: "Calls & Orders 24x7",
-          desc: "Your website works for you day and night. Customers browse your catalog and send direct WhatsApp messages."
-        },
-        {
-          icon: "🚀",
-          title: "Stand Out from Competitors",
-          desc: "Show your best photos, reviews, and offers in one beautiful place that makes customers choose you first."
-        },
-        {
-          icon: "📈",
-          title: "Grow Your Business Faster",
-          desc: "Share your professional link on Instagram, WhatsApp status, and Google Business profile with pride."
-        }
-      ],
-
-      // 4. Who I Build For (Business Types)
-      businessTypes: [
-        { name: "Jewellery Shops", icon: "💍", benefit: "Showcase gold, polki & diamond designs and get high-value buyer calls.", popular: true },
-        { name: "Restaurants & Cafes", icon: "🍽️", benefit: "Show your mouth-watering menu and take direct table reservations.", popular: true },
-        { name: "Dentists & Clinics", icon: "🦷", benefit: "Patients see your treatments and book appointments in one tap.", popular: true },
-        { name: "Doctors & Medical", icon: "🩺", benefit: "Build patient confidence and get direct phone inquiries easily.", popular: true },
-        { name: "Real Estate Agents", icon: "🏢", benefit: "Show luxury photos of flats, villas & plots to serious high-budget buyers.", popular: true },
-        { name: "Foundations & NGOs", icon: "🤝", benefit: "Share your noble charity work, social proof, and receive direct donations.", popular: false },
-        { name: "Salons & Spas", icon: "✂️", benefit: "Attract premium clients with style galleries and instant slot bookings.", popular: false },
-        { name: "Gyms & Fitness Centers", icon: "🏋️", benefit: "Display your workout equipment, coaches, and monthly membership plans.", popular: false },
-        { name: "Interior Designers", icon: "🛋️", benefit: "Display stunning before-after home transformations like a luxury magazine.", popular: false },
-        { name: "Coaching & Classes", icon: "📚", benefit: "Get new student admissions with clear batch timings, fees, and results.", popular: false },
-        { name: "Wedding Photographers", icon: "📸", benefit: "Impress brides and grooms with a grand cinematic portfolio showcase.", popular: false },
-        { name: "CAs & Lawyers", icon: "⚖️", benefit: "Look like a dependable, highly respected firm to high-value corporate clients.", popular: false }
-      ],
-
-      // 5. Design Styles / Demo Gallery (Indian Visual Flavours)
-      demos: [
-        {
-          id: "jewellery",
-          thumbClass: "thumb-jewellery",
-          badge: "Luxury Gold",
-          title: "Luxury Gold Jewellery Style",
-          desc: "Dark royal velvet aesthetic with gleaming gold accents, high-ticket bridal showcase and instant WhatsApp inquiries.",
-          previewBrand: "Shree Ratnam Jewellers",
-          previewTitle: "Royal Indian Gold & Solitaire Diamonds",
-          previewSub: "Handcrafted heritage jewellery designed for grand Indian weddings.",
-          features: [
-            { icon: "👑", title: "Royal Catalog", sub: "Gold, Polki & Diamonds" },
-            { icon: "💬", title: "1-Tap WhatsApp", sub: "Direct Price Quotes" },
-            { icon: "📍", title: "Store Locator", sub: "Google Maps Nav" }
-          ]
-        },
-        {
-          id: "restaurant",
-          thumbClass: "thumb-restaurant",
-          badge: "Warm & Tasty",
-          title: "Warm & Tasty Dine-in Style",
-          desc: "Rich saffron & tandoor hues, visual menu cards, customer reviews, and direct table booking button.",
-          previewBrand: "Zafran Royal Dine & Lounge",
-          previewTitle: "Authentic Mughlai & Royal Indian Flavours",
-          previewSub: "A luxury culinary experience with live music and royal ambiance.",
-          features: [
-            { icon: "🍷", title: "Visual Menu", sub: "Starters, Mains & Desserts" },
-            { icon: "📅", title: "Table Booking", sub: "No Waiting in Lines" },
-            { icon: "🛵", title: "Direct Order", sub: "Zero Swiggy Commission" }
-          ]
-        },
-        {
-          id: "dental",
-          thumbClass: "thumb-dental",
-          badge: "Clean & Calm",
-          title: "Clean & Calm Medical Clinic Style",
-          desc: "Peaceful mint and pearl white theme, treatment list, doctor profile, and instant clinic appointment booking.",
-          previewBrand: "Dr. Mehta Smile Studio",
-          previewTitle: "Painless Dental & Aesthetic Smile Care",
-          previewSub: "State-of-the-art dental implants, smile makeover and orthodontic aligners.",
-          features: [
-            { icon: "✨", title: "Smile Makeovers", sub: "Cosmetic & Veneers" },
-            { icon: "🦷", title: "Painless Tech", sub: "Advanced Laser Care" },
-            { icon: "📞", title: "Instant Booking", sub: "Direct Patient Slot" }
-          ]
-        },
-        {
-          id: "salon",
-          thumbClass: "thumb-salon",
-          badge: "Bold & Funky",
-          title: "Bold & Funky Salon/Gym Style",
-          desc: "High-energy gradients, modern fashion vibe, price cards, and quick hair & bridal package appointments.",
-          previewBrand: "The Velvet Lounge & Spa",
-          previewTitle: "Premium Hair, Grooming & Bridal Lounge",
-          previewSub: "Luxury styling experience for modern men and women in Mumbai.",
-          features: [
-            { icon: "💇‍♀️", title: "Hair & Skin", sub: "Global Stylists" },
-            { icon: "⚡", title: "Bridal Packages", sub: "Pre-Wedding Glow" },
-            { icon: "💬", title: "Slot Booking", sub: "WhatsApp Priority" }
-          ]
-        },
-        {
-          id: "ngo",
-          thumbClass: "thumb-ngo",
-          badge: "Trust & Care",
-          title: "Trust & Care Foundation/NGO Style",
-          desc: "Clean honest blue & saffron tones, mission achievements, donation button, and volunteer signup.",
-          previewBrand: "Samarpan Seva Foundation",
-          previewTitle: "Empowering Rural Education & Child Healthcare",
-          previewSub: "Serving over 50,000+ meals and schooling underprivileged kids across India.",
-          features: [
-            { icon: "❤️", title: "Noble Mission", sub: "100% Verified Work" },
-            { icon: "📜", title: "80G Tax Exemption", sub: "Donation Receipts" },
-            { icon: "🤝", title: "Volunteer Call", sub: "Join Hands Today" }
-          ]
-        },
-        {
-          id: "realestate",
-          thumbClass: "thumb-realestate",
-          badge: "Royal Grandeur",
-          title: "Royal Grandeur Real Estate Style",
-          desc: "Sleek architecture showcase, floor plans, photo galleries, and private site visit bookings for properties.",
-          previewBrand: "Empire Signature Estates",
-          previewTitle: "Luxury 3 & 4 BHK Sea-Facing Penthouses",
-          previewSub: "Exquisite high-rise living with private rooftop pool and elite clubhouse.",
-          features: [
-            { icon: "🏛️", title: "Exclusive Homes", sub: "Prime Locations" },
-            { icon: "📐", title: "Floor Plans", sub: "HD 3D Layouts" },
-            { icon: "🚗", title: "VIP Site Visit", sub: "Book Free Cab" }
-          ]
-        }
-      ],
-
-      // 6. How It Works (3 Steps)
-      steps: [
-        {
-          step: "01",
-          title: "Tell Me About Your Business",
-          desc: "Send your business name, photos, and services on WhatsApp. Even a 5-minute phone call is enough!"
-        },
-        {
-          step: "02",
-          title: "I Design Your Website",
-          desc: "I build your luxury website in 3-5 days. You review it on your mobile and tell me any changes you want."
-        },
-        {
-          step: "03",
-          title: "Your Site Goes Live & Orders Flow",
-          desc: "We connect your domain with a working WhatsApp button and Google Maps so customers can start calling you!"
-        }
-      ],
-
-      // 7. Pricing Plans (In INR)
-      pricingPlans: [
-        {
-          name: "Starter Plan",
-          tag: "For Single Shops",
-          price: "6,999",
-          period: "one-time",
-          popular: false,
-          features: [
-            "Complete 1-Page Modern Website",
-            "Super Fast Mobile-Friendly Design",
-            "Green WhatsApp Chat Button",
-            "Direct 'Call Now' Phone Button",
-            "Google Maps Store Location",
-            "Delivery in 3 to 5 Days",
-            "1 Month Free Help & Updates"
-          ],
-          ctaText: "Choose Starter Plan"
-        },
-        {
-          name: "Business Plan",
-          tag: "Most Popular / Best Value",
-          price: "12,999",
-          period: "one-time",
-          popular: true,
-          features: [
-            "Everything in Starter Plan",
-            "Up to 5 Pages (Home, About, Services, Gallery, Contact)",
-            "Photo & Video Showcase Gallery",
-            "Customer Review & Rating Section",
-            "Appear on Google Search (More Calls)",
-            "Social Media Links Connected",
-            "3 Months Free Help & Support"
-          ],
-          ctaText: "Choose Business Plan"
-        },
-        {
-          name: "Premium Luxury",
-          tag: "For High-End Brands",
-          price: "21,999",
-          period: "one-time",
-          popular: false,
-          features: [
-            "Everything in Business Plan",
-            "Luxury Custom Interactive Design",
-            "Custom Domain (.in or .com) Included",
-            "Business Email ID (info@yourshop.in)",
-            "Product / Menu Catalog with Inquiries",
-            "Super Fast Mobile Loading Speed",
-            "6 Months Dedicated Priority Support"
-          ],
-          ctaText: "Choose Premium Plan"
-        }
-      ],
-
-      // 8. Why Choose Me
-      whyChooseMe: [
-        {
-          icon: "⚡",
-          title: "Fast Delivery (3-5 Days)",
-          desc: "No waiting for months. Your professional website will be ready and running within days."
-        },
-        {
-          icon: "📱",
-          title: "Looks Silky on Phones",
-          desc: "Over 85% of Indian customers browse on mobile. Your site will look ultra-smooth on every phone."
-        },
-        {
-          icon: "💬",
-          title: "Direct WhatsApp Button",
-          desc: "Every button connects customers straight to your WhatsApp with a ready message."
-        },
-        {
-          icon: "🤝",
-          title: "Friendly Support After Launch",
-          desc: "Need to change a photo, address, or phone number later? Just drop me a WhatsApp message."
-        }
-      ],
-
-      // 9. FAQ Questions
-      faqs: [
-        {
-          q: "Do I need any technical computer knowledge?",
-          a: "Not at all! You just share your business photos and phone number on WhatsApp. I handle all the design, domain setup, hosting, and launch."
-        },
-        {
-          q: "How will customers contact me through the website?",
-          a: "The website has prominent green 'Chat on WhatsApp' and 'Call Now' buttons. When a customer clicks them, it opens your WhatsApp or dials your number immediately."
-        },
-        {
-          q: "How long does it take for my website to go live?",
-          a: "Usually just 3 to 5 working days from when you share your basic shop details and photos."
-        },
-        {
-          q: "Can I change photos, prices, or my phone number later?",
-          a: "Yes, 100%! I provide ongoing support. Whenever you want to update prices or photos, simply message me on WhatsApp and it will be updated."
-        },
-        {
-          q: "Will my website work properly on mobile phones?",
-          a: "Yes, every website is built mobile-first. It looks gorgeous and loads fast on iPhones, Android phones, tablets, and laptops."
-        }
-      ]
-    };
-
-    /* ==========================================================================
-       DYNAMIC PAGE HYDRATION FROM CONFIG
-       ========================================================================== */
-    function initWebsite() {
-      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
-      const telUrl = `tel:${CONFIG.phone}`;
-
-      // Header
-      document.getElementById("header-name").innerText = CONFIG.designerName;
-      document.getElementById("header-tagline").innerText = CONFIG.tagline;
-      document.getElementById("header-logo-badge").innerText = CONFIG.designerName.charAt(0);
-      document.getElementById("header-call-btn").setAttribute("href", telUrl);
-      document.getElementById("header-phone-text").innerText = `Call ${CONFIG.phone}`;
-      document.getElementById("header-wa-btn").setAttribute("href", waUrl);
-
-      // Hero
-      document.getElementById("hero-availability").innerText = CONFIG.availabilityText;
-      document.getElementById("hero-headline").innerHTML = CONFIG.hero.headline;
-      document.getElementById("hero-subheadline").innerText = CONFIG.hero.subheadline;
-      document.getElementById("hero-whatsapp-btn").setAttribute("href", waUrl);
-      document.getElementById("hero-call-btn").setAttribute("href", telUrl);
-
-      // Trust bar
-      document.getElementById("hero-trust-bar").innerHTML = CONFIG.hero.trustItems.map(item => `
-        <div class="trust-item">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-          <span>${item}</span>
-        </div>
-      `).join("");
-
-      // Benefits
-      document.getElementById("benefits-grid").innerHTML = CONFIG.benefits.map(b => `
-        <div class="benefit-card tilt-card">
-          <div class="benefit-icon-wrapper">${b.icon}</div>
-          <h3 class="benefit-title">${b.title}</h3>
-          <p class="benefit-desc">${b.desc}</p>
-        </div>
-      `).join("");
-
-      // Who I build for
-      document.getElementById("business-grid").innerHTML = CONFIG.businessTypes.map(biz => `
-        <div class="business-card tilt-card ${biz.popular ? 'popular-card' : ''}">
-          ${biz.popular ? '<span class="business-popular-tag">Popular</span>' : ''}
-          <div>
-            <div class="business-icon-name">
-              <span class="business-icon">${biz.icon}</span>
-              <h3 class="business-title">${biz.name}</h3>
-            </div>
-            <p class="business-benefit">${biz.benefit}</p>
-          </div>
-          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="business-action-link">
-            <span>Get A Site For This</span>
-            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      `).join("");
-
-      // Demos Gallery
-      document.getElementById("demos-grid").innerHTML = CONFIG.demos.map((d, index) => `
-        <div class="demo-card tilt-card" onclick="openDemoModal(${index})">
-          <div class="demo-thumbnail ${d.thumbClass}">
-            <div class="demo-pill-badge">${d.badge}</div>
-            <div class="demo-sample-label">Sample Design</div>
-          </div>
-          <div class="demo-info">
-            <div>
-              <h3 class="demo-title">${d.title}</h3>
-              <p class="demo-desc">${d.desc}</p>
-            </div>
-            <div class="demo-click-btn">
-              <span>Click for Live Preview</span>
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      // Steps
-      document.getElementById("steps-grid").innerHTML = CONFIG.steps.map(s => `
-        <div class="step-card tilt-card">
-          <div class="step-number">${s.step}</div>
-          <h3 class="step-title">${s.title}</h3>
-          <p class="step-desc">${s.desc}</p>
-        </div>
-      `).join("");
-
-      // Pricing
-      document.getElementById("pricing-grid").innerHTML = CONFIG.pricingPlans.map(plan => `
-        <div class="pricing-card tilt-card ${plan.popular ? 'popular-plan' : ''}">
-          ${plan.popular ? '<div class="plan-badge-top">⭐ Most Popular</div>' : ''}
-          <h3 class="plan-name">${plan.name}</h3>
-          <p class="plan-desc">${plan.tag}</p>
-          <div class="plan-price-wrap">
-            <span class="price-currency">₹</span>
-            <span class="price-amount">${plan.price}</span>
-            <span class="price-period">/${plan.period}</span>
-          </div>
-          <ul class="plan-features-list">
-            ${plan.features.map(f => `
-              <li class="plan-feature-item">
-                <svg fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                <span>${f}</span>
-              </li>
-            `).join("")}
-          </ul>
-          <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hi Viren, I want to order the ${plan.name} (₹${plan.price}) for my business.`)}" target="_blank" rel="noopener noreferrer" class="btn ${plan.popular ? 'btn-gold' : 'btn-whatsapp'}">
-            <span>${plan.ctaText}</span>
-          </a>
-        </div>
-      `).join("");
-
-      // Why Choose Me
-      document.getElementById("why-grid").innerHTML = CONFIG.whyChooseMe.map(item => `
-        <div class="why-card tilt-card">
-          <div class="why-card-icon">${item.icon}</div>
-          <h3 class="why-card-title">${item.title}</h3>
-          <p class="why-card-desc">${item.desc}</p>
-        </div>
-      `).join("");
-
-      // FAQs
-      document.getElementById("faq-wrapper").innerHTML = CONFIG.faqs.map((f, i) => `
-        <div class="faq-item" id="faq-item-${i}">
-          <button class="faq-question" onclick="toggleFaq(${i})">
-            <span>${f.q}</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>${f.a}</p>
-          </div>
-        </div>
-      `).join("");
-
-      // Final CTA & Floating WhatsApp
-      document.getElementById("final-whatsapp-btn").setAttribute("href", waUrl);
-      document.getElementById("final-call-btn").setAttribute("href", telUrl);
-      document.getElementById("floating-whatsapp-btn").setAttribute("href", waUrl);
-      document.getElementById("current-year").innerText = new Date().getFullYear();
-
-      init3DTilt();
-    }
-
-    /* FAQ Toggle */
-    function toggleFaq(index) {
-      const item = document.getElementById(`faq-item-${index}`);
-      const isActive = item.classList.contains("active");
-      document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("active"));
-      if (!isActive) item.classList.add("active");
-    }
-
-    /* Demo Modal Logic */
-    function openDemoModal(index) {
-      const demo = CONFIG.demos[index];
-      const modal = document.getElementById("demo-modal");
-      document.getElementById("modal-preview-brand").innerText = demo.previewBrand;
-      document.getElementById("modal-preview-title").innerText = demo.previewTitle;
-      document.getElementById("modal-preview-sub").innerText = demo.previewSub;
-      document.getElementById("modal-footer-style-name").innerText = `Sample Style: ${demo.title}`;
-
-      const waMsg = encodeURIComponent(`Hi Viren, I saw the "${demo.title}" sample design on your website and want something similar for my business.`);
-      const customWaUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${waMsg}`;
-      document.getElementById("modal-footer-book-btn").setAttribute("href", customWaUrl);
-      document.getElementById("modal-whatsapp-cta").setAttribute("href", customWaUrl);
-
-      document.getElementById("modal-preview-features").innerHTML = demo.features.map(f => `
-        <div class="preview-feat">
-          <div class="preview-feat-icon">${f.icon}</div>
-          <div class="preview-feat-title">${f.title}</div>
-          <div class="preview-feat-sub">${f.sub}</div>
-        </div>
-      `).join("");
-
-      setDeviceView('desktop');
-      modal.classList.add("active");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeDemoModal() {
-      document.getElementById("demo-modal").classList.remove("active");
-      document.body.style.overflow = "";
-    }
-
-    document.getElementById("modal-close-btn").addEventListener("click", closeDemoModal);
-    document.getElementById("demo-modal").addEventListener("click", function(e) {
-      if (e.target === this) closeDemoModal();
-    });
-
-    function setDeviceView(mode) {
-      const screen = document.getElementById("modal-preview-screen");
-      const btnDesktop = document.getElementById("toggle-desktop");
-      const btnMobile = document.getElementById("toggle-mobile");
-      if (mode === 'mobile') {
-        screen.classList.add("mobile-view");
-        btnMobile.classList.add("active");
-        btnDesktop.classList.remove("active");
-      } else {
-        screen.classList.remove("mobile-view");
-        btnDesktop.classList.add("active");
-        btnMobile.classList.remove("active");
-      }
-    }
-
-    document.getElementById("toggle-desktop").addEventListener("click", () => setDeviceView('desktop'));
-    document.getElementById("toggle-mobile").addEventListener("click", () => setDeviceView('mobile'));
-
-    /* 3D Tilt Effect with Specular Glare */
-    function init3DTilt() {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      document.querySelectorAll(".tilt-card").forEach(card => {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
-          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)";
-        });
-      });
-    }
-
-    document.addEventListener("DOMContentLoaded", initWebsite);
-  </script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

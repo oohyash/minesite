@@ -1,0 +1,498 @@
+/* ==========================================================================
+   yash. — single-file configuration
+   edit anything here; no need to touch index.html, styles.css, or app.js.
+   ========================================================================== */
+
+window.SITE_CONFIG = {
+  // 1. identity, theme & opening
+  identity: {
+    brandMark: "yash.",
+    fullName: "Yash Nahata",
+    roleLine: "cse student & builder",
+    location: "pune, india",
+    timezone: "Asia/Kolkata",
+    availabilityText: "open for work",
+    showAvailability: true,
+    showOpeningAnimation: true,
+    profileImage: "assets/yash-pfp.webp",
+    // defaultTheme options:
+    //   "paper" -> warm archival paper with soft section color shifts
+    //   "pop"   -> bold colorful risograph paper (red, green, blue, purple)
+    //   "dusk"  -> moody midnight archival cotton paper (dark mode)
+    defaultTheme: "paper"
+  },
+
+  // 2. contact & links (swap whatsappNumber & phoneDisplay with your real number anytime)
+  contact: {
+    whatsappNumber: "91XXXXXXXXXX",       // digits only with country code, e.g. "919876543210"
+    phoneDisplay: "+91 00000 00000",      // displayed & copied phone string
+    email: "yashnahata933@gmail.com",
+    githubUrl: "https://github.com/oohyash", // icon-only subtle link in About
+    socials: [
+      { label: "linkedin", url: "" },
+      { label: "instagram", url: "" }
+    ]
+  },
+
+  // 3. hero
+  hero: {
+    headline: "hey, i'm yash. i build websites, ai automations & designs.",
+    subtext: "cse student from pune. i make fast websites for businesses, set up ai bots & workflows, and build side projects on the side.",
+    primaryCta: "get in touch",
+    secondaryCta: "see my work"
+  },
+
+  // 4. about (minimal, real, zero jargon)
+  about: {
+    enabled: true,
+    title: "about",
+    caption: "yash nahata · pune",
+    paragraphs: [
+      "i'm yash nahata — a CSE student who likes building fast websites, tinkering with ai automations, and designing clean interfaces.",
+      "when i'm not coding, i'm usually reading a novel 📚 or playing the flute 🪈."
+    ],
+    focusLabel: "things i actually work with",
+    focus: [
+      "website development",
+      "ai agents & chatbots",
+      "n8n",
+      "antigravity",
+      "google business profile & local seo"
+    ]
+  },
+
+  // 5. playable vinyl disc music player (uses official previewUrl; drop local mp3 in localAudioUrl for full tracks)
+  music: {
+    enabled: true,
+    tracks: [
+      {
+        id: "pink-floyd",
+        shortLabel: "pink floyd",
+        title: "Comfortably Numb",
+        artist: "Pink Floyd",
+        album: "The Wall / Prism",
+        cover: "assets/music/prism.webp",
+        prismMode: true,
+        aura: ["#E05A47", "#E09F24", "#F2D03B", "#2B8A63", "#2E5CE6", "#7A5AF8"],
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/1b/39/af1b3957-d1d3-06c9-d547-633cb081b677/mzaf_3421307010114212683.plus.aac.p.m4a",
+        localAudioUrl: ""
+      },
+      {
+        id: "nge",
+        shortLabel: "evangelion",
+        title: "Fly Me to the Moon",
+        artist: "Yoko Takahashi",
+        album: "Neon Genesis Evangelion",
+        cover: "assets/music/nge.webp",
+        prismMode: false,
+        aura: ["#7A5AF8", "#E05A47", "#38BDF8", "#A855F7", "#F472B6", "#6366F1"],
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/ca/26/b8ca26ca-8095-8cfd-7503-28af60701756/mzaf_15922928081932375990.plus.aac.p.m4a",
+        localAudioUrl: ""
+      },
+      {
+        id: "dune",
+        shortLabel: "dune",
+        title: "Ripples in the Sand",
+        artist: "Hans Zimmer",
+        album: "Dune (OST)",
+        cover: "assets/music/dune.webp",
+        prismMode: false,
+        aura: ["#E09F24", "#D97706", "#E05A47", "#2E5CE6", "#F59E0B", "#B45309"],
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/11/ce/bd11cebf-5d77-62b2-f0ce-f0786748b588/mzaf_8292990639614397575.plus.aac.p.m4a",
+        localAudioUrl: ""
+      }
+    ]
+  },
+
+  // 6. what i do (compact homepage list + detailed illustrated modal)
+  whatIDo: {
+    enabled: true,
+    title: "what i do",
+    subtitle: "five things i actually build — click any row or explore the visual guide.",
+    triggerBtn: "explore my 5 skills",
+    modalTitle: "what i do",
+    modalSubtitle: "five focused things i build — click any card to start an enquiry.",
+    items: [
+      {
+        id: "websites",
+        index: "01",
+        visible: true,
+        accent: "cobalt",
+        colorHex: "#2E5CE6",
+        title: "websites",
+        short: "fast sites for portfolios, shops & clinics",
+        summary: "clean, fast websites built from scratch — portfolios, local businesses, and clinics that load quickly on any phone.",
+        image: "assets/services/websites.webp",
+        imageAlt: "Vibrant pixel browser window illustration",
+        enquiryTypeId: "website"
+      },
+      {
+        id: "web-ai-bot",
+        index: "02",
+        visible: true,
+        accent: "emerald",
+        colorHex: "#2B8A63",
+        title: "website ai bots",
+        short: "custom chat assistants right on your site",
+        summary: "smart chat assistants right inside your website that answer common customer questions and pass leads straight to you.",
+        image: "assets/services/web-ai-bot.webp",
+        imageAlt: "Vibrant pixel chat bot emerging from browser",
+        enquiryTypeId: "web_ai_bot"
+      },
+      {
+        id: "ai-automations",
+        index: "03",
+        visible: true,
+        accent: "violet",
+        colorHex: "#7A5AF8",
+        title: "ai automations",
+        short: "n8n & custom workflows that save hours",
+        summary: "workflows using n8n & custom scripts that connect forms, whatsapp, sheets, and email so boring repetitive tasks run on their own.",
+        image: "assets/services/ai-automations.webp",
+        imageAlt: "Connected pixel workflow nodes illustration",
+        enquiryTypeId: "ai_automation"
+      },
+      {
+        id: "creative-packaging",
+        index: "04",
+        visible: true,
+        accent: "coral",
+        colorHex: "#E05A47",
+        title: "creative & packaging design",
+        short: "box layouts, tags, seals & brand visuals",
+        summary: "box layouts, labels, cards, and brand visuals designed to look sharp both in hand and online.",
+        image: "assets/services/creative-packaging.webp",
+        imageAlt: "Colorful isometric craft box and wax seal illustration",
+        enquiryTypeId: "packaging_design"
+      },
+      {
+        id: "gbp-seo",
+        index: "05",
+        visible: true,
+        accent: "marigold",
+        colorHex: "#E09F24",
+        title: "google business & seo",
+        short: "maps setup & local search visibility",
+        summary: "setting up and tuning your google business profile and local seo so people searching nearby actually find your place.",
+        image: "assets/services/gbp-seo.webp",
+        imageAlt: "Map pin on pixel grid with rising SEO bars",
+        enquiryTypeId: "gbp_seo"
+      }
+    ]
+  },
+
+  // 7. who i build for (opens in an interactive modal on click)
+  whoIBuildFor: {
+    enabled: true,
+    triggerBtn: "explore 12 business categories",
+    title: "who i build for",
+    subtitle: "tailor-made designs for indian businesses — built to bring real calls and enquiries.",
+    items: [
+      { id: "jewellery", name: "Jewellery Shops", popular: true, image: "assets/niches/jewellery.webp", benefit: "Showcase gold, polki & diamond designs and get high-value buyer calls." },
+      { id: "restaurants", name: "Restaurants & Cafes", popular: true, image: "assets/niches/restaurants.webp", benefit: "Show your mouth-watering menu and take direct table reservations." },
+      { id: "dentists", name: "Dentists & Clinics", popular: true, image: "assets/niches/dentists.webp", benefit: "Patients see your treatments and book appointments in one tap." },
+      { id: "doctors", name: "Doctors & Medical", popular: true, image: "assets/niches/doctors.webp", benefit: "Build patient confidence and get direct phone inquiries easily." },
+      { id: "realestate", name: "Real Estate Agents", popular: true, image: "assets/niches/realestate.webp", benefit: "Show luxury photos of flats, villas & plots to serious high-budget buyers." },
+      { id: "ngos", name: "Foundations & NGOs", popular: false, image: "assets/niches/ngos.webp", benefit: "Share your noble charity work, social proof, and receive direct donations." },
+      { id: "salons", name: "Salons & Spas", popular: false, image: "assets/niches/salons.webp", benefit: "Attract premium clients with style galleries and instant slot bookings." },
+      { id: "gyms", name: "Gyms & Fitness Centers", popular: false, image: "assets/niches/gyms.webp", benefit: "Display your workout equipment, coaches, and monthly membership plans." },
+      { id: "interiors", name: "Interior Designers", popular: false, image: "assets/niches/interiors.webp", benefit: "Display stunning before-after home transformations like a luxury magazine." },
+      { id: "coaching", name: "Coaching & Classes", popular: false, image: "assets/niches/coaching.webp", benefit: "Get new student admissions with clear batch timings, fees, and results." },
+      { id: "wedding", name: "Wedding Photographers", popular: false, image: "assets/niches/wedding.webp", benefit: "Impress brides and grooms with a grand cinematic portfolio showcase." },
+      { id: "legal", name: "CAs & Lawyers", popular: false, image: "assets/niches/legal.webp", benefit: "Look like a dependable, highly respected firm to high-value corporate clients." }
+    ]
+  },
+
+  // 8. personal projects (strictly separate from clients!)
+  projects: {
+    enabled: true,
+    title: "my projects",
+    subtitle: "things i built for myself — separate from client work.",
+    items: [
+      {
+        id: "typeinflow",
+        visible: true,
+        badge: "personal project",
+        year: "2026",
+        name: "TypeInFlow (KeyFlow)",
+        tagline: "minimal typing speed test",
+        url: "https://typeinflow.netlify.app",
+        urlLabel: "typeinflow.netlify.app",
+        summary: "built a fast, distraction-free typing speed test web app to practice words, real code snippets, and quotes with instant feedback.",
+        features: [
+          "15s, 30s, 60s & 2min timers",
+          "words, code & quotes modes",
+          "live WPM & accuracy tracking",
+          "keyboard-first clean dark UI"
+        ],
+        images: [
+          { src: "assets/projects/typeinflow/desktop.webp", caption: "desktop — live typing arena & mode switcher", type: "desktop" },
+          { src: "assets/projects/typeinflow/mobile.webp", caption: "mobile — responsive test layout", type: "mobile" }
+        ]
+      }
+    ]
+  },
+
+  // 9. clients (real businesses & studios — add future clients here easily)
+  clients: {
+    enabled: true,
+    title: "clients",
+    subtitle: "real businesses & studios that worked with me to build their website.",
+    items: [
+      {
+        id: "9inealpha",
+        visible: true,
+        badge: "client work",
+        name: "9INE ALPHA",
+        tagline: "the car's parlour — detailing & protection studio",
+        location: "talegaon dabhade, pune",
+        year: "2026",
+        url: "https://9inealpha.com",
+        urlLabel: "9inealpha.com",
+        summary: "built a fast website for nilesh sawadkar's 2 & 4-wheeler detailing studio with an interactive vehicle explorer, service rate card, and direct whatsapp booking.",
+        features: [
+          "3D interactive vehicle care explorer (interior & exterior)",
+          "built-in 'Ask Alpha AI' website assistant",
+          "live studio rate card with 1-tap WhatsApp booking",
+          "before & after gallery + car insurance renewal"
+        ],
+        images: [
+          { src: "assets/clients/9inealpha/desktop-hero.webp", caption: "desktop — hero & quick actions", type: "desktop" },
+          { src: "assets/clients/9inealpha/desktop-showcase.webp", caption: "desktop — detailing services & rate card", type: "desktop" },
+          { src: "assets/clients/9inealpha/mobile-view.webp", caption: "mobile — quick call & whatsapp bar", type: "mobile" }
+        ]
+      },
+      {
+        id: "kinzaclasses",
+        visible: true,
+        badge: "client work",
+        name: "Kinza Martial Arts",
+        tagline: "karate, kickboxing, boxing, taekwondo & mma academy",
+        location: "talegaon dabhade, pune",
+        year: "2026",
+        url: "https://kinzaclasses.netlify.app",
+        urlLabel: "kinzaclasses.netlify.app",
+        summary: "designed a dual-theme academy site with two live switchable looks (Combat & Academy), an interactive trial-class matcher, and instant whatsapp trial bookings.",
+        features: [
+          "2 live switchable themes (Combat & Academy)",
+          "interactive trial-class questionnaire",
+          "Karate, Kickboxing, Boxing, Taekwondo & MMA programs",
+          "direct WhatsApp trial booking"
+        ],
+        images: [
+          { src: "assets/clients/kinza/desktop-combat.webp", caption: "desktop — combat dark theme", type: "desktop" },
+          { src: "assets/clients/kinza/desktop-academy.webp", caption: "desktop — bright academy family theme", type: "desktop" },
+          { src: "assets/clients/kinza/mobile.webp", caption: "mobile — academy view & free trial CTA", type: "mobile" }
+        ]
+      },
+      {
+        id: "drsalke",
+        visible: true,
+        badge: "client work",
+        name: "Dr. Salke Dental Care",
+        tagline: "dental & implant centre",
+        location: "pune, india",
+        year: "2026",
+        url: "https://drsalkedentalcare.netlify.app/",
+        urlLabel: "drsalkedentalcare.netlify.app",
+        summary: "clean, calm clinic website built for patient trust — featuring fast appointment scheduling, full treatment cards, google review highlights, and whatsapp consultation.",
+        features: [
+          "fast consultation booking form & WhatsApp chat",
+          "clear treatment cards (root canal, implants, braces, cosmetic)",
+          "doctor expertise & 4.4★ Google reviews",
+          "one-tap Google Maps clinic directions"
+        ],
+        images: [
+          { src: "assets/clients/drsalke/desktop-hero.webp", caption: "desktop — hero & instant consultation form", type: "desktop" },
+          { src: "assets/clients/drsalke/desktop-services.webp", caption: "desktop — advanced dental services grid", type: "desktop" },
+          { src: "assets/clients/drsalke/mobile.webp", caption: "mobile — patient booking & WhatsApp bar", type: "mobile" }
+        ]
+      }
+    ]
+  },
+
+  // 10. client reviews
+  reviews: {
+    enabled: true,
+    items: [
+      {
+        name: "Nilesh Sawadkar",
+        role: "Owner, 9INE ALPHA Detailing Studio — Talegaon",
+        avatar: "assets/clients/9inealpha/owner-nilesh.webp",
+        quote: "Yash ne hamare detailing studio ke liye 9inealpha.com banaya aur sach bolu toh expected se kaafi better nikla. Ab customers ko direct rate card aur services dikh jaati hain aur WhatsApp pe seedha inquiry aati hai. Phone pe bhi site ekdum smooth chalti hai — aur jab bhi kuch update karwana ho, ek message pe kaam ho jata hai."
+      }
+    ]
+  },
+
+  // 11. the personal touch / why work with me
+  whyWorkWithMe: {
+    enabled: true,
+    title: "why work with me",
+    subtitle: "big agencies charge heavy fees and disappear. you deal directly with me, every single time.",
+    items: [
+      { icon: "bolt", accent: "marigold", title: "Fast Delivery (3–5 Days)", desc: "No waiting for months. Your website goes live and starts working within days." },
+      { icon: "phone", accent: "cobalt", title: "Looks Silky on Phones", desc: "Over 85% of Indian customers browse on mobile, so every page is tuned for phones first." },
+      { icon: "chat", accent: "emerald", title: "Direct WhatsApp Button", desc: "Every button connects visitors straight to your WhatsApp with a clean pre-filled message." },
+      { icon: "handshake", accent: "coral", title: "Friendly Support After Launch", desc: "Need to swap a photo, timing, or phone number later? Just drop me a WhatsApp message." }
+    ]
+  },
+
+  // 12. enquiries & 3-language form modal (English, मराठी, हिन्दी)
+  enquiries: {
+    sectionTitle: "reach out",
+    sectionSubtitle: "pick a quick link or open the enquiry form in english, marathi, or hindi.",
+    quickTitle: "quick whatsapp enquiries",
+    modalTriggerTitle: "send an enquiry",
+    modalTriggerSub: "available in English, मराठी & हिन्दी — formats your message ready to open in WhatsApp.",
+    modalTriggerBtn: "open enquiry form",
+    types: [
+      {
+        id: "website",
+        labels: { en: "website", mr: "वेबसाइट", hi: "वेबसाइट" },
+        quickMessages: {
+          en: "Hi Yash, I visited your site and would like to talk about making a website.",
+          mr: "नमस्कार यश, मी तुमची वेबसाइट पाहिली. मला एका वेबसाइटबद्दल बोलायचे आहे.",
+          hi: "नमस्ते यश, मैंने आपकी वेबसाइट देखी। मुझे एक वेबसाइट बनवाने के बारे में बात करनी है।"
+        }
+      },
+      {
+        id: "web_ai_bot",
+        labels: { en: "website ai bot", mr: "वेबसाइट AI बॉट", hi: "वेबसाइट AI बॉट" },
+        quickMessages: {
+          en: "Hi Yash, I'd like to add an AI chatbot on my website.",
+          mr: "नमस्कार यश, मला माझ्या वेबसाइटवर AI चॅटबॉट लावायचा आहे.",
+          hi: "नमस्ते यश, मुझे अपनी वेबसाइट पर एक AI चैटबॉट लगवाना है।"
+        }
+      },
+      {
+        id: "ai_automation",
+        labels: { en: "ai automation", mr: "AI ऑटोमेशन", hi: "AI ऑटोमेशन" },
+        quickMessages: {
+          en: "Hi Yash, I want to automate a daily workflow for my work/business.",
+          mr: "नमस्कार यश, मला माझ्या कामासाठी AI ऑटोमेशनबद्दल विचारायचे आहे.",
+          hi: "नमस्ते यश, मुझे अपने काम के लिए AI ऑटोमेशन के बारे में बात करनी है।"
+        }
+      },
+      {
+        id: "packaging_design",
+        labels: { en: "creative / packaging", mr: "क्रिएटिव्ह / पॅकेजिंग", hi: "क्रिएटिव / पैकेजिंग" },
+        quickMessages: {
+          en: "Hi Yash, I need creative or packaging design work.",
+          mr: "नमस्कार यश, मला क्रिएटिव्ह किंवा पॅकेजिंग डिझाइन हवे आहे.",
+          hi: "नमस्ते यश, मुझे क्रिएटिव या पैकेजिंग डिज़ाइन का काम करवाना है।"
+        }
+      },
+      {
+        id: "gbp_seo",
+        labels: { en: "google business / seo", mr: "Google बिझनेस / SEO", hi: "Google बिज़नेस / SEO" },
+        quickMessages: {
+          en: "Hi Yash, I need help with Google Business Profile setup and local SEO.",
+          mr: "नमस्कार यश, मला Google बिझनेस प्रोफाइल आणि लोकल SEO साठी मदत हवी आहे.",
+          hi: "नमस्ते यश, मुझे अपने Google बिज़नेस प्रोफाइल और लोकल SEO में मदद चाहिए।"
+        }
+      },
+      {
+        id: "general",
+        labels: { en: "just saying hi", mr: "सामान्य संपर्क", hi: "सामान्य बातचीत" },
+        quickMessages: {
+          en: "Hi Yash, saw your site and wanted to connect.",
+          mr: "नमस्कार यश, तुमची वेबसाइट पाहिली आणि तुमच्याशी संपर्क साधायचा होता.",
+          hi: "नमस्ते यश, आपकी वेबसाइट देखी और आपसे जुड़ना था।"
+        }
+      }
+    ],
+
+    languages: {
+      en: {
+        tabLabel: "English",
+        formHeading: "send an enquiry",
+        formSub: "pick a topic, write a quick note, and open it right in whatsapp.",
+        typeLabel: "what is this about?",
+        nameLabel: "your name",
+        namePlaceholder: "e.g. Rohan Kulkarni",
+        orgLabel: "business / college / project (optional)",
+        orgPlaceholder: "e.g. Studio / Shop / Department",
+        noteLabel: "short note",
+        notePlaceholder: "a couple of lines about what you want to build or ask...",
+        replyLabel: "preferred reply",
+        replyOptions: [
+          { value: "WhatsApp", label: "whatsapp" },
+          { value: "Phone Call", label: "phone call" }
+        ],
+        previewLabel: "message preview",
+        submitBtn: "open in whatsapp",
+        copyBtn: "copy message",
+        validationName: "please enter your name.",
+        validationNote: "please add a short note.",
+        placeholderPhoneHint: "tip: replace whatsappNumber in config.js with your real number to open chat directly.",
+        buildMessage: ({ typeLabel, name, org, note, reply }) => {
+          const lines = [`Hi Yash,`, `Enquiry: ${typeLabel}`, `Name: ${name}`];
+          if (org) lines.push(`Business / Project: ${org}`);
+          lines.push(`Note: ${note}`);
+          lines.push(`Preferred reply: ${reply}`);
+          return lines.join("\n");
+        }
+      },
+      mr: {
+        tabLabel: "मराठी",
+        formHeading: "चौकशी पाठवा",
+        formSub: "विषय निवडा, थोडक्यात माहिती लिहा आणि थेट WhatsApp वर पाठवा.",
+        typeLabel: "कशाबद्दल बोलायचे आहे?",
+        nameLabel: "तुमचे नाव",
+        namePlaceholder: "उदा. रोहन कुलकर्णी",
+        orgLabel: "व्यवसाय / संस्था / प्रोजेक्ट (ऐच्छिक)",
+        orgPlaceholder: "उदा. दुकान / स्टुडिओ / कॉलेज",
+        noteLabel: "थोडक्यात माहिती",
+        notePlaceholder: "तुम्हाला नेमके काय बनवायचे आहे किंवा कशाबद्दल विचारायचे आहे ते दोन ओळींत लिहा...",
+        replyLabel: "संपर्काची पसंती",
+        replyOptions: [
+          { value: "WhatsApp", label: "WhatsApp मेसेज" },
+          { value: "फोन कॉल", label: "फोन कॉल" }
+        ],
+        previewLabel: "मेसेज प्रीव्ह्यू",
+        submitBtn: "WhatsApp वर पाठवा",
+        copyBtn: "मेसेज कॉपी करा",
+        validationName: "कृपया तुमचे नाव लिहा.",
+        validationNote: "कृपया थोडक्यात माहिती लिहा.",
+        placeholderPhoneHint: "टीप: थेट चॅट उघडण्यासाठी config.js मध्ये तुमचा खरा WhatsApp नंबर टाका.",
+        buildMessage: ({ typeLabel, name, org, note, reply }) => {
+          const lines = [`नमस्कार यश,`, `विषय: ${typeLabel}`, `नाव: ${name}`];
+          if (org) lines.push(`व्यवसाय / प्रोजेक्ट: ${org}`);
+          lines.push(`माहिती: ${note}`);
+          lines.push(`संपर्काची पसंती: ${reply}`);
+          return lines.join("\n");
+        }
+      },
+      hi: {
+        tabLabel: "हिन्दी",
+        formHeading: "संदेश भेजें",
+        formSub: "विषय चुनें, संक्षेप में लिखें और सीधे WhatsApp पर भेजें।",
+        typeLabel: "किस बारे में बात करनी है?",
+        nameLabel: "आपका नाम",
+        namePlaceholder: "जैसे: रोहन कुलकर्णी",
+        orgLabel: "व्यवसाय / प्रोजेक्ट / संस्था (वैकल्पिक)",
+        orgPlaceholder: "जैसे: दुकान / स्टूडियो / कॉलेज",
+        noteLabel: "संक्षिप्त जानकारी",
+        notePlaceholder: "आप क्या बनवाना चाहते हैं या किस बारे में पूछना चाहते हैं, दो पंक्तियों में लिखें...",
+        replyLabel: "संपर्क का तरीका",
+        replyOptions: [
+          { value: "WhatsApp", label: "WhatsApp मैसेज" },
+          { value: "फ़ोन कॉल", label: "फ़ोन कॉल" }
+        ],
+        previewLabel: "मैसेज प्रीव्यू",
+        submitBtn: "WhatsApp पर भेजें",
+        copyBtn: "मैसेज कॉपी करें",
+        validationName: "कृपया अपना नाम लिखें।",
+        validationNote: "कृपया थोड़ी जानकारी लिखें।",
+        placeholderPhoneHint: "टिप: सीधे चैट खोलने के लिए config.js में अपना असली WhatsApp नंबर डालें।",
+        buildMessage: ({ typeLabel, name, org, note, reply }) => {
+          const lines = [`नमस्ते यश,`, `विषय: ${typeLabel}`, `नाम: ${name}`];
+          if (org) lines.push(`व्यवसाय / प्रोजेक्ट: ${org}`);
+          lines.push(`विवरण: ${note}`);
+          lines.push(`संपर्क का तरीका: ${reply}`);
+          return lines.join("\n");
+        }
+      }
+    }
+  }
+};

@@ -1,0 +1,1331 @@
+/* ==========================================================================
+   yash. — lively 3-theme runtime & hydration
+   reads everything from window.SITE_CONFIG (config.js)
+   ========================================================================== */
+
+(() => {
+  const cfg = window.SITE_CONFIG;
+  if (!cfg) return;
+
+  const THEMES = ["paper", "pop", "dusk"];
+
+  const TINT_PALETTES = {
+    paper: {
+      hero: "#FAF4E6",
+      about: "#F6E8D5",
+      services: "#E5F2E9",
+      projects: "#EAE5F6",
+      clients: "#F8EBCC",
+      why: "#E2F0F1",
+      contact: "#F6E6DD"
+    },
+    pop: {
+      hero: "#FFE2DB",
+      about: "#D8F4E4",
+      services: "#DBE9FF",
+      projects: "#E8DFFF",
+      clients: "#FFE6D1",
+      why: "#D5F1EC",
+      contact: "#F0DFFF"
+    },
+    dusk: {
+      hero: "#14151C",
+      about: "#191622",
+      services: "#121C1A",
+      projects: "#171525",
+      clients: "#1D1914",
+      why: "#121B21",
+      contact: "#1B151C"
+    }
+  };
+
+  const state = {
+    theme: "paper",
+    currentSection: "hero",
+    lang: "en",
+    enquiryTypeId: (cfg.enquiries && cfg.enquiries.types && cfg.enquiries.types[0] && cfg.enquiries.types[0].id) || "website",
+    replyMethod: "WhatsApp",
+    lightboxItem: null,
+    lightboxShotIndex: 0,
+    nicheFilter: "all",
+    trackIndex: 0,
+    isPlaying: false,
+    deckOpen: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  let toastTimer = null;
+  function showToast(text = "copied.") {
+    const toast = $("pixel-toast");
+    if (!toast) return;
+    toast.textContent = text;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 1700);
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast("copied.");
+    } catch {
+      showToast("copy failed");
+    }
+  }
+
+  function isPlaceholderWhatsApp() {
+    const num = (cfg.contact && cfg.contact.whatsappNumber) || "";
+    return !num || /X/i.test(num) || num.replace(/\D/g, "").length < 8;
+  }
+
+  function buildWhatsAppUrl(messageText) {
+    const raw = ((cfg.contact && cfg.contact.whatsappNumber) || "").replace(/\D/g, "");
+    const target = raw || "910000000000";
+    return `https://wa.me/${target}?text=${encodeURIComponent(messageText)}`;
+  }
+
+  /* ---------- 0. 3-Theme Manager ---------- */
+  let redrawAmbientCanvas = null;
+
+  function applyTheme(themeName, persist = false) {
+    const t = THEMES.includes(themeName) ? themeName : "paper";
+    state.theme = t;
+    document.documentElement.setAttribute("data-theme", t);
+    const lbl = $("theme-label");
+    if (lbl) lbl.textContent = t;
+
+    const palette = TINT_PALETTES[t] || TINT_PALETTES.paper;
+    const tintHex = palette[state.currentSection] || palette.hero;
+    document.documentElement.style.setProperty("--paper-dynamic", tintHex);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", tintHex);
+
+    if (persist) {
+      localStorage.setItem("yash_theme", t);
+      showToast(`theme: ${t}`);
+    }
+
+    if (typeof redrawAmbientCanvas === "function") {
+      redrawAmbientCanvas();
+    }
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("yash_theme");
+    const fallback = (cfg.identity && cfg.identity.defaultTheme) || "paper";
+    const initial = THEMES.includes(saved) ? saved : (THEMES.includes(fallback) ? fallback : "paper");
+    applyTheme(initial, false);
+
+    const btn = $("theme-toggle-btn");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const nextIdx = (THEMES.indexOf(state.theme) + 1) % THEMES.length;
+        applyTheme(THEMES[nextIdx], true);
+      });
+    }
+  }
+
+  /* ---------- 1. Longer, Slower Opening Animation (~2.0s) ---------- */
+  function runOpeningAnimation() {
+    const curtain = $("intro-curtain");
+    const typedEl = $("intro-typed");
+    const dotEl = $("intro-dot");
+    const prismBar = $("intro-prism-bar");
+    const fullBrand = (cfg.identity && cfg.identity.brandMark) || "yash.";
+    const hasDot = fullBrand.endsWith(".");
+    const stem = hasDot ? fullBrand.slice(0, -1) : fullBrand;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const enabled = !(cfg.identity && cfg.identity.showOpeningAnimation === false);
+    const seen = sessionStorage.getItem("yash_intro_seen_v3") === "1";
+
+    const finish = () => {
+      document.body.classList.add("is-ready");
+      if (curtain) curtain.classList.add("is-done");
+      sessionStorage.setItem("yash_intro_seen_v3", "1");
+    };
+
+    if (!curtain || !typedEl || !enabled || reduced || seen) {
+      if (curtain) curtain.style.display = "none";
+      document.body.classList.add("is-ready");
+      return;
+    }
+
+    const timers = [];
+    const schedule = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+
+    const skip = () => {
+      timers.forEach(clearTimeout);
+      typedEl.textContent = stem;
+      if (dotEl && hasDot) dotEl.textContent = ".";
+      if (prismBar) prismBar.classList.add("is-lit");
+      finish();
+    };
+    curtain.addEventListener("click", skip, { once: true });
+
+    let elapsed = 240;
+    for (let i = 1; i <= stem.length; i++) {
+      const slice = stem.slice(0, i);
+      schedule(() => { typedEl.textContent = slice; }, elapsed);
+      elapsed += 170;
+    }
+
+    elapsed += 220;
+    if (hasDot && dotEl) {
+      schedule(() => { dotEl.textContent = "."; }, elapsed);
+    }
+
+    schedule(() => { if (prismBar) prismBar.classList.add("is-lit"); }, elapsed + 100);
+    schedule(finish, elapsed + 650);
+  }
+
+  /* ---------- 2. Scroll-Morphing Pixel Polygons & Dynamic Background Tints ---------- */
+  function initScrollVisuals() {
+    const progressBar = $("scroll-progress");
+    const canvas = $("bg-pixel-canvas");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const sections = document.querySelectorAll("section[data-tint]");
+    if ("IntersectionObserver" in window && sections.length) {
+      const tintObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const key = entry.target.getAttribute("data-tint");
+              if (key) {
+                state.currentSection = key;
+                const palette = TINT_PALETTES[state.theme] || TINT_PALETTES.paper;
+                if (palette[key]) {
+                  document.documentElement.style.setProperty("--paper-dynamic", palette[key]);
+                }
+              }
+            }
+          });
+        },
+        { threshold: 0.30 }
+      );
+      sections.forEach((s) => tintObs.observe(s));
+    }
+
+    const THEME_SHAPE_COLORS = {
+      paper: [
+        "rgba(224, 90, 71, 0.24)",
+        "rgba(46, 92, 230, 0.22)",
+        "rgba(43, 138, 99, 0.22)",
+        "rgba(224, 159, 36, 0.26)",
+        "rgba(122, 90, 248, 0.22)"
+      ],
+      pop: [
+        "rgba(230, 57, 70, 0.34)",
+        "rgba(21, 128, 61, 0.32)",
+        "rgba(37, 99, 235, 0.32)",
+        "rgba(124, 58, 237, 0.32)",
+        "rgba(234, 140, 18, 0.34)"
+      ],
+      dusk: [
+        "rgba(255, 118, 98, 0.28)",
+        "rgba(109, 147, 255, 0.28)",
+        "rgba(72, 199, 142, 0.26)",
+        "rgba(246, 185, 64, 0.28)",
+        "rgba(166, 139, 255, 0.28)"
+      ]
+    };
+
+    const shapes = Array.from({ length: 14 }, (_, i) => {
+      const band = i % 2 === 0 ? ((i * 19 + 3) % 10) / 100 + 0.02 : 0.88 + ((i * 17 + 2) % 9) / 100;
+      return {
+        nx: band,
+        ny: ((i * 53 + 9) % 86) / 100 + 0.07,
+        radius: 10 + (i % 3) * 4,
+        speed: 0.25 + (i % 4) * 0.16,
+        colorIdx: i % 5,
+        phase: i * 0.7
+      };
+    });
+
+    const plotPixelLine = (ctx, x0, y0, x1, y1, step) => {
+      const dist = Math.hypot(x1 - x0, y1 - y0);
+      const count = Math.max(1, Math.ceil(dist / step));
+      for (let k = 0; k <= count; k++) {
+        const t = k / count;
+        const px = Math.round((x0 + (x1 - x0) * t) / step) * step;
+        const py = Math.round((y0 + (y1 - y0) * t) / step) * step;
+        ctx.fillRect(px, py, step, step);
+      }
+    };
+
+    const drawPixelPolygon = (ctx, cx, cy, r, sides, rot, step) => {
+      if (sides >= 12) {
+        // Hollow stepped pixel circle
+        const pts = 18;
+        for (let i = 0; i < pts; i++) {
+          const a = (i / pts) * Math.PI * 2;
+          const px = Math.round((cx + Math.cos(a) * r) / step) * step;
+          const py = Math.round((cy + Math.sin(a) * r) / step) * step;
+          ctx.fillRect(px, py, step, step);
+        }
+        return;
+      }
+      const verts = [];
+      for (let i = 0; i < sides; i++) {
+        const a = rot + (i / sides) * Math.PI * 2;
+        verts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      for (let i = 0; i < sides; i++) {
+        const [x0, y0] = verts[i];
+        const [x1, y1] = verts[(i + 1) % sides];
+        plotPixelLine(ctx, x0, y0, x1, y1, step);
+      }
+    };
+
+    let ctx = null;
+    const drawPixels = () => {
+      if (!ctx || !canvas) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const isNarrow = w < 768;
+      const scrollY = window.scrollY || 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
+      const scrollRatio = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+      // Morph across scroll: square(4) -> triangle(3) -> pentagon(5) -> hexagon(6) -> circle(12)
+      const stageSeq = [4, 3, 5, 6, 12];
+      const stageIdx = Math.min(4, Math.floor(scrollRatio * 4.99));
+      const sides = stageSeq[stageIdx];
+
+      const palette = THEME_SHAPE_COLORS[state.theme] || THEME_SHAPE_COLORS.paper;
+      ctx.clearRect(0, 0, w, h);
+
+      shapes.forEach((s, idx) => {
+        if (isNarrow && idx % 2 === 1) return;
+        const cx = isNarrow
+          ? (idx % 4 === 0 ? 18 : w - 18) + Math.sin(scrollRatio * 4 + s.phase) * 6
+          : s.nx * w + Math.sin(scrollRatio * 5 + s.phase) * 18;
+        const cy = (((s.ny * h - scrollY * s.speed * 0.14) % (h + 70)) + (h + 70)) % (h + 70) - 35;
+        const cIdx = (s.colorIdx + stageIdx) % palette.length;
+        ctx.fillStyle = palette[cIdx];
+
+        const rot = -Math.PI / 2 + scrollRatio * 2.2 + idx * 0.4;
+        drawPixelPolygon(ctx, cx, cy, isNarrow ? Math.min(10, s.radius) : s.radius, sides, rot, 4);
+      });
+    };
+
+    redrawAmbientCanvas = drawPixels;
+
+    if (canvas && !reduced) {
+      ctx = canvas.getContext("2d");
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawPixels();
+      };
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+    }
+
+    let ticking = false;
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      if (ctx && !ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          drawPixels();
+          ticking = false;
+        });
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- 3. Live IST Clock & Mobile Nav ---------- */
+  function startClock() {
+    const el = $("live-clock");
+    const mobEl = $("mobile-clock");
+    const tz = (cfg.identity && cfg.identity.timezone) || "Asia/Kolkata";
+    const fmt = new Intl.DateTimeFormat("en-IN", {
+      timeZone: tz,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    const update = () => {
+      const str = `IST ${fmt.format(new Date())}`;
+      if (el) el.textContent = str;
+      if (mobEl) mobEl.textContent = str;
+    };
+    update();
+    setInterval(update, 30000);
+  }
+
+  function initMobileNav() {
+    const toggle = $("menu-toggle");
+    const drawer = $("mobile-nav");
+    if (!toggle || !drawer) return;
+
+    toggle.addEventListener("click", () => {
+      const isOpen = !drawer.hidden;
+      drawer.hidden = isOpen;
+      toggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawer.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------- 4. Hydrate Identity, Hero & About ---------- */
+  function hydrateIdentityAndHero() {
+    const id = cfg.identity || {};
+    const contact = cfg.contact || {};
+    const hero = cfg.hero || {};
+
+    document.title = `${id.brandMark || "yash."} — ${id.fullName || "Yash Nahata"}`;
+    $("brand-mark").textContent = id.brandMark || "yash.";
+    $("footer-brand").textContent = id.brandMark || "yash.";
+    $("footer-copy").textContent = `${(id.fullName || "Yash Nahata").toLowerCase()} — ${new Date().getFullYear()}`;
+
+    const avail = id.availabilityText || "open for work";
+    const showAvail = id.showAvailability !== false;
+    const statusPill = $("header-status");
+    const mobStatus = $("mobile-status");
+    if (statusPill) {
+      statusPill.hidden = !showAvail;
+      $("header-status-text").textContent = avail;
+    }
+    if (mobStatus) {
+      mobStatus.hidden = !showAvail;
+      $("mobile-status-text").textContent = avail;
+    }
+
+    $("hero-role").textContent = id.roleLine || "";
+    $("hero-location").textContent = id.location || "";
+    $("hero-headline").textContent = hero.headline || "";
+    $("hero-subtext").textContent = hero.subtext || "";
+    $("hero-primary-label").textContent = hero.primaryCta || "get in touch";
+    $("hero-secondary-label").textContent = hero.secondaryCta || "see my work";
+
+    const emailBtn = $("hero-copy-email");
+    const emailLabel = $("hero-email-label");
+    if (contact.email) {
+      emailLabel.textContent = contact.email;
+      emailBtn.addEventListener("click", () => copyText(contact.email));
+    } else if (emailBtn) {
+      emailBtn.hidden = true;
+    }
+  }
+
+  function hydrateAbout() {
+    const sec = $("about");
+    const about = cfg.about;
+    const id = cfg.identity || {};
+    const contact = cfg.contact || {};
+    if (!about || about.enabled === false) {
+      if (sec) sec.hidden = true;
+      return;
+    }
+
+    $("about-title").textContent = about.title || "about";
+    $("about-caption").textContent = about.caption || "yash nahata";
+
+    const pfp = $("about-pfp");
+    if (pfp && id.profileImage) pfp.src = id.profileImage;
+
+    const ghLink = $("about-github-link");
+    if (ghLink) {
+      if (contact.githubUrl) ghLink.href = contact.githubUrl;
+      else ghLink.hidden = true;
+    }
+
+    $("about-paragraphs").innerHTML = (about.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+    $("focus-label").textContent = about.focusLabel || "things i actually work with";
+    $("focus-list").innerHTML = (about.focus || []).map((t) => `<span class="tool-chip">${escapeHtml(t)}</span>`).join("");
+  }
+
+  /* ---------- 5. Decluttered What I Do + Services Modal + Niches Modal ---------- */
+  function hydrateWhatIDo() {
+    const sec = $("what-i-do");
+    const data = cfg.whatIDo;
+    const visibleItems = (data && data.items ? data.items : []).filter((i) => i.visible !== false);
+
+    if (!data || data.enabled === false || visibleItems.length === 0) {
+      if (sec) sec.hidden = true;
+      return;
+    }
+
+    $("whatido-title").textContent = data.title || "what i do";
+    $("whatido-subtitle").textContent = data.subtitle || "";
+    $("services-trigger-btn").textContent = data.triggerBtn || "explore my 5 skills";
+
+    $("skills-compact-list").innerHTML = visibleItems
+      .map(
+        (item) => `
+      <button type="button" class="skill-row-btn" data-open-services="1">
+        <span class="skill-row-idx">${escapeHtml(item.index || "")}</span>
+        <span class="skill-row-swatch" style="background:${escapeHtml(item.colorHex || "#E05A47")}" aria-hidden="true"></span>
+        <span class="skill-row-main">
+          <span class="skill-row-title">${escapeHtml(item.title)}</span>
+          <span class="skill-row-short">${escapeHtml(item.short || "")}</span>
+        </span>
+        <span class="skill-row-cue">view -&gt;</span>
+      </button>`
+      )
+      .join("");
+
+    initServicesModal(data, visibleItems);
+    initNichesModal();
+  }
+
+  function initServicesModal(data, items) {
+    const modal = $("services-modal");
+    $("services-modal-title").textContent = data.modalTitle || "what i do";
+    $("services-modal-sub").textContent = data.modalSubtitle || "";
+
+    const renderGrid = () => {
+      $("services-modal-grid").innerHTML = items
+        .map(
+          (item) => `
+        <article class="service-modal-card">
+          <span class="pixel-cross tl" aria-hidden="true"></span>
+          <span class="pixel-cross br" aria-hidden="true"></span>
+          <div class="service-art">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy" decoding="async">
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <span class="service-idx">${escapeHtml(item.index || "")}</span>
+          </div>
+          <h4 class="service-title">${escapeHtml(item.title)}</h4>
+          <p class="service-summary">${escapeHtml(item.summary)}</p>
+          <button type="button" class="service-enquire" data-enquiry-id="${escapeHtml(item.enquiryTypeId || "general")}">
+            <span>enquire about this</span>
+            <span aria-hidden="true">-&gt;</span>
+          </button>
+        </article>`
+        )
+        .join("");
+
+      $("services-modal-grid").querySelectorAll(".service-enquire").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const typeId = btn.getAttribute("data-enquiry-id") || "website";
+          closeModal(modal);
+          openEnquiryModal(state.lang, typeId);
+        });
+      });
+    };
+
+    const openServicesModal = () => {
+      renderGrid();
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("services-close").focus();
+    };
+
+    $("open-services-btn").addEventListener("click", openServicesModal);
+    $("skills-compact-list").querySelectorAll("[data-open-services]").forEach((btn) => {
+      btn.addEventListener("click", openServicesModal);
+    });
+    $("services-close").addEventListener("click", () => closeModal(modal));
+    $("services-backdrop").addEventListener("click", () => closeModal(modal));
+    document.addEventListener("keydown", (e) => {
+      if (!modal.hidden && e.key === "Escape") closeModal(modal);
+    });
+  }
+
+  function closeModal(modalEl) {
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.hidden = true;
+    // Restore scroll only if no other modal is open
+    const anyOpen = ["services-modal", "niches-modal", "enquiry-modal", "customer-lightbox"]
+      .some((id) => $(id) && !$(id).hidden);
+    if (!anyOpen) document.body.style.overflow = "";
+  }
+
+  function initNichesModal() {
+    const niches = cfg.whoIBuildFor;
+    const triggerBtn = $("open-niches-btn");
+    const modal = $("niches-modal");
+    if (!niches || niches.enabled === false || !niches.items || niches.items.length === 0) {
+      if (triggerBtn) triggerBtn.hidden = true;
+      return;
+    }
+
+    $("niches-trigger-btn").textContent = niches.triggerBtn || "explore 12 business categories";
+    $("niches-modal-title").textContent = niches.title || "who i build for";
+    $("niches-modal-sub").textContent = niches.subtitle || "";
+
+    const renderGrid = () => {
+      const list = state.nicheFilter === "popular"
+        ? niches.items.filter((n) => n.popular)
+        : niches.items;
+
+      $("niches-grid").innerHTML = list
+        .map(
+          (n) => `
+        <article class="niche-card">
+          <div class="niche-art">
+            <img src="${escapeHtml(n.image)}" alt="${escapeHtml(n.name)}" loading="lazy" decoding="async">
+            ${n.popular ? '<span class="niche-pop-badge">popular</span>' : ""}
+          </div>
+          <h4 class="niche-title">${escapeHtml(n.name)}</h4>
+          <p class="niche-benefit">${escapeHtml(n.benefit)}</p>
+          <button type="button" class="niche-action-btn" data-niche-name="${escapeHtml(n.name)}">
+            <span>get a site for this</span>
+            <span aria-hidden="true">-&gt;</span>
+          </button>
+        </article>`
+        )
+        .join("");
+
+      $("niches-grid").querySelectorAll(".niche-action-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const bName = btn.getAttribute("data-niche-name") || "";
+          closeModal(modal);
+          const noteMap = {
+            en: `Looking for a website for ${bName}.`,
+            mr: `मला "${bName}" साठी वेबसाइट बनवून हवी आहे.`,
+            hi: `मुझे "${bName}" के लिए एक वेबसाइट बनवानी है।`
+          };
+          openEnquiryModal(state.lang, "website", noteMap[state.lang] || noteMap.en);
+        });
+      });
+    };
+
+    const openNichesModal = () => {
+      renderGrid();
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("niches-close").focus();
+    };
+
+    triggerBtn.addEventListener("click", openNichesModal);
+    $("niches-close").addEventListener("click", () => closeModal(modal));
+    $("niches-backdrop").addEventListener("click", () => closeModal(modal));
+
+    document.querySelectorAll("[data-niche-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.nicheFilter = btn.getAttribute("data-niche-filter") || "all";
+        document.querySelectorAll("[data-niche-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderGrid();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.hidden && e.key === "Escape") closeModal(modal);
+    });
+  }
+
+  /* ---------- 6. Personal Projects & Clients (Distinct Sections) ---------- */
+  function renderShowcaseCards(gridEl, items, badgeFallback, btnScope, isClient) {
+    gridEl.innerHTML = items
+      .map((item, idx) => {
+        const leadImg = item.images && item.images[0] ? item.images[0].src : "";
+        const shotCount = item.images ? item.images.length : 0;
+        const badgeText = item.badge || item.year || badgeFallback;
+        const badgeClass = isClient ? "pixel-tag pixel-tag-marigold" : "pixel-tag pixel-tag-cobalt";
+        return `
+        <article class="showcase-card reveal-block">
+          <button type="button" class="showcase-preview-btn" data-lb-scope="${btnScope}" data-lb-idx="${idx}" aria-label="Inspect screenshots for ${escapeHtml(item.name)}">
+            ${leadImg ? `<img src="${escapeHtml(leadImg)}" alt="${escapeHtml(item.name)} preview" decoding="async">` : ""}
+            ${shotCount > 0 ? `<span class="shot-pill">${shotCount} ${shotCount === 1 ? "shot" : "shots"} · inspect</span>` : ""}
+          </button>
+
+          <div>
+            <div class="showcase-meta-top">
+              <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+              ${item.location ? `<span class="mono-meta">${escapeHtml(item.location)}</span>` : ""}
+              ${item.year ? `<span class="mono-meta">${escapeHtml(item.year)}</span>` : ""}
+            </div>
+            <h3 class="showcase-name">${escapeHtml(item.name)}</h3>
+            <p class="showcase-tagline">${escapeHtml(item.tagline || "")}</p>
+            <p class="showcase-summary">${escapeHtml(item.summary || "")}</p>
+
+            <ul class="showcase-features">
+              ${(item.features || []).map((f) => `<li><span class="feat-px" aria-hidden="true"></span><span>${escapeHtml(f)}</span></li>`).join("")}
+            </ul>
+
+            <div class="showcase-actions">
+              ${shotCount > 0 ? `<button type="button" class="btn btn-paper lb-open-btn" data-lb-scope="${btnScope}" data-lb-idx="${idx}">inspect shots</button>` : ""}
+              ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ink">${escapeHtml(item.urlLabel || "visit site")} ↗</a>` : ""}
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    gridEl.querySelectorAll(`[data-lb-scope="${btnScope}"]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-lb-idx"));
+        openLightbox(items[idx]);
+      });
+    });
+  }
+
+  function hydrateProjects() {
+    const sec = $("projects");
+    const navLink = $("nav-projects");
+    const mnavLink = $("mnav-projects");
+    const data = cfg.projects;
+    const visible = (data && data.items ? data.items : []).filter((p) => p.visible !== false);
+
+    if (!data || data.enabled === false || visible.length === 0) {
+      if (sec) sec.hidden = true;
+      if (navLink) navLink.hidden = true;
+      if (mnavLink) mnavLink.hidden = true;
+      return;
+    }
+
+    $("projects-title").textContent = data.title || "my projects";
+    $("projects-subtitle").textContent = data.subtitle || "";
+    renderShowcaseCards($("projects-grid"), visible, "personal project", "projects", false);
+  }
+
+  function hydrateClientsAndReviews() {
+    const sec = $("clients");
+    const navLink = $("nav-clients");
+    const mnavLink = $("mnav-clients");
+    const data = cfg.clients || cfg.customers;
+    const visible = (data && data.items ? data.items : []).filter((c) => c.visible !== false);
+
+    if (!data || data.enabled === false || visible.length === 0) {
+      if (sec) sec.hidden = true;
+      if (navLink) navLink.hidden = true;
+      if (mnavLink) mnavLink.hidden = true;
+      return;
+    }
+
+    $("clients-title").textContent = data.title || "clients";
+    $("clients-subtitle").textContent = data.subtitle || "";
+    renderShowcaseCards($("clients-grid"), visible, "client work", "clients", true);
+
+    const revWrap = $("reviews-wrap");
+    const reviews = cfg.reviews;
+    if (!reviews || reviews.enabled === false || !reviews.items || reviews.items.length === 0) {
+      if (revWrap) revWrap.hidden = true;
+      return;
+    }
+
+    revWrap.innerHTML = reviews.items
+      .map(
+        (r) => `
+      <blockquote class="review-card reveal-block">
+        <div class="review-avatar">
+          <img src="${escapeHtml(r.avatar)}" alt="${escapeHtml(r.name)}" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="review-quote">"${escapeHtml(r.quote)}"</p>
+          <footer class="review-author">
+            <span class="review-name">${escapeHtml(r.name)}</span>
+            <span class="mono-meta">${escapeHtml(r.role)}</span>
+          </footer>
+        </div>
+      </blockquote>`
+      )
+      .join("");
+  }
+
+  /* ---------- 7. Why Work With Me ---------- */
+  function getWhyPixelIcon(type) {
+    const svgs = {
+      bolt: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="5" height="2" fill="#E09F24"/><rect x="5" y="3" width="5" height="2" fill="#E09F24"/><rect x="3" y="5" width="9" height="2" fill="#E09F24"/><rect x="7" y="7" width="4" height="2" fill="#E05A47"/><rect x="5" y="9" width="4" height="3" fill="#E05A47"/><rect x="4" y="12" width="2" height="3" fill="#E05A47"/></svg>`,
+      phone: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="1" width="8" height="14" fill="#171614"/><rect x="5" y="3" width="6" height="9" fill="#2E5CE6"/><rect x="7" y="13" width="2" height="1" fill="#FBF7EE"/></svg>`,
+      chat: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="9" fill="#2B8A63"/><rect x="4" y="11" width="3" height="3" fill="#2B8A63"/><rect x="5" y="6" width="2" height="2" fill="#FFFDF8"/><rect x="8" y="6" width="2" height="2" fill="#FFFDF8"/><rect x="11" y="6" width="1" height="2" fill="#FFFDF8"/></svg>`,
+      handshake: `<svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="5" width="5" height="5" fill="#E05A47"/><rect x="9" y="5" width="5" height="5" fill="#E09F24"/><rect x="6" y="7" width="4" height="4" fill="#171614"/><rect x="5" y="11" width="6" height="2" fill="#E05A47"/></svg>`
+    };
+    return svgs[type] || svgs.bolt;
+  }
+
+  function hydrateWhyMe() {
+    const sec = $("why-me");
+    const data = cfg.whyWorkWithMe;
+    if (!data || data.enabled === false || !data.items || data.items.length === 0) {
+      if (sec) sec.hidden = true;
+      return;
+    }
+
+    $("why-title").textContent = data.title || "why work with me";
+    $("why-subtitle").textContent = data.subtitle || "";
+
+    $("why-grid").innerHTML = data.items
+      .map(
+        (item) => `
+      <article class="why-card reveal-block" data-accent="${escapeHtml(item.accent || "coral")}">
+        <div class="why-icon-box">${getWhyPixelIcon(item.icon)}</div>
+        <h3 class="why-card-title">${escapeHtml(item.title)}</h3>
+        <p class="why-card-desc">${escapeHtml(item.desc)}</p>
+      </article>`
+      )
+      .join("");
+  }
+
+  /* ---------- 8. Shared Screenshot Lightbox ---------- */
+  function openLightbox(item) {
+    if (!item || !item.images || item.images.length === 0) return;
+    state.lightboxItem = item;
+    state.lightboxShotIndex = 0;
+
+    $("lb-year").textContent = item.badge || item.year || "";
+    $("lb-title").textContent = item.name || "";
+    $("lb-location").textContent = item.location || item.tagline || "";
+    $("lb-summary").textContent = item.summary || "";
+    $("lb-tags").innerHTML = (item.features || []).map((t) => `<span class="working-tag">${escapeHtml(t)}</span>`).join("");
+
+    const visitBtn = $("lb-visit");
+    if (item.url) {
+      visitBtn.hidden = false;
+      visitBtn.href = item.url;
+      $("lb-visit-label").textContent = `visit ${item.urlLabel || "site"}`;
+    } else {
+      visitBtn.hidden = true;
+    }
+
+    renderLightboxShot();
+    $("customer-lightbox").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("lb-close").focus();
+  }
+
+  function renderLightboxShot() {
+    const item = state.lightboxItem;
+    if (!item) return;
+    const shots = item.images || [];
+    const shot = shots[state.lightboxShotIndex] || shots[0];
+    if (!shot) return;
+
+    const frame = $("lb-image-frame");
+    frame.classList.toggle("is-mobile", shot.type === "mobile");
+
+    const img = $("lb-active-img");
+    img.src = shot.src;
+    img.alt = `${item.name} — ${shot.caption || "screenshot"}`;
+
+    $("lb-caption").textContent = shot.caption || "";
+    $("lb-counter").textContent = `${state.lightboxShotIndex + 1} / ${shots.length}`;
+
+    const thumbs = $("lb-thumbs");
+    thumbs.innerHTML = shots
+      .map(
+        (s, i) => `
+      <button type="button" class="lb-thumb-btn ${i === state.lightboxShotIndex ? "active" : ""}" data-shot-idx="${i}" aria-label="View ${escapeHtml(s.caption || `shot ${i + 1}`)}">
+        <img src="${escapeHtml(s.src)}" alt="">
+      </button>`
+      )
+      .join("");
+
+    thumbs.querySelectorAll(".lb-thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lightboxShotIndex = Number(btn.getAttribute("data-shot-idx"));
+        renderLightboxShot();
+      });
+    });
+  }
+
+  function initLightboxEvents() {
+    const lb = $("customer-lightbox");
+    $("lb-close").addEventListener("click", () => {
+      closeModal(lb);
+      state.lightboxItem = null;
+    });
+    $("lb-backdrop").addEventListener("click", () => {
+      closeModal(lb);
+      state.lightboxItem = null;
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!state.lightboxItem || lb.hidden) return;
+      if (e.key === "Escape") {
+        closeModal(lb);
+        state.lightboxItem = null;
+      }
+      if (e.key === "ArrowRight") {
+        const len = state.lightboxItem.images.length;
+        state.lightboxShotIndex = (state.lightboxShotIndex + 1) % len;
+        renderLightboxShot();
+      }
+      if (e.key === "ArrowLeft") {
+        const len = state.lightboxItem.images.length;
+        state.lightboxShotIndex = (state.lightboxShotIndex - 1 + len) % len;
+        renderLightboxShot();
+      }
+    });
+  }
+
+  /* ---------- 9. Vinyl Disc Music Player + 4-Edge Rainbow Aura ---------- */
+  function initMusicPlayer() {
+    const music = cfg.music;
+    const dock = $("music-dock");
+    const headerBtn = $("header-music-btn");
+    const audio = $("bg-audio");
+
+    if (!music || music.enabled === false || !music.tracks || music.tracks.length === 0 || !dock || !audio) {
+      if (headerBtn) headerBtn.hidden = true;
+      return;
+    }
+
+    dock.hidden = false;
+    const tracks = music.tracks;
+
+    const formatTime = (sec) => {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    };
+
+    const setTrackAuraColors = (track) => {
+      const cols = (track && track.aura) || ["#E05A47", "#E09F24", "#F2D03B", "#2B8A63", "#2E5CE6", "#7A5AF8"];
+      const root = document.documentElement.style;
+      cols.forEach((c, idx) => {
+        if (idx < 6) root.setProperty(`--aura-c${idx + 1}`, c);
+      });
+    };
+
+    const setPlayUI = (playing) => {
+      state.isPlaying = playing;
+      dock.classList.toggle("is-playing", playing);
+      document.body.classList.toggle("is-music-playing", playing);
+      if (headerBtn) headerBtn.classList.toggle("is-playing", playing);
+      $("mini-play-label").textContent = playing ? "pause" : "play";
+      $("deck-play").textContent = playing ? "❚❚ pause" : "▶ play";
+    };
+
+    const renderTrackPills = () => {
+      $("deck-tracks-list").innerHTML = tracks
+        .map(
+          (t, i) => `
+        <button type="button" class="deck-track-pill ${i === state.trackIndex ? "active" : ""}" data-track-i="${i}" title="${escapeHtml(t.title)} — ${escapeHtml(t.artist)}">
+          ${escapeHtml(t.shortLabel || t.title)}
+        </button>`
+        )
+        .join("");
+
+      $("deck-tracks-list").querySelectorAll(".deck-track-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          loadTrack(Number(b.getAttribute("data-track-i")), true);
+        });
+      });
+    };
+
+    const loadTrack = (idx, autoPlay = false) => {
+      state.trackIndex = ((idx % tracks.length) + tracks.length) % tracks.length;
+      const t = tracks[state.trackIndex];
+      const src = (t.localAudioUrl && t.localAudioUrl.trim()) || t.previewUrl;
+
+      $("mini-vinyl-cover").src = t.cover;
+      $("mini-track-title").textContent = t.title;
+      $("mini-track-artist").textContent = t.artist;
+
+      $("deck-cover-img").src = t.cover;
+      $("deck-track-title").textContent = t.title;
+      $("deck-track-artist").textContent = t.artist;
+      $("deck-album-tag").textContent = t.album;
+      $("music-deck").classList.toggle("is-prism", Boolean(t.prismMode));
+      setTrackAuraColors(t);
+
+      if (audio.getAttribute("data-src") !== src) {
+        audio.src = src;
+        audio.setAttribute("data-src", src);
+        $("deck-seek").value = 0;
+        $("deck-time-cur").textContent = "0:00";
+      }
+
+      renderTrackPills();
+
+      if (autoPlay) {
+        audio.play().then(() => setPlayUI(true)).catch(() => setPlayUI(false));
+      } else {
+        setPlayUI(false);
+      }
+    };
+
+    const toggleDeck = (forceOpen = null) => {
+      state.deckOpen = forceOpen !== null ? forceOpen : !state.deckOpen;
+      $("music-deck").hidden = !state.deckOpen;
+      $("music-pill-toggle").hidden = state.deckOpen;
+      $("music-pill-toggle").setAttribute("aria-expanded", String(state.deckOpen));
+    };
+
+    const togglePlay = () => {
+      if (state.isPlaying) {
+        audio.pause();
+        setPlayUI(false);
+      } else {
+        audio.play().then(() => setPlayUI(true)).catch(() => showToast("tap play again"));
+      }
+    };
+
+    $("music-pill-toggle").addEventListener("click", () => toggleDeck(true));
+    $("deck-collapse-btn").addEventListener("click", () => toggleDeck(false));
+    if (headerBtn) headerBtn.addEventListener("click", () => toggleDeck());
+
+    $("deck-play").addEventListener("click", togglePlay);
+    $("deck-prev").addEventListener("click", () => loadTrack(state.trackIndex - 1, true));
+    $("deck-next").addEventListener("click", () => loadTrack(state.trackIndex + 1, true));
+
+    audio.addEventListener("loadedmetadata", () => {
+      $("deck-time-dur").textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      $("deck-seek").value = String(Math.round(pct));
+      $("deck-time-cur").textContent = formatTime(audio.currentTime);
+      $("deck-time-dur").textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("ended", () => {
+      loadTrack(state.trackIndex + 1, true);
+    });
+
+    $("deck-seek").addEventListener("input", (e) => {
+      if (!audio.duration) return;
+      audio.currentTime = (Number(e.target.value) / 100) * audio.duration;
+    });
+
+    loadTrack(0, false);
+  }
+
+  /* ---------- 10. Reach Out & Action-Triggered Enquiry Modal ---------- */
+  function hydrateContactSection() {
+    const contact = cfg.contact || {};
+    const enq = cfg.enquiries || {};
+
+    $("contact-title").textContent = enq.sectionTitle || "reach out";
+    $("contact-subtitle").textContent = enq.sectionSubtitle || "";
+    $("quick-title").textContent = enq.quickTitle || "quick whatsapp enquiries";
+    $("launcher-title").textContent = enq.modalTriggerTitle || "send an enquiry";
+    $("launcher-sub").textContent = enq.modalTriggerSub || "";
+    $("launcher-btn-text").textContent = enq.modalTriggerBtn || "open enquiry form";
+
+    const phoneStr = contact.phoneDisplay || "+91 00000 00000";
+    const emailStr = contact.email || "yashnahata933@gmail.com";
+    $("contact-phone-display").textContent = phoneStr;
+    $("contact-email-display").textContent = emailStr;
+
+    $("copy-phone-btn").addEventListener("click", () => copyText(phoneStr));
+    $("copy-email-btn").addEventListener("click", () => copyText(emailStr));
+
+    const socials = (contact.socials || []).filter((s) => s.url && s.url.trim() !== "");
+    const socialsRow = $("socials-row");
+    if (socials.length > 0 && socialsRow) {
+      socialsRow.hidden = false;
+      $("socials-links").innerHTML = socials
+        .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-link">${escapeHtml(s.label)} ↗</a>`)
+        .join("");
+    }
+
+    renderQuickChips();
+  }
+
+  function renderQuickChips() {
+    const types = (cfg.enquiries && cfg.enquiries.types) || [];
+    $("quick-chips").innerHTML = types
+      .map((t) => {
+        const label = (t.labels && t.labels[state.lang]) || t.id;
+        const msg = (t.quickMessages && t.quickMessages[state.lang]) || "";
+        return `
+        <a href="${escapeHtml(buildWhatsAppUrl(msg))}" target="_blank" rel="noopener noreferrer" class="quick-chip">
+          <span>${escapeHtml(label)}</span>
+          <span aria-hidden="true">↗</span>
+        </a>`;
+      })
+      .join("");
+  }
+
+  function renderFormTypeChips() {
+    const types = (cfg.enquiries && cfg.enquiries.types) || [];
+    $("form-type-chips").innerHTML = types
+      .map((t) => {
+        const label = (t.labels && t.labels[state.lang]) || t.id;
+        const active = t.id === state.enquiryTypeId ? "active" : "";
+        return `<button type="button" class="type-chip ${active}" data-type-id="${escapeHtml(t.id)}">${escapeHtml(label)}</button>`;
+      })
+      .join("");
+
+    $("form-type-chips").querySelectorAll(".type-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.enquiryTypeId = btn.getAttribute("data-type-id") || "website";
+        renderFormTypeChips();
+        updateMessagePreview();
+      });
+    });
+  }
+
+  function renderReplyToggle() {
+    const langDict = cfg.enquiries.languages[state.lang];
+    const options = langDict.replyOptions || [
+      { value: "WhatsApp", label: "WhatsApp" },
+      { value: "Phone Call", label: "Phone Call" }
+    ];
+    if (!options.some((o) => o.value === state.replyMethod)) {
+      state.replyMethod = options[0].value;
+    }
+
+    $("reply-toggle").innerHTML = options
+      .map(
+        (opt) => `
+      <button type="button" class="reply-btn ${opt.value === state.replyMethod ? "active" : ""}" data-reply-val="${escapeHtml(opt.value)}">
+        ${escapeHtml(opt.label)}
+      </button>`
+      )
+      .join("");
+
+    $("reply-toggle").querySelectorAll(".reply-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.replyMethod = btn.getAttribute("data-reply-val") || options[0].value;
+        renderReplyToggle();
+        updateMessagePreview();
+      });
+    });
+  }
+
+  function composeCurrentMessage(useFallbackPlaceholders = true) {
+    const langDict = cfg.enquiries.languages[state.lang];
+    const typeObj = (cfg.enquiries.types || []).find((t) => t.id === state.enquiryTypeId) || cfg.enquiries.types[0];
+    const typeLabel = (typeObj && typeObj.labels && typeObj.labels[state.lang]) || "";
+
+    const rawName = ($("input-name").value || "").trim();
+    const rawOrg = ($("input-org").value || "").trim();
+    const rawNote = ($("input-note").value || "").trim();
+
+    return langDict.buildMessage({
+      typeLabel,
+      name: rawName || (useFallbackPlaceholders ? "—" : ""),
+      org: rawOrg,
+      note: rawNote || (useFallbackPlaceholders ? "—" : ""),
+      reply: state.replyMethod
+    });
+  }
+
+  function updateMessagePreview() {
+    $("message-preview").textContent = composeCurrentMessage(true);
+  }
+
+  function applyFormLanguage(langCode) {
+    state.lang = langCode;
+    const panel = $("enquiry-panel");
+    if (panel) panel.setAttribute("data-lang", langCode);
+
+    const dict = cfg.enquiries.languages[langCode];
+    $("form-heading").textContent = dict.formHeading;
+    $("form-sub").textContent = dict.formSub;
+    $("label-type").textContent = dict.typeLabel;
+    $("label-name").textContent = dict.nameLabel;
+    $("input-name").placeholder = dict.namePlaceholder;
+    $("label-org").textContent = dict.orgLabel;
+    $("input-org").placeholder = dict.orgPlaceholder;
+    $("label-note").textContent = dict.noteLabel;
+    $("input-note").placeholder = dict.notePlaceholder;
+    $("label-reply").textContent = dict.replyLabel;
+    $("label-preview").textContent = dict.previewLabel;
+    $("submit-btn-text").textContent = dict.submitBtn;
+    $("copy-btn-text").textContent = dict.copyBtn;
+
+    const hintEl = $("placeholder-hint");
+    if (hintEl) {
+      if (isPlaceholderWhatsApp()) {
+        hintEl.textContent = dict.placeholderPhoneHint || "";
+        hintEl.hidden = false;
+      } else {
+        hintEl.hidden = true;
+      }
+    }
+
+    $("form-error").hidden = true;
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-lang") === langCode);
+    });
+
+    renderFormTypeChips();
+    renderReplyToggle();
+    renderQuickChips();
+    updateMessagePreview();
+  }
+
+  function openEnquiryModal(langCode = null, typeId = null, prefillNote = "") {
+    const modal = $("enquiry-modal");
+    if (typeId) state.enquiryTypeId = typeId;
+    if (prefillNote) $("input-note").value = prefillNote;
+    applyFormLanguage(langCode || state.lang);
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("input-name").focus(), 40);
+  }
+
+  function initEnquiryModal() {
+    hydrateContactSection();
+
+    const modal = $("enquiry-modal");
+    $("open-enquiry-btn").addEventListener("click", () => openEnquiryModal(state.lang));
+    document.querySelectorAll("[data-open-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => openEnquiryModal(btn.getAttribute("data-open-lang")));
+    });
+
+    $("enquiry-close").addEventListener("click", () => closeModal(modal));
+    $("enquiry-backdrop").addEventListener("click", () => closeModal(modal));
+    document.addEventListener("keydown", (e) => {
+      if (!modal.hidden && e.key === "Escape") closeModal(modal);
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyFormLanguage(btn.getAttribute("data-lang") || "en"));
+    });
+
+    ["input-name", "input-org", "input-note"].forEach((id) => {
+      $(id).addEventListener("input", () => {
+        $("form-error").hidden = true;
+        updateMessagePreview();
+      });
+    });
+
+    $("copy-msg-btn").addEventListener("click", () => copyText(composeCurrentMessage(true)));
+
+    $("enquiry-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dict = cfg.enquiries.languages[state.lang];
+      const nameVal = ($("input-name").value || "").trim();
+      const noteVal = ($("input-note").value || "").trim();
+      const errEl = $("form-error");
+
+      if (!nameVal) {
+        errEl.textContent = dict.validationName;
+        errEl.hidden = false;
+        $("input-name").focus();
+        return;
+      }
+      if (!noteVal) {
+        errEl.textContent = dict.validationNote;
+        errEl.hidden = false;
+        $("input-note").focus();
+        return;
+      }
+
+      errEl.hidden = true;
+      window.open(buildWhatsAppUrl(composeCurrentMessage(false)), "_blank", "noopener,noreferrer");
+    });
+
+    applyFormLanguage("en");
+  }
+
+  /* ---------- 11. Scroll Reveals & Footer Interactive Pixel Canvas ---------- */
+  function initRevealObserver() {
+    const els = document.querySelectorAll(".reveal-block");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+    );
+    els.forEach((el) => observer.observe(el));
+  }
+
+  function initFooterPixelCanvas() {
+    const footer = $("site-footer");
+    const canvas = $("footer-pixel-canvas");
+    if (!footer || !canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const cellSize = 12;
+    const palette = ["224,90,71", "46,92,230", "43,138,99", "224,159,36"];
+    const cells = new Map();
+    let rafId = null;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(footer.clientWidth * dpr);
+      canvas.height = Math.floor(footer.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    const draw = () => {
+      ctx.clearRect(0, 0, footer.clientWidth, footer.clientHeight);
+      for (const [key, cell] of cells.entries()) {
+        cell.alpha -= 0.022;
+        if (cell.alpha <= 0) {
+          cells.delete(key);
+          continue;
+        }
+        ctx.fillStyle = `rgba(${cell.rgb}, ${cell.alpha.toFixed(3)})`;
+        ctx.fillRect(cell.x, cell.y, cellSize - 2, cellSize - 2);
+      }
+      if (cells.size > 0) rafId = requestAnimationFrame(draw);
+      else rafId = null;
+    };
+
+    footer.addEventListener("mousemove", (e) => {
+      const rect = footer.getBoundingClientRect();
+      const gx = Math.floor((e.clientX - rect.left) / cellSize) * cellSize;
+      const gy = Math.floor((e.clientY - rect.top) / cellSize) * cellSize;
+      const idx = Math.abs(gx / cellSize + gy / cellSize) % palette.length;
+      cells.set(`${gx},${gy}`, { x: gx, y: gy, alpha: 0.34, rgb: palette[idx] });
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    });
+  }
+
+  /* ---------- Boot ---------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+    hydrateIdentityAndHero();
+    hydrateAbout();
+    hydrateWhatIDo();
+    hydrateProjects();
+    hydrateClientsAndReviews();
+    hydrateWhyMe();
+    initLightboxEvents();
+    initMusicPlayer();
+    initEnquiryModal();
+    initMobileNav();
+    startClock();
+    initScrollVisuals();
+    initRevealObserver();
+    initFooterPixelCanvas();
+    runOpeningAnimation();
+  });
+})();
