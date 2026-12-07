@@ -296,29 +296,29 @@ window.SITE_CONFIG = {
       //     { src: "assets/clients/kinza/mobile.webp", caption: "mobile — academy view & free trial CTA", type: "mobile" }
       //   ]
       // },
-      {
-        id: "drsalke",
-        visible: true,
-        badge: "client work",
-        name: "Dr. Salke Dental Care",
-        tagline: "dental & implant centre",
-        location: "pune, india",
-        year: "2026",
-        url: "https://drsalkedentalcare.netlify.app/",
-        urlLabel: "drsalkedentalcare.netlify.app",
-        summary: "clean, calm clinic website built for patient trust — featuring fast appointment scheduling, full treatment cards, google review highlights, and whatsapp consultation.",
-        features: [
-          "fast consultation booking form & WhatsApp chat",
-          "clear treatment cards (root canal, implants, braces, cosmetic)",
-          "doctor expertise & 4.4★ Google reviews",
-          "one-tap Google Maps clinic directions"
-        ],
-        images: [
-          { src: "assets/clients/drsalke/desktop-hero.webp", caption: "desktop — hero & instant consultation form", type: "desktop" },
-          { src: "assets/clients/drsalke/desktop-services.webp", caption: "desktop — advanced dental services grid", type: "desktop" },
-          { src: "assets/clients/drsalke/mobile.webp", caption: "mobile — patient booking & WhatsApp bar", type: "mobile" }
-        ]
-      }
+      // {
+      //   id: "drsalke",
+      //   visible: true,
+      //   badge: "client work",
+      //   name: "Dr. Salke Dental Care",
+      //   tagline: "dental & implant centre",
+      //   location: "pune, india",
+      //   year: "2026",
+      //   url: "https://drsalkedentalcare.netlify.app/",
+      //   urlLabel: "drsalkedentalcare.netlify.app",
+      //   summary: "clean, calm clinic website built for patient trust — featuring fast appointment scheduling, full treatment cards, google review highlights, and whatsapp consultation.",
+      //   features: [
+      //     "fast consultation booking form & WhatsApp chat",
+      //     "clear treatment cards (root canal, implants, braces, cosmetic)",
+      //     "doctor expertise & 4.4★ Google reviews",
+      //     "one-tap Google Maps clinic directions"
+      //   ],
+      //   images: [
+      //     { src: "assets/clients/drsalke/desktop-hero.webp", caption: "desktop — hero & instant consultation form", type: "desktop" },
+      //     { src: "assets/clients/drsalke/desktop-services.webp", caption: "desktop — advanced dental services grid", type: "desktop" },
+      //     { src: "assets/clients/drsalke/mobile.webp", caption: "mobile — patient booking & WhatsApp bar", type: "mobile" }
+      //   ]
+      // }
     ]
   },
 
