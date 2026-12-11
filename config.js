@@ -290,11 +290,11 @@ window.SITE_CONFIG = {
           "Karate, Kickboxing, Boxing, Taekwondo & MMA programs",
           "direct WhatsApp trial booking"
         ],
-        // images: [
-        //   { src: "assets/clients/kinza/desktop-combat.webp", caption: "desktop — combat dark theme", type: "desktop" },
-        //   { src: "assets/clients/kinza/desktop-academy.webp", caption: "desktop — bright academy family theme", type: "desktop" },
-        //   { src: "assets/clients/kinza/mobile.webp", caption: "mobile — academy view & free trial CTA", type: "mobile" }
-        // ]
+        images: [
+          { src: "assets/clients/kinza/desktop-combat.webp", caption: "desktop — combat dark theme", type: "desktop" },
+          { src: "assets/clients/kinza/desktop-academy.webp", caption: "desktop — bright academy family theme", type: "desktop" },
+          { src: "assets/clients/kinza/mobile.webp", caption: "mobile — academy view & free trial CTA", type: "mobile" }
+        ]
       },
       // {
       //   id: "drsalke",
