@@ -273,29 +273,29 @@ window.SITE_CONFIG = {
           { src: "assets/clients/9inealpha/mobile-view.webp", caption: "mobile — quick call & whatsapp bar", type: "mobile" }
         ]
       },
-      // {
-      //   id: "kinzaclasses",
-      //   visible: true,
-      //   badge: "client work",
-      //   name: "Kinza Martial Arts",
-      //   tagline: "karate, kickboxing, boxing, taekwondo & mma academy",
-      //   location: "talegaon dabhade, pune",
-      //   year: "2026",
-      //   url: "https://kinzaclasses.netlify.app",
-      //   urlLabel: "kinzaclasses.netlify.app",
-      //   summary: "designed a dual-theme academy site with two live switchable looks (Combat & Academy), an interactive trial-class matcher, and instant whatsapp trial bookings.",
-      //   features: [
-      //     "2 live switchable themes (Combat & Academy)",
-      //     "interactive trial-class questionnaire",
-      //     "Karate, Kickboxing, Boxing, Taekwondo & MMA programs",
-      //     "direct WhatsApp trial booking"
-      //   ],
-      //   images: [
-      //     { src: "assets/clients/kinza/desktop-combat.webp", caption: "desktop — combat dark theme", type: "desktop" },
-      //     { src: "assets/clients/kinza/desktop-academy.webp", caption: "desktop — bright academy family theme", type: "desktop" },
-      //     { src: "assets/clients/kinza/mobile.webp", caption: "mobile — academy view & free trial CTA", type: "mobile" }
-      //   ]
-      // },
+      {
+        id: "kinzaclasses",
+        visible: true,
+        badge: "client work",
+        name: "Kinza Martial Arts",
+        tagline: "karate, kickboxing, boxing, taekwondo & mma academy",
+        location: "talegaon dabhade, pune",
+        year: "2026",
+        url: "https://kinzamartialarts.in",
+        urlLabel: "kinzamarialarts.in",
+        summary: "designed a dual-theme academy site with two live switchable looks (Combat & Academy), an interactive trial-class matcher, and instant whatsapp trial bookings.",
+        features: [
+          "2 live switchable themes (Combat & Academy)",
+          "interactive trial-class questionnaire",
+          "Karate, Kickboxing, Boxing, Taekwondo & MMA programs",
+          "direct WhatsApp trial booking"
+        ],
+        // images: [
+        //   { src: "assets/clients/kinza/desktop-combat.webp", caption: "desktop — combat dark theme", type: "desktop" },
+        //   { src: "assets/clients/kinza/desktop-academy.webp", caption: "desktop — bright academy family theme", type: "desktop" },
+        //   { src: "assets/clients/kinza/mobile.webp", caption: "mobile — academy view & free trial CTA", type: "mobile" }
+        // ]
+      },
       // {
       //   id: "drsalke",
       //   visible: true,
