@@ -214,35 +214,35 @@ window.SITE_CONFIG = {
   },
 
   // 8. personal projects (collapsible below clients — separate from client work!)
-  projects: {
-    enabled: true,
-    defaultOpen: false,
-    title: "my projects",
-    teaser: "side builds & experiments i made for myself — tap to expand",
-    items: [
-      {
-        id: "typeinflow",
-        visible: true,
-        badge: "personal project",
-        year: "2026",
-        name: "TypeInFlow (KeyFlow)",
-        tagline: "minimal typing speed test",
-        url: "https://typeinflow.netlify.app",
-        urlLabel: "typeinflow.netlify.app",
-        summary: "built a fast, distraction-free typing speed test web app to practice words, real code snippets, and quotes with instant feedback.",
-        features: [
-          "15s, 30s, 60s & 2min timers",
-          "words, code & quotes modes",
-          "live WPM & accuracy tracking",
-          "keyboard-first clean dark UI"
-        ],
-        images: [
-          { src: "assets/projects/typeinflow/desktop.webp", caption: "desktop — live typing arena & mode switcher", type: "desktop" },
-          { src: "assets/projects/typeinflow/mobile.webp", caption: "mobile — responsive test layout", type: "mobile" }
-        ]
-      }
-    ]
-  },
+  // projects: {
+  //   enabled: true,
+  //   defaultOpen: false,
+  //   title: "my projects",
+  //   teaser: "side builds & experiments i made for myself — tap to expand",
+  //   items: [
+  //     {
+  //       id: "typeinflow",
+  //       visible: true,
+  //       badge: "personal project",
+  //       year: "2026",
+  //       name: "TypeInFlow (KeyFlow)",
+  //       tagline: "minimal typing speed test",
+  //       url: "https://typeinflow.netlify.app",
+  //       urlLabel: "typeinflow.netlify.app",
+  //       summary: "built a fast, distraction-free typing speed test web app to practice words, real code snippets, and quotes with instant feedback.",
+  //       features: [
+  //         "15s, 30s, 60s & 2min timers",
+  //         "words, code & quotes modes",
+  //         "live WPM & accuracy tracking",
+  //         "keyboard-first clean dark UI"
+  //       ],
+  //       images: [
+  //         { src: "assets/projects/typeinflow/desktop.webp", caption: "desktop — live typing arena & mode switcher", type: "desktop" },
+  //         { src: "assets/projects/typeinflow/mobile.webp", caption: "mobile — responsive test layout", type: "mobile" }
+  //       ]
+  //     }
+  //   ]
+  // },
 
   // 9. clients (real businesses & studios — add future clients here easily)
   clients: {
