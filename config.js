@@ -282,7 +282,7 @@ window.SITE_CONFIG = {
         location: "talegaon dabhade, pune",
         year: "2026",
         url: "https://kinzamartialarts.in",
-        urlLabel: "kinzamarialarts.in",
+        urlLabel: "kinzamartialarts.in",
         summary: "designed a dual-theme academy site with two live switchable looks (Combat & Academy), an interactive trial-class matcher, and instant whatsapp trial bookings.",
         features: [
           "2 live switchable themes (Combat & Academy)",
