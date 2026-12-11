@@ -160,9 +160,10 @@
     }
   }
 
-  /* ---------- 1. Longer, Slower Opening Animation (~2.0s) ---------- */
+  /* ---------- 1. Longer, Slower Opening Animation (~2.0s) + Colorful Roaming Waves ---------- */
   function runOpeningAnimation() {
     const curtain = $("intro-curtain");
+    const waveCanvas = $("intro-wave-canvas");
     const typedEl = $("intro-typed");
     const dotEl = $("intro-dot");
     const prismBar = $("intro-prism-bar");
@@ -172,18 +173,108 @@
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const enabled = !(cfg.identity && cfg.identity.showOpeningAnimation === false);
-    const seen = sessionStorage.getItem("yash_intro_seen_v3") === "1";
+    const seen = sessionStorage.getItem("yash_intro_seen_v6") === "1";
+
+    let rafId = null;
+    let resizeHandler = null;
+
+    const stopWaves = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (resizeHandler) {
+        window.removeEventListener("resize", resizeHandler);
+        resizeHandler = null;
+      }
+    };
 
     const finish = () => {
       document.body.classList.add("is-ready");
       if (curtain) curtain.classList.add("is-done");
-      sessionStorage.setItem("yash_intro_seen_v3", "1");
+      sessionStorage.setItem("yash_intro_seen_v6", "1");
+      setTimeout(stopWaves, 620);
     };
 
     if (!curtain || !typedEl || !enabled || reduced || seen) {
       if (curtain) curtain.style.display = "none";
       document.body.classList.add("is-ready");
       return;
+    }
+
+    if (waveCanvas && waveCanvas.getContext) {
+      const ctx = waveCanvas.getContext("2d");
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      const resizeWaves = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        waveCanvas.width = vw * dpr;
+        waveCanvas.height = vh * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeWaves();
+      resizeHandler = resizeWaves;
+      window.addEventListener("resize", resizeHandler);
+
+      const ribbons = [
+        { color: "#E05A47", yFrac: 0.22, amp: 46, freq: 0.0046, speed: 0.0029, width: 32, px: true },
+        { color: "#E09F24", yFrac: 0.38, amp: 58, freq: 0.0038, speed: -0.0023, width: 26, px: false },
+        { color: "#2B8A63", yFrac: 0.54, amp: 52, freq: 0.0052, speed: 0.0033, width: 30, px: true },
+        { color: "#2E5CE6", yFrac: 0.70, amp: 44, freq: 0.0041, speed: -0.0026, width: 28, px: false },
+        { color: "#7A5AF8", yFrac: 0.84, amp: 38, freq: 0.0058, speed: 0.0024, width: 24, px: true }
+      ];
+
+      const startTime = performance.now();
+      const renderWaves = (now) => {
+        const t = now - startTime;
+        ctx.clearRect(0, 0, vw, vh);
+
+        ribbons.forEach((rb, idx) => {
+          const driftY = Math.sin(t * 0.0014 + idx * 1.4) * (vh * 0.08);
+          const baseY = vh * rb.yFrac + driftY;
+
+          ctx.save();
+          ctx.beginPath();
+          for (let x = 0; x <= vw + 16; x += 14) {
+            const y =
+              baseY +
+              Math.sin(x * rb.freq + t * rb.speed + idx) * rb.amp +
+              Math.cos(x * rb.freq * 0.55 - t * rb.speed * 0.7) * (rb.amp * 0.42);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          ctx.strokeStyle = rb.color;
+          ctx.globalAlpha = 0.22;
+          ctx.lineWidth = rb.width;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          ctx.globalAlpha = 0.62;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          if (rb.px) {
+            ctx.fillStyle = rb.color;
+            ctx.globalAlpha = 0.75;
+            const stepX = Math.max(48, Math.round(vw / 16));
+            const offset = ((t * 0.09 * (idx % 2 === 0 ? 1 : -1)) % stepX + stepX) % stepX;
+            for (let px = offset; px < vw; px += stepX) {
+              const py =
+                baseY +
+                Math.sin(px * rb.freq + t * rb.speed + idx) * rb.amp +
+                Math.cos(px * rb.freq * 0.55 - t * rb.speed * 0.7) * (rb.amp * 0.42);
+              ctx.fillRect(Math.round(px / 4) * 4, Math.round(py / 4) * 4 - 3, 6, 6);
+            }
+          }
+          ctx.restore();
+        });
+
+        rafId = requestAnimationFrame(renderWaves);
+      };
+      rafId = requestAnimationFrame(renderWaves);
     }
 
     const timers = [];
@@ -537,12 +628,9 @@
         (item, idx) => `
       <button type="button" class="skill-row-btn" data-open-skill-idx="${idx}">
         <span class="skill-row-idx">${escapeHtml(item.index || "")}</span>
-        <span class="skill-row-swatch" style="background:${escapeHtml(item.colorHex || "#E05A47")}" aria-hidden="true"></span>
-        <span class="skill-row-main">
-          <span class="skill-row-title">${escapeHtml(item.title)}</span>
-          <span class="skill-row-short">${escapeHtml(item.short || "")}</span>
-        </span>
-        <span class="skill-row-cue">demo -&gt;</span>
+        <span class="skill-row-title">${escapeHtml(item.title)}</span>
+        <span class="skill-row-tag">${escapeHtml(item.tag || item.short || "")}</span>
+        <span class="skill-row-cue">visuals -&gt;</span>
       </button>`
       )
       .join("");
@@ -558,76 +646,179 @@
 
     let activeIdx = 0;
 
-    const renderDemoStage = (skill) => {
-      const stage = $("demo-stage");
-      const id = skill.id;
+    const buildGalleryHtml = (gallery, siteFilter = "all") => {
+      const shots = siteFilter === "all" ? gallery : gallery.filter((g) => g.site === siteFilter);
+      const list = shots.length ? shots : gallery;
+      const current = list[0];
+      const sites = Array.from(new Set(gallery.map((g) => g.site).filter(Boolean)));
+      const showFilter = sites.length > 1;
 
-      if (id === "websites") {
-        stage.innerHTML = `
-          <div class="demo-bar">
-            <span class="mono-meta">live responsive layout preview</span>
-            <div class="filter-bar">
-              <button type="button" class="filter-btn active" data-wire-mode="desktop">laptop view</button>
-              <button type="button" class="filter-btn" data-wire-mode="mobile">phone view</button>
+      const filterBar = showFilter
+        ? `<div class="demo-site-pills">
+            <button type="button" class="filter-btn ${siteFilter === "all" ? "active" : ""}" data-site-filter="all">all (${gallery.length})</button>
+            ${sites.map((s) => `<button type="button" class="filter-btn ${siteFilter === s ? "active" : ""}" data-site-filter="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("")}
+          </div>`
+        : "";
+
+      const thumbs = list
+        .map(
+          (shot, i) => `
+        <button type="button" class="demo-thumb-item ${i === 0 ? "active" : ""}" data-gallery-idx="${i}">
+          <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.title)}" loading="lazy" decoding="async">
+          <span>${escapeHtml(shot.site || shot.tag || "preview")}</span>
+        </button>`
+        )
+        .join("");
+
+      return {
+        list,
+        html: `
+          ${filterBar}
+          <div class="demo-visual-hero">
+            <div class="demo-visual-bar">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="demo-dots"><i></i><i></i><i></i></div>
+                <span class="mono-meta" id="demo-hero-site">${escapeHtml(current.site || "live example")}</span>
+                <span class="pixel-tag pixel-tag-emerald" id="demo-hero-tag">${escapeHtml(current.tag || "visual")}</span>
+              </div>
+              <a href="${escapeHtml(current.url || "#")}" target="_blank" rel="noopener noreferrer" class="pixel-micro" id="demo-hero-visit" ${current.url ? "" : "hidden"}>visit site ↗</a>
+            </div>
+            <div class="demo-visual-frame">
+              <img id="demo-hero-img" src="${escapeHtml(current.src)}" alt="${escapeHtml(current.title)}">
+            </div>
+            <div class="demo-visual-caption">
+              <span id="demo-hero-title">${escapeHtml(current.title)}</span>
+              <span class="mono-meta" id="demo-hero-counter">1 / ${list.length}</span>
             </div>
           </div>
-          <div class="demo-frame-wrap">
-            <div class="demo-browser" id="demo-wire-browser">
-              <div class="demo-browser-top">
-                <div class="demo-dots"><i></i><i></i><i></i></div>
-                <span class="mono-meta">yourbusiness.in</span>
-                <span class="pixel-tag pixel-tag-emerald">0.4s load</span>
-              </div>
-              <div class="demo-wire-body">
-                <div class="demo-wire-hero">
-                  <div>
-                    <strong style="display:block;font-size:0.98rem;">Your Brand Studio</strong>
-                    <span style="font-size:0.78rem;color:var(--ink-2);">Clear headline · Photos · Direct WhatsApp</span>
-                  </div>
-                  <span class="pixel-tag pixel-tag-coral">whatsapp ↗</span>
-                </div>
-                <div class="demo-wire-grid">
-                  <div class="demo-wire-card"><b>01 · Gallery</b><span>High-speed WebP shots</span></div>
-                  <div class="demo-wire-card"><b>02 · Services</b><span>Clean readable menu</span></div>
-                  <div class="demo-wire-card"><b>03 · Google Map</b><span>1-tap directions</span></div>
-                </div>
-              </div>
-            </div>
-          </div>`;
-        stage.querySelectorAll("[data-wire-mode]").forEach((b) => {
-          b.addEventListener("click", () => {
-            const isMob = b.getAttribute("data-wire-mode") === "mobile";
-            $("demo-wire-browser").classList.toggle("is-mobile", isMob);
-            stage.querySelectorAll("[data-wire-mode]").forEach((x) => x.classList.toggle("active", x === b));
-          });
+          <div class="demo-thumb-strip">${thumbs}</div>`
+      };
+    };
+
+    const wireGalleryEvents = (container, list, onFilterChange) => {
+      container.querySelectorAll("[data-gallery-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-gallery-idx"));
+          const shot = list[i];
+          if (!shot) return;
+          $("demo-hero-img").src = shot.src;
+          $("demo-hero-img").alt = shot.title;
+          $("demo-hero-site").textContent = shot.site || "live example";
+          $("demo-hero-tag").textContent = shot.tag || "visual";
+          $("demo-hero-title").textContent = shot.title;
+          $("demo-hero-counter").textContent = `${i + 1} / ${list.length}`;
+          const visitEl = $("demo-hero-visit");
+          if (visitEl) {
+            if (shot.url) {
+              visitEl.hidden = false;
+              visitEl.href = shot.url;
+            } else {
+              visitEl.hidden = true;
+            }
+          }
+          container.querySelectorAll("[data-gallery-idx]").forEach((x) => x.classList.toggle("active", x === btn));
         });
+      });
+
+      if (onFilterChange) {
+        container.querySelectorAll("[data-site-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => onFilterChange(btn.getAttribute("data-site-filter")));
+        });
+      }
+    };
+
+    const renderDemoStage = (skill, siteFilter = "all") => {
+      const stage = $("demo-stage");
+      const id = skill.id;
+      const gallery = skill.gallery && skill.gallery.length
+        ? skill.gallery
+        : [{ src: skill.image, title: skill.title, site: "yashnahata.in", tag: "visual", url: "https://yashnahata.in" }];
+
+      if (id === "websites") {
+        const { list, html } = buildGalleryHtml(gallery, siteFilter);
+        stage.innerHTML = html;
+        wireGalleryEvents(stage, list, (nextFilter) => renderDemoStage(skill, nextFilter));
         return;
       }
 
+      const { list, html } = buildGalleryHtml(gallery, "all");
+
+      let interactiveSide = "";
       if (id === "web-ai-bot") {
-        const qaMap = {
-          pricing: { q: "Do you have bridal or ceramic packages?", a: "Yes! We have 3 options starting with a basic wash up to 9H ceramic & PPF. Want me to send the full rate card on WhatsApp?" },
-          book: { q: "Can I book a slot for tomorrow 4 PM?", a: "Sure — tomorrow 4:00 PM is open. Tap below and your booking note goes straight to the owner on WhatsApp." },
-          location: { q: "Where is your studio located?", a: "Near Rajgurav Colony, Talegaon Dabhade — open 9:30 AM to 8:30 PM. Free pickup & drop available!" }
-        };
-        stage.innerHTML = `
-          <div class="demo-bot-shell">
-            <div class="demo-bot-prompts">
-              <span class="mono-label" style="margin-bottom:4px;">tap a visitor question</span>
-              <button type="button" class="quick-chip" data-bot-q="pricing">💬 Packages &amp; rates?</button>
-              <button type="button" class="quick-chip" data-bot-q="book">📅 Book a slot tomorrow</button>
-              <button type="button" class="quick-chip" data-bot-q="location">📍 Timing &amp; location?</button>
-            </div>
-            <div class="demo-chat-window">
+        interactiveSide = `
+          <div class="demo-bot-prompts" style="height:100%;">
+            <span class="mono-label">live 9inealpha style bot test</span>
+            <button type="button" class="quick-chip" data-bot-q="pricing">💬 Ceramic / PPF prices?</button>
+            <button type="button" class="quick-chip" data-bot-q="book">📅 Book a studio slot</button>
+            <button type="button" class="quick-chip" data-bot-q="location">📍 Studio location?</button>
+            <div class="demo-chat-window" style="margin-top:4px;">
               <div class="demo-chat-head">
                 <span>● Site AI Assistant</span>
-                <span>24×7 active</span>
+                <span>24×7</span>
               </div>
-              <div class="demo-chat-log" id="demo-chat-log">
-                <div class="chat-msg bot">Hey! Ask me anything about services, timings, or bookings.</div>
+              <div class="demo-chat-log" id="demo-chat-log" style="min-height:110px;">
+                <div class="chat-msg bot">Tap a visitor question above to test instant AI reply + WhatsApp handoff.</div>
               </div>
             </div>
           </div>`;
+      } else if (id === "ai-automations") {
+        interactiveSide = `
+          <div class="demo-flow-board">
+            <div class="demo-bar" style="margin-bottom:8px;">
+              <span class="mono-meta">n8n workflow simulation</span>
+              <button type="button" class="btn btn-ink" id="run-flow-btn" style="padding:6px 12px;font-size:0.75rem;">▶ run demo</button>
+            </div>
+            <div class="flow-nodes" style="grid-template-columns:1fr;gap:6px;">
+              <div class="flow-node" data-step="0"><strong>1. Website / WA Lead</strong><span>captured cleanly</span></div>
+              <div class="flow-node" data-step="1"><strong>2. AI Filter</strong><span>extracts service &amp; lang</span></div>
+              <div class="flow-node" data-step="2"><strong>3. Google Sheet Log</strong><span>row saved automatically</span></div>
+              <div class="flow-node" data-step="3"><strong>4. Instant Alert</strong><span>pings your WhatsApp</span></div>
+            </div>
+          </div>`;
+      } else if (id === "creative-packaging") {
+        interactiveSide = `
+          <div class="demo-bot-prompts">
+            <span class="mono-label">preview box finish</span>
+            <div class="pack-stage" style="min-height:150px;padding:14px;">
+              <div class="pack-box-mock" id="pack-box-mock" style="background:#3D5A4C;color:#FBF7EE;width:110px;height:122px;">
+                <span class="pixel-micro" style="border-color:currentColor;color:currentColor;">SLEEVE</span>
+                <strong style="font-size:0.84rem;line-height:1.2;">CRAFT<br>EDITION</strong>
+              </div>
+              <div class="pack-tag-mock" style="width:72px;height:105px;">
+                <span style="width:7px;height:7px;border-radius:50%;border:1px solid var(--ink);"></span>
+                <span style="font-family:var(--font-mono);font-size:0.58rem;text-align:center;">QR TAG</span>
+                <span class="pack-seal" id="pack-seal-mock" style="background:#E05A47;"></span>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="quick-chip" data-pack="sage">🌿 Sage</button>
+              <button type="button" class="quick-chip" data-pack="gold">✨ Gold</button>
+              <button type="button" class="quick-chip" data-pack="coral">🎨 Pop</button>
+            </div>
+          </div>`;
+      } else {
+        interactiveSide = `
+          <div class="gbp-card">
+            <div class="demo-bar" style="margin-bottom:4px;">
+              <span class="mono-meta">maps &amp; local ranking</span>
+              <div class="filter-bar">
+                <button type="button" class="filter-btn" data-gbp="before">before</button>
+                <button type="button" class="filter-btn active" data-gbp="after">after ✓</button>
+              </div>
+            </div>
+            <div id="gbp-card-preview"></div>
+          </div>`;
+      }
+
+      stage.innerHTML = `<div class="demo-split-visual"><div>${html}</div><div>${interactiveSide}</div></div>`;
+      wireGalleryEvents(stage, list, null);
+
+      if (id === "web-ai-bot") {
+        const qaMap = {
+          pricing: { q: "Ceramic & PPF pricing?", a: "9H Ceramic starts from ₹14,999 with 3-year gloss care. Want the full rate card sent straight to WhatsApp?" },
+          book: { q: "Can I book tomorrow 4 PM?", a: "Tomorrow 4:00 PM is free — tap confirm and your pickup request lands directly on Nilesh's WhatsApp." },
+          location: { q: "Where is the studio?", a: "Near Rajgurav Colony, Talegaon Dabhade — free pickup & drop up to Chinchwad!" }
+        };
         stage.querySelectorAll("[data-bot-q]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const item = qaMap[btn.getAttribute("data-bot-q")];
@@ -637,29 +828,10 @@
               const tEl = $("bot-typing");
               if (tEl) tEl.textContent = item.a;
               log.scrollTop = log.scrollHeight;
-            }, 260);
+            }, 220);
           });
         });
-        return;
-      }
-
-      if (id === "ai-automations") {
-        stage.innerHTML = `
-          <div class="demo-flow-board">
-            <div class="demo-bar" style="margin-bottom:0;">
-              <span class="mono-meta">n8n workflow simulation</span>
-              <button type="button" class="btn btn-ink" id="run-flow-btn" style="padding:6px 14px;font-size:0.78rem;">▶ run demo</button>
-            </div>
-            <div class="flow-nodes">
-              <div class="flow-node" data-step="0"><strong>1. Form / WA</strong><span>new lead arrives</span></div>
-              <div class="flow-arrow">-&gt;</div>
-              <div class="flow-node" data-step="1"><strong>2. AI Filter</strong><span>reads intent &amp; lang</span></div>
-              <div class="flow-arrow">-&gt;</div>
-              <div class="flow-node" data-step="2"><strong>3. Google Sheet</strong><span>logs row auto</span></div>
-              <div class="flow-arrow">-&gt;</div>
-              <div class="flow-node" data-step="3"><strong>4. Instant Alert</strong><span>pings your phone</span></div>
-            </div>
-          </div>`;
+      } else if (id === "ai-automations") {
         let flowTimers = [];
         $("run-flow-btn").addEventListener("click", () => {
           flowTimers.forEach(clearTimeout);
@@ -667,39 +839,15 @@
           const nodes = stage.querySelectorAll(".flow-node");
           nodes.forEach((n) => n.classList.remove("is-active"));
           nodes.forEach((node, i) => {
-            flowTimers.push(setTimeout(() => node.classList.add("is-active"), i * 320));
+            flowTimers.push(setTimeout(() => node.classList.add("is-active"), i * 300));
           });
         });
-        return;
-      }
-
-      if (id === "creative-packaging") {
+      } else if (id === "creative-packaging") {
         const themes = {
-          sage: { name: "Sage Kraft", boxBg: "#3D5A4C", boxFg: "#FBF7EE", sealBg: "#E05A47" },
-          gold: { name: "Obsidian Gold", boxBg: "#181920", boxFg: "#F4D06F", sealBg: "#E09F24" },
-          coral: { name: "Terracotta Pop", boxBg: "#E05A47", boxFg: "#FFFDF9", sealBg: "#2E5CE6" }
+          sage: { boxBg: "#3D5A4C", boxFg: "#FBF7EE", sealBg: "#E05A47" },
+          gold: { boxBg: "#181920", boxFg: "#F4D06F", sealBg: "#E09F24" },
+          coral: { boxBg: "#E05A47", boxFg: "#FFFDF9", sealBg: "#2E5CE6" }
         };
-        stage.innerHTML = `
-          <div class="demo-pack-wrap">
-            <div class="pack-stage">
-              <div class="pack-box-mock" id="pack-box-mock" style="background:${themes.sage.boxBg};color:${themes.sage.boxFg};">
-                <span class="pixel-micro" style="border-color:currentColor;color:currentColor;">BOX SLEEVE</span>
-                <strong style="font-size:0.9rem;line-height:1.2;">CRAFT<br>EDITION</strong>
-                <span style="font-family:var(--font-mono);font-size:0.62rem;">100% custom</span>
-              </div>
-              <div class="pack-tag-mock">
-                <span style="width:8px;height:8px;border-radius:50%;border:1px solid var(--ink);"></span>
-                <span style="font-family:var(--font-mono);font-size:0.62rem;text-align:center;">QR + TAG</span>
-                <span class="pack-seal" id="pack-seal-mock" style="background:${themes.sage.sealBg};"></span>
-              </div>
-            </div>
-            <div class="demo-bot-prompts">
-              <span class="mono-label" style="margin-bottom:4px;">switch finish &amp; palette</span>
-              <button type="button" class="quick-chip" data-pack="sage">🌿 Sage Kraft</button>
-              <button type="button" class="quick-chip" data-pack="gold">✨ Obsidian Gold</button>
-              <button type="button" class="quick-chip" data-pack="coral">🎨 Terracotta Pop</button>
-            </div>
-          </div>`;
         stage.querySelectorAll("[data-pack]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const t = themes[btn.getAttribute("data-pack")];
@@ -708,65 +856,21 @@
             $("pack-seal-mock").style.background = t.sealBg;
           });
         });
-        return;
-      }
-
-      // 05: gbp-seo
-      stage.innerHTML = `
-        <div class="demo-bar">
-          <span class="mono-meta">google maps &amp; local search</span>
-          <div class="filter-bar">
-            <button type="button" class="filter-btn" data-gbp="before">before</button>
-            <button type="button" class="filter-btn active" data-gbp="after">after setup ✓</button>
-          </div>
-        </div>
-        <div class="gbp-card" id="gbp-card-preview"></div>`;
-
-      const renderGbp = (mode) => {
-        const card = $("gbp-card-preview");
-        if (mode === "before") {
-          card.innerHTML = `
-            <div class="gbp-head">
-              <div>
-                <strong style="font-size:1rem;">Unclaimed Shop Listing</strong>
-                <div class="mono-meta" style="margin-top:3px;">No website · Missing categories · No photos</div>
-              </div>
-              <span class="pixel-tag">page 3</span>
-            </div>
-            <div class="gbp-bars">
-              <div class="gbp-stat"><strong>Low</strong><span>Map Views</span></div>
-              <div class="gbp-stat"><strong>0</strong><span>Website Clicks</span></div>
-              <div class="gbp-stat"><strong>Missed</strong><span>Direct Calls</span></div>
-            </div>`;
-        } else {
-          card.innerHTML = `
-            <div class="gbp-head">
-              <div>
-                <strong style="font-size:1.05rem;">Your Business Studio · Pune</strong>
-                <div class="gbp-stars">★★★★★ 4.9 <span class="mono-meta">(120+ reviews) · Open now</span></div>
-              </div>
-              <span class="pixel-tag pixel-tag-emerald">#1 map pack</span>
-            </div>
-            <div class="gbp-pills">
-              <span class="pixel-tag pixel-tag-cobalt">website ↗</span>
-              <span class="pixel-tag pixel-tag-emerald">call now</span>
-              <span class="pixel-tag">directions 📍</span>
-            </div>
-            <div class="gbp-bars">
-              <div class="gbp-stat"><strong>+3x</strong><span>Map Discovery</span></div>
-              <div class="gbp-stat"><strong>Verified</strong><span>Categories &amp; Photos</span></div>
-              <div class="gbp-stat"><strong>Direct</strong><span>Calls &amp; WhatsApp</span></div>
-            </div>`;
-        }
-      };
-
-      renderGbp("after");
-      stage.querySelectorAll("[data-gbp]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          renderGbp(btn.getAttribute("data-gbp"));
-          stage.querySelectorAll("[data-gbp]").forEach((x) => x.classList.toggle("active", x === btn));
+      } else if (id === "gbp-seo") {
+        const renderGbp = (mode) => {
+          const box = $("gbp-card-preview");
+          box.innerHTML = mode === "before"
+            ? `<div style="padding-top:8px;"><strong>Unclaimed Listing</strong><p class="mono-meta" style="margin-top:4px;">Page 3 on Maps · 0 website clicks · Missing service photos</p></div>`
+            : `<div style="padding-top:8px;"><strong>Top 3 Map Pack · 4.9★</strong><p class="mono-meta" style="margin-top:4px;">Verified services · Direct website + Call + Directions buttons</p></div>`;
+        };
+        renderGbp("after");
+        stage.querySelectorAll("[data-gbp]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            renderGbp(btn.getAttribute("data-gbp"));
+            stage.querySelectorAll("[data-gbp]").forEach((x) => x.classList.toggle("active", x === btn));
+          });
         });
-      });
+      }
     };
 
     const renderDemoStudio = () => {
@@ -1038,6 +1142,7 @@
           <footer class="review-author">
             <span class="review-name">${escapeHtml(r.name)}</span>
             <span class="mono-meta">${escapeHtml(r.role)}</span>
+            ${r.phone ? `<a href="${escapeHtml(r.phoneHref || `tel:${r.phone.replace(/\s+/g, "")}`)}" class="review-phone-link" aria-label="Call ${escapeHtml(r.name)}">📞 ${escapeHtml(r.phone)}</a>` : ""}
           </footer>
         </div>
       </blockquote>`

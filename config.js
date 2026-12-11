@@ -116,10 +116,10 @@ window.SITE_CONFIG = {
   whatIDo: {
     enabled: true,
     title: "what i do",
-    subtitle: "five things i build — click any row to see a visual demo.",
+    subtitle: "websites, bots & automations — pick one to see real examples.",
     triggerBtn: "explore my 5 skills",
     modalTitle: "what i do",
-    modalSubtitle: "pick any skill to test a quick visual demo — minimal text, straight to the point.",
+    modalSubtitle: "real screenshots & live visuals from websites, bots, and systems i built.",
     items: [
       {
         id: "websites",
@@ -127,12 +127,21 @@ window.SITE_CONFIG = {
         visible: true,
         accent: "cobalt",
         colorHex: "#2E5CE6",
+        tag: "sites & portfolios",
         title: "websites",
-        short: "fast sites for portfolios, shops & clinics",
-        summary: "clean, fast websites built from scratch — portfolios, local businesses, and clinics that load quickly on any phone.",
+        short: "fast sites for businesses, academies & studios",
+        summary: "clean, fast websites built from scratch — studios, academies, clinics, and personal brands built to load fast on any phone.",
         image: "assets/services/websites.webp",
         imageAlt: "Vibrant pixel browser window illustration",
-        enquiryTypeId: "website"
+        enquiryTypeId: "website",
+        gallery: [
+          { src: "assets/clients/9inealpha/desktop-hero.webp", title: "Hero & instant actions — 9INE ALPHA", site: "9inealpha.com", url: "https://9inealpha.com", tag: "desktop" },
+          { src: "assets/clients/9inealpha/desktop-explorer.webp", title: "14-point interactive vehicle care explorer", site: "9inealpha.com", url: "https://9inealpha.com", tag: "interactive" },
+          { src: "assets/clients/kinza/desktop-hero.webp", title: "Academy hero & EN / हिं / मरा switch", site: "kinzamartialarts.in", url: "https://kinzamartialarts.in", tag: "desktop" },
+          { src: "assets/clients/kinza/desktop-programs.webp", title: "5 martial arts program switcher", site: "kinzamartialarts.in", url: "https://kinzamartialarts.in", tag: "programs" },
+          { src: "assets/showcase/yash-pop-desktop.webp", title: "Pop theme & pixel grid portfolio", site: "yashnahata.in", url: "https://yashnahata.in", tag: "portfolio" },
+          { src: "assets/showcase/yash-dusk-desktop.webp", title: "Dusk dark theme & vinyl side deck", site: "yashnahata.in", url: "https://yashnahata.in", tag: "dark theme" }
+        ]
       },
       {
         id: "web-ai-bot",
@@ -140,12 +149,18 @@ window.SITE_CONFIG = {
         visible: true,
         accent: "emerald",
         colorHex: "#2B8A63",
+        tag: "24×7 site chat",
         title: "website ai bots",
         short: "custom chat assistants right on your site",
-        summary: "smart chat assistants right inside your website that answer common customer questions and pass leads straight to you.",
+        summary: "smart chat assistants embedded right inside your website that answer prices, timings & insurance questions and send leads to WhatsApp.",
         image: "assets/services/web-ai-bot.webp",
         imageAlt: "Vibrant pixel chat bot emerging from browser",
-        enquiryTypeId: "web_ai_bot"
+        enquiryTypeId: "web_ai_bot",
+        gallery: [
+          { src: "assets/clients/9inealpha/desktop-ai-bot.webp", title: "Ask Alpha AI — live concierge widget on 9INE ALPHA", site: "9inealpha.com", url: "https://9inealpha.com", tag: "live ai bot" },
+          { src: "assets/clients/9inealpha/mobile-view.webp", title: "Mobile sticky Ask Alpha AI trigger", site: "9inealpha.com", url: "https://9inealpha.com", tag: "mobile view" },
+          { src: "assets/services/web-ai-bot.webp", title: "Custom prompt chips & lead handoff", site: "yashnahata.in", url: "https://yashnahata.in", tag: "concept" }
+        ]
       },
       {
         id: "ai-automations",
@@ -153,12 +168,18 @@ window.SITE_CONFIG = {
         visible: true,
         accent: "violet",
         colorHex: "#7A5AF8",
+        tag: "n8n workflows",
         title: "ai automations",
         short: "n8n & custom workflows that save hours",
-        summary: "workflows using n8n & custom scripts that connect forms, whatsapp, sheets, and email so boring repetitive tasks run on their own.",
+        summary: "workflows using n8n & custom scripts that connect forms, whatsapp, sheets, and enquiries so repetitive follow-ups run automatically.",
         image: "assets/services/ai-automations.webp",
         imageAlt: "Connected pixel workflow nodes illustration",
-        enquiryTypeId: "ai_automation"
+        enquiryTypeId: "ai_automation",
+        gallery: [
+          { src: "assets/clients/kinza/desktop-trial.webp", title: "Instant WhatsApp admission & trial routing", site: "kinzamartialarts.in", url: "https://kinzamartialarts.in", tag: "lead flow" },
+          { src: "assets/showcase/yash-pop-desktop.webp", title: "3-language structured WhatsApp enquiry builder", site: "yashnahata.in", url: "https://yashnahata.in", tag: "automation" },
+          { src: "assets/services/ai-automations.webp", title: "n8n form -> AI filter -> Sheet -> phone alert", site: "yashnahata.in", url: "https://yashnahata.in", tag: "workflow" }
+        ]
       },
       {
         id: "creative-packaging",
@@ -166,12 +187,19 @@ window.SITE_CONFIG = {
         visible: true,
         accent: "coral",
         colorHex: "#E05A47",
+        tag: "brands & boxes",
         title: "creative & packaging design",
         short: "box layouts, tags, seals & brand visuals",
-        summary: "box layouts, labels, cards, and brand visuals designed to look sharp both in hand and online.",
+        summary: "box layouts, labels, visual identity systems, and custom web aesthetics designed to feel distinct in hand and on screen.",
         image: "assets/services/creative-packaging.webp",
         imageAlt: "Colorful isometric craft box and wax seal illustration",
-        enquiryTypeId: "packaging_design"
+        enquiryTypeId: "packaging_design",
+        gallery: [
+          { src: "assets/services/creative-packaging.webp", title: "Box sleeves, seals & custom print layouts", site: "yashnahata.in", url: "https://yashnahata.in", tag: "packaging" },
+          { src: "assets/clients/kinza/desktop-hero.webp", title: "High-impact red & black dojo brand aesthetic", site: "kinzamartialarts.in", url: "https://kinzamartialarts.in", tag: "brand UI" },
+          { src: "assets/showcase/yash-dusk-desktop.webp", title: "Multi-theme editorial & pixel art direction", site: "yashnahata.in", url: "https://yashnahata.in", tag: "art direction" },
+          { src: "assets/clients/9inealpha/desktop-hero.webp", title: "Gold-on-obsidian luxury studio visual identity", site: "9inealpha.com", url: "https://9inealpha.com", tag: "brand system" }
+        ]
       },
       {
         id: "gbp-seo",
@@ -179,12 +207,18 @@ window.SITE_CONFIG = {
         visible: true,
         accent: "marigold",
         colorHex: "#E09F24",
+        tag: "maps & ranking",
         title: "google business & seo",
         short: "maps setup & local search visibility",
-        summary: "setting up and tuning your google business profile and local seo so people searching nearby actually find your place.",
+        summary: "setting up google business profiles, service schemas, and fast mobile landing pages so nearby customers actually find and call you.",
         image: "assets/services/gbp-seo.webp",
         imageAlt: "Map pin on pixel grid with rising SEO bars",
-        enquiryTypeId: "gbp_seo"
+        enquiryTypeId: "gbp_seo",
+        gallery: [
+          { src: "assets/clients/9inealpha/desktop-showcase.webp", title: "Structured rate card & Talegaon local SEO", site: "9inealpha.com", url: "https://9inealpha.com", tag: "local seo" },
+          { src: "assets/clients/kinza/desktop-programs.webp", title: "Keyword-rich local class pages & Google review link", site: "kinzamartialarts.in", url: "https://kinzamartialarts.in", tag: "maps & seo" },
+          { src: "assets/services/gbp-seo.webp", title: "Verified categories, directions & direct call funnel", site: "yashnahata.in", url: "https://yashnahata.in", tag: "gbp setup" }
+        ]
       }
     ]
   },
@@ -268,9 +302,12 @@ window.SITE_CONFIG = {
           "before & after gallery + car insurance renewal"
         ],
         images: [
-          { src: "assets/clients/9inealpha/desktop-hero.webp", caption: "desktop — hero & quick actions", type: "desktop" },
-          { src: "assets/clients/9inealpha/desktop-showcase.webp", caption: "desktop — detailing services & rate card", type: "desktop" },
-          { src: "assets/clients/9inealpha/mobile-view.webp", caption: "mobile — quick call & whatsapp bar", type: "mobile" }
+          { src: "assets/clients/9inealpha/desktop-hero.webp", caption: "desktop — hero & quick whatsapp actions", type: "desktop" },
+          { src: "assets/clients/9inealpha/desktop-explorer.webp", caption: "desktop — 14-point interactive vehicle care explorer", type: "desktop" },
+          { src: "assets/clients/9inealpha/desktop-showcase.webp", caption: "desktop — official detailing rate card", type: "desktop" },
+          { src: "assets/clients/9inealpha/desktop-ai-bot.webp", caption: "desktop — live Ask Alpha AI concierge", type: "desktop" },
+          { src: "assets/clients/9inealpha/desktop-gallery.webp", caption: "desktop — before & after car & bike restorations", type: "desktop" },
+          { src: "assets/clients/9inealpha/mobile-view.webp", caption: "mobile — sticky call, whatsapp & Ask Alpha AI", type: "mobile" }
         ]
       },
       {
@@ -278,22 +315,25 @@ window.SITE_CONFIG = {
         visible: true,
         badge: "client work",
         name: "Kinza Martial Arts",
-        tagline: "karate, kickboxing, boxing, taekwondo & mma academy",
-        location: "talegaon dabhade, pune",
+        tagline: "karate, kickboxing, boxing, mma & self-defence",
+        location: "pimpri-chinchwad, pune",
         year: "2026",
         url: "https://kinzamartialarts.in",
         urlLabel: "kinzamartialarts.in",
-        summary: "designed a dual-theme academy site with two live switchable looks (Combat & Academy), an interactive trial-class matcher, and instant whatsapp trial bookings.",
+        summary: "built a fast, high-impact academy website for Sensei Mohin Bagwan featuring 3-language support (EN, हिन्दी, मराठी), program switchers, online admission, and 1-tap trial bookings.",
         features: [
-          "2 live switchable themes (Combat & Academy)",
-          "interactive trial-class questionnaire",
-          "Karate, Kickboxing, Boxing, Taekwondo & MMA programs",
-          "direct WhatsApp trial booking"
+          "instant EN / हिन्दी / मराठी language toggle",
+          "interactive 5-art training program tabs",
+          "head coach profile, class batches & fee structure",
+          "2-day FREE trial CTA, online admission & WhatsApp bar"
         ],
         images: [
-          { src: "assets/clients/kinza/desktop-combat.webp", caption: "desktop — combat dark theme", type: "desktop" },
-          { src: "assets/clients/kinza/desktop-academy.webp", caption: "desktop — bright academy family theme", type: "desktop" },
-          { src: "assets/clients/kinza/mobile.webp", caption: "mobile — academy view & free trial CTA", type: "mobile" }
+          { src: "assets/clients/kinza/desktop-hero.webp", caption: "desktop — bold dojo hero & language switcher", type: "desktop" },
+          { src: "assets/clients/kinza/desktop-programs.webp", caption: "desktop — karate, kickboxing, boxing & mma tabs", type: "desktop" },
+          { src: "assets/clients/kinza/desktop-showcase.webp", caption: "desktop — Sensei Mohin Bagwan & class batches", type: "desktop" },
+          { src: "assets/clients/kinza/desktop-trial.webp", caption: "desktop — contact, admission & Google review card", type: "desktop" },
+          { src: "assets/clients/kinza/mobile-hero.webp", caption: "mobile — sticky call, free trial & whatsapp bar", type: "mobile" },
+          { src: "assets/clients/kinza/mobile-programs.webp", caption: "mobile — training disciplines carousel", type: "mobile" }
         ]
       },
       // {
@@ -329,6 +369,8 @@ window.SITE_CONFIG = {
       {
         name: "Nilesh Sawadkar",
         role: "Owner, 9INE ALPHA Detailing Studio — Talegaon",
+        phone: "+91 97621 05775",
+        phoneHref: "tel:+919762105775",
         avatar: "assets/clients/9inealpha/owner-nilesh.webp",
         quote: "Yash ne hamare detailing studio ke liye 9inealpha.com banaya aur sach bolu toh expected se kaafi better nikla. Ab customers ko direct rate card aur services dikh jaati hain aur WhatsApp pe seedha inquiry aati hai. Phone pe bhi site ekdum smooth chalti hai — aur jab bhi kuch update karwana ho, ek message pe kaam ho jata hai."
       }
