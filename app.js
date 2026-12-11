@@ -160,7 +160,7 @@
     }
   }
 
-  /* ---------- 1. Longer, Slower Opening Animation (~2.0s) + Colorful Roaming Waves ---------- */
+  /* ---------- 1. Aesthetic Border-Wave Opening Reveal (~3.2s) ---------- */
   function runOpeningAnimation() {
     const curtain = $("intro-curtain");
     const waveCanvas = $("intro-wave-canvas");
@@ -173,7 +173,7 @@
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const enabled = !(cfg.identity && cfg.identity.showOpeningAnimation === false);
-    const seen = sessionStorage.getItem("yash_intro_seen_v6") === "1";
+    const seen = sessionStorage.getItem("yash_intro_seen_v7") === "1";
 
     let rafId = null;
     let resizeHandler = null;
@@ -192,8 +192,8 @@
     const finish = () => {
       document.body.classList.add("is-ready");
       if (curtain) curtain.classList.add("is-done");
-      sessionStorage.setItem("yash_intro_seen_v6", "1");
-      setTimeout(stopWaves, 620);
+      sessionStorage.setItem("yash_intro_seen_v7", "1");
+      setTimeout(stopWaves, 760);
     };
 
     if (!curtain || !typedEl || !enabled || reduced || seen) {
@@ -206,71 +206,101 @@
       const ctx = waveCanvas.getContext("2d");
       let vw = window.innerWidth;
       let vh = window.innerHeight;
+      let hGrad = null;
+      let vGrad = null;
+
+      const buildGradients = () => {
+        hGrad = ctx.createLinearGradient(0, 0, vw, 0);
+        hGrad.addColorStop(0.0, "#E05A47");
+        hGrad.addColorStop(0.25, "#E09F24");
+        hGrad.addColorStop(0.5, "#2B8A63");
+        hGrad.addColorStop(0.75, "#2E5CE6");
+        hGrad.addColorStop(1.0, "#7A5AF8");
+
+        vGrad = ctx.createLinearGradient(0, 0, 0, vh);
+        vGrad.addColorStop(0.0, "#7A5AF8");
+        vGrad.addColorStop(0.3, "#2E5CE6");
+        vGrad.addColorStop(0.6, "#2B8A63");
+        vGrad.addColorStop(0.85, "#E09F24");
+        vGrad.addColorStop(1.0, "#E05A47");
+      };
+
       const resizeWaves = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         vw = window.innerWidth;
         vh = window.innerHeight;
-        waveCanvas.width = vw * dpr;
-        waveCanvas.height = vh * dpr;
+        const dpr = vw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+        waveCanvas.width = Math.floor(vw * dpr);
+        waveCanvas.height = Math.floor(vh * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildGradients();
       };
       resizeWaves();
       resizeHandler = resizeWaves;
-      window.addEventListener("resize", resizeHandler);
+      window.addEventListener("resize", resizeHandler, { passive: true });
 
-      const ribbons = [
-        { color: "#E05A47", yFrac: 0.22, amp: 46, freq: 0.0046, speed: 0.0029, width: 32, px: true },
-        { color: "#E09F24", yFrac: 0.38, amp: 58, freq: 0.0038, speed: -0.0023, width: 26, px: false },
-        { color: "#2B8A63", yFrac: 0.54, amp: 52, freq: 0.0052, speed: 0.0033, width: 30, px: true },
-        { color: "#2E5CE6", yFrac: 0.70, amp: 44, freq: 0.0041, speed: -0.0026, width: 28, px: false },
-        { color: "#7A5AF8", yFrac: 0.84, amp: 38, freq: 0.0058, speed: 0.0024, width: 24, px: true }
-      ];
-
+      const pxColors = ["#E05A47", "#E09F24", "#2B8A63", "#2E5CE6", "#7A5AF8"];
       const startTime = performance.now();
+
+      const drawEdgeWave = (horizontal, fixedPos, amp, freq, phase, step, strokeStyle) => {
+        const limit = horizontal ? vw : vh;
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i <= limit + step; i += step) {
+          const off = Math.sin(i * freq + phase) * amp + Math.cos(i * freq * 0.52 - phase * 0.7) * (amp * 0.35);
+          const x = horizontal ? i : fixedPos + off;
+          const y = horizontal ? fixedPos + off : i;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineCap = "round";
+        ctx.globalAlpha = 0.18;
+        ctx.lineWidth = 10;
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.72;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      };
+
       const renderWaves = (now) => {
-        const t = now - startTime;
+        const t = (now - startTime) * 0.0022;
         ctx.clearRect(0, 0, vw, vh);
 
-        ribbons.forEach((rb, idx) => {
-          const driftY = Math.sin(t * 0.0014 + idx * 1.4) * (vh * 0.08);
-          const baseY = vh * rb.yFrac + driftY;
+        const isMob = vw < 768;
+        const inset = isMob ? 13 : 17;
+        const ampA = isMob ? 4.5 : 6.5;
+        const ampB = isMob ? 3.2 : 4.5;
+        const step = isMob ? 18 : 14;
 
-          ctx.save();
-          ctx.beginPath();
-          for (let x = 0; x <= vw + 16; x += 14) {
-            const y =
-              baseY +
-              Math.sin(x * rb.freq + t * rb.speed + idx) * rb.amp +
-              Math.cos(x * rb.freq * 0.55 - t * rb.speed * 0.7) * (rb.amp * 0.42);
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
+        // Layer 1 & Layer 2 hugging only the 4 screen borders
+        drawEdgeWave(true, inset, ampA, 0.022, t, step, hGrad);
+        drawEdgeWave(true, inset + 3, ampB, 0.031, -t * 1.2 + 1.4, step, hGrad);
 
-          ctx.strokeStyle = rb.color;
-          ctx.globalAlpha = 0.22;
-          ctx.lineWidth = rb.width;
-          ctx.lineCap = "round";
-          ctx.stroke();
+        drawEdgeWave(true, vh - inset, ampA, 0.022, -t + 2.1, step, hGrad);
+        drawEdgeWave(true, vh - inset - 3, ampB, 0.031, t * 1.15 + 0.5, step, hGrad);
 
-          ctx.globalAlpha = 0.62;
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
+        drawEdgeWave(false, inset, ampA, 0.022, t * 0.95 + 0.8, step, vGrad);
+        drawEdgeWave(false, inset + 3, ampB, 0.03, -t * 1.1, step, vGrad);
 
-          if (rb.px) {
-            ctx.fillStyle = rb.color;
-            ctx.globalAlpha = 0.75;
-            const stepX = Math.max(48, Math.round(vw / 16));
-            const offset = ((t * 0.09 * (idx % 2 === 0 ? 1 : -1)) % stepX + stepX) % stepX;
-            for (let px = offset; px < vw; px += stepX) {
-              const py =
-                baseY +
-                Math.sin(px * rb.freq + t * rb.speed + idx) * rb.amp +
-                Math.cos(px * rb.freq * 0.55 - t * rb.speed * 0.7) * (rb.amp * 0.42);
-              ctx.fillRect(Math.round(px / 4) * 4, Math.round(py / 4) * 4 - 3, 6, 6);
-            }
-          }
-          ctx.restore();
-        });
+        drawEdgeWave(false, vw - inset, ampA, 0.022, -t + 3.0, step, vGrad);
+        drawEdgeWave(false, vw - inset - 3, ampB, 0.03, t * 1.1 + 1.7, step, vGrad);
+
+        // Travelling subtle 4px pixel sparkles riding the 4 borders
+        const dotCount = isMob ? 5 : 9;
+        for (let k = 0; k < dotCount; k++) {
+          ctx.fillStyle = pxColors[k % pxColors.length];
+          ctx.globalAlpha = 0.85;
+          const xTop = (((k / dotCount) * vw + t * 54) % vw);
+          const yTop = inset + Math.sin(xTop * 0.022 + t) * ampA;
+          ctx.fillRect(Math.round(xTop / 4) * 4, Math.round(yTop / 4) * 4 - 2, 4, 4);
+
+          const xBot = (((k / dotCount) * vw - t * 48 + vw * 10) % vw);
+          const yBot = (vh - inset) + Math.sin(xBot * 0.022 - t + 2.1) * ampA;
+          ctx.fillRect(Math.round(xBot / 4) * 4, Math.round(yBot / 4) * 4 - 2, 4, 4);
+        }
+        ctx.globalAlpha = 1;
 
         rafId = requestAnimationFrame(renderWaves);
       };
@@ -282,27 +312,39 @@
 
     const skip = () => {
       timers.forEach(clearTimeout);
-      typedEl.textContent = stem;
-      if (dotEl && hasDot) dotEl.textContent = ".";
+      typedEl.innerHTML = Array.from(stem).map((ch) => `<span class="intro-char">${escapeHtml(ch)}</span>`).join("");
+      if (dotEl && hasDot) {
+        dotEl.textContent = ".";
+        dotEl.classList.add("is-visible");
+      }
       if (prismBar) prismBar.classList.add("is-lit");
       finish();
     };
     curtain.addEventListener("click", skip, { once: true });
 
-    let elapsed = 240;
-    for (let i = 1; i <= stem.length; i++) {
-      const slice = stem.slice(0, i);
-      schedule(() => { typedEl.textContent = slice; }, elapsed);
-      elapsed += 170;
+    typedEl.textContent = "";
+    let elapsed = 380;
+    for (let i = 0; i < stem.length; i++) {
+      const ch = stem[i];
+      schedule(() => {
+        const span = document.createElement("span");
+        span.className = "intro-char";
+        span.textContent = ch;
+        typedEl.appendChild(span);
+      }, elapsed);
+      elapsed += 240;
     }
 
-    elapsed += 220;
+    elapsed += 120;
     if (hasDot && dotEl) {
-      schedule(() => { dotEl.textContent = "."; }, elapsed);
+      schedule(() => {
+        dotEl.textContent = ".";
+        dotEl.classList.add("is-visible");
+      }, elapsed);
     }
 
-    schedule(() => { if (prismBar) prismBar.classList.add("is-lit"); }, elapsed + 100);
-    schedule(finish, elapsed + 650);
+    schedule(() => { if (prismBar) prismBar.classList.add("is-lit"); }, elapsed + 220);
+    schedule(finish, elapsed + 1100);
   }
 
   /* ---------- 2. Scroll-Morphing Pixel Polygons & Dynamic Background Tints ---------- */
@@ -405,12 +447,14 @@
     };
 
     let ctx = null;
+    let lastDrawnY = -999;
     const drawPixels = () => {
       if (!ctx || !canvas) return;
       const w = window.innerWidth;
       const h = window.innerHeight;
       const isNarrow = w < 768;
       const scrollY = window.scrollY || 0;
+      lastDrawnY = scrollY;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
       const scrollRatio = Math.min(1, Math.max(0, scrollY / maxScroll));
 
@@ -441,7 +485,7 @@
     if (canvas && !reduced) {
       ctx = canvas.getContext("2d");
       const resize = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(window.innerWidth * dpr);
         canvas.height = Math.floor(window.innerHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -455,13 +499,16 @@
     const onScroll = () => {
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
-      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-      if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+      if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
 
       if (ctx && !ticking) {
         ticking = true;
         requestAnimationFrame(() => {
-          drawPixels();
+          const curY = window.scrollY || 0;
+          if (Math.abs(curY - lastDrawnY) >= 8) {
+            drawPixels();
+          }
           ticking = false;
         });
       }
