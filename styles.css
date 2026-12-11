@@ -324,7 +324,7 @@ main, .site-header, .site-footer { position: relative; z-index: 2; }
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.72s var(--ease), visibility 0.72s var(--ease);
+  transition: opacity 0.75s var(--ease), visibility 0.75s var(--ease);
 }
 
 .intro-wave-canvas {
@@ -346,17 +346,17 @@ main, .site-header, .site-footer { position: relative; z-index: 2; }
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;
-  gap: 2px;
+  gap: 1px;
   padding: 6px 14px;
 }
 
 .intro-char {
   display: inline-block;
-  animation: introCharIn 0.34s var(--ease) both;
+  animation: introCharIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes introCharIn {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -366,28 +366,30 @@ main, .site-header, .site-footer { position: relative; z-index: 2; }
   opacity: 0;
 }
 .intro-dot.is-visible {
-  animation: introDotPop 0.42s var(--ease) both;
-}
-
-@keyframes introDotPop {
-  0% { opacity: 0; transform: translateY(6px) scale(0.7); }
-  65% { opacity: 1; transform: translateY(-2px) scale(1.12); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  animation: introCharIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .pixel-cursor {
   display: inline-block;
-  width: 10px;
-  height: 20px;
-  margin-left: 2px;
-  background: var(--emerald);
-  animation: pixelBlink 0.65s steps(2, start) infinite;
-  transform: translateY(2px);
+  width: 2px;
+  height: 0.9em;
+  margin-left: 5px;
+  background: var(--ink-3);
+  border-radius: 1px;
+  opacity: 0.75;
+  transform: translateY(0.08em);
+  animation: cursorBreath 1.1s ease-in-out infinite;
+  transition: opacity 0.35s ease;
 }
 
-@keyframes pixelBlink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+.pixel-cursor.is-hidden {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes cursorBreath {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 0.22; }
 }
 
 .intro-prism-bar {

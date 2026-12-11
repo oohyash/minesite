@@ -160,12 +160,13 @@
     }
   }
 
-  /* ---------- 1. Aesthetic Border-Wave Opening Reveal (~3.2s) ---------- */
+  /* ---------- 1. Google-Assistant Style Border Waves + Silky Fluid "yash." Reveal ---------- */
   function runOpeningAnimation() {
     const curtain = $("intro-curtain");
     const waveCanvas = $("intro-wave-canvas");
     const typedEl = $("intro-typed");
     const dotEl = $("intro-dot");
+    const cursorEl = curtain ? curtain.querySelector(".pixel-cursor") : null;
     const prismBar = $("intro-prism-bar");
     const fullBrand = (cfg.identity && cfg.identity.brandMark) || "yash.";
     const hasDot = fullBrand.endsWith(".");
@@ -173,7 +174,7 @@
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const enabled = !(cfg.identity && cfg.identity.showOpeningAnimation === false);
-    const seen = sessionStorage.getItem("yash_intro_seen_v7") === "1";
+    const seen = sessionStorage.getItem("yash_intro_seen_v8") === "1";
 
     let rafId = null;
     let resizeHandler = null;
@@ -192,8 +193,8 @@
     const finish = () => {
       document.body.classList.add("is-ready");
       if (curtain) curtain.classList.add("is-done");
-      sessionStorage.setItem("yash_intro_seen_v7", "1");
-      setTimeout(stopWaves, 760);
+      sessionStorage.setItem("yash_intro_seen_v8", "1");
+      setTimeout(stopWaves, 800);
     };
 
     if (!curtain || !typedEl || !enabled || reduced || seen) {
@@ -206,24 +207,6 @@
       const ctx = waveCanvas.getContext("2d");
       let vw = window.innerWidth;
       let vh = window.innerHeight;
-      let hGrad = null;
-      let vGrad = null;
-
-      const buildGradients = () => {
-        hGrad = ctx.createLinearGradient(0, 0, vw, 0);
-        hGrad.addColorStop(0.0, "#E05A47");
-        hGrad.addColorStop(0.25, "#E09F24");
-        hGrad.addColorStop(0.5, "#2B8A63");
-        hGrad.addColorStop(0.75, "#2E5CE6");
-        hGrad.addColorStop(1.0, "#7A5AF8");
-
-        vGrad = ctx.createLinearGradient(0, 0, 0, vh);
-        vGrad.addColorStop(0.0, "#7A5AF8");
-        vGrad.addColorStop(0.3, "#2E5CE6");
-        vGrad.addColorStop(0.6, "#2B8A63");
-        vGrad.addColorStop(0.85, "#E09F24");
-        vGrad.addColorStop(1.0, "#E05A47");
-      };
 
       const resizeWaves = () => {
         vw = window.innerWidth;
@@ -232,75 +215,107 @@
         waveCanvas.width = Math.floor(vw * dpr);
         waveCanvas.height = Math.floor(vh * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        buildGradients();
       };
       resizeWaves();
       resizeHandler = resizeWaves;
       window.addEventListener("resize", resizeHandler, { passive: true });
 
-      const pxColors = ["#E05A47", "#E09F24", "#2B8A63", "#2E5CE6", "#7A5AF8"];
-      const startTime = performance.now();
+      const layers = [
+        { rgb: "224,90,71",  f1: 0.0062, f2: 0.0115, s1: 1.35, s2: 0.95, seed: 0.4,  baseRatio: 0.56, ampRatio: 0.34 },
+        { rgb: "46,92,230",  f1: 0.0054, f2: 0.0102, s1: -1.15, s2: 1.25, seed: 2.3, baseRatio: 0.50, ampRatio: 0.38 },
+        { rgb: "43,138,99",  f1: 0.0071, f2: 0.0091, s1: 1.05, s2: -1.40, seed: 4.1, baseRatio: 0.46, ampRatio: 0.36 },
+        { rgb: "244,180,0",  f1: 0.0049, f2: 0.0124, s1: -0.95, s2: -1.10, seed: 5.7, baseRatio: 0.42, ampRatio: 0.32 }
+      ];
 
-      const drawEdgeWave = (horizontal, fixedPos, amp, freq, phase, step, strokeStyle) => {
-        const limit = horizontal ? vw : vh;
-        ctx.save();
+      const drawFilledBorderSwell = (edge, reach, swellScale, t, layer, peakAlpha) => {
+        const isTopBottom = edge === "top" || edge === "bottom";
+        const span = isTopBottom ? vw : vh;
+        const step = vw < 768 ? 18 : 14;
+        const baseDepth = reach * layer.baseRatio * swellScale;
+        const amp = reach * layer.ampRatio * swellScale;
+        const rimAlpha = (peakAlpha * swellScale).toFixed(3);
+        const midAlpha = (peakAlpha * 0.36 * swellScale).toFixed(3);
+
+        let grad;
+        if (edge === "top") grad = ctx.createLinearGradient(0, 0, 0, reach);
+        else if (edge === "bottom") grad = ctx.createLinearGradient(0, vh, 0, vh - reach);
+        else if (edge === "left") grad = ctx.createLinearGradient(0, 0, reach, 0);
+        else grad = ctx.createLinearGradient(vw, 0, vw - reach, 0);
+
+        grad.addColorStop(0, `rgba(${layer.rgb},${rimAlpha})`);
+        grad.addColorStop(0.45, `rgba(${layer.rgb},${midAlpha})`);
+        grad.addColorStop(1, `rgba(${layer.rgb},0)`);
+
         ctx.beginPath();
-        for (let i = 0; i <= limit + step; i += step) {
-          const off = Math.sin(i * freq + phase) * amp + Math.cos(i * freq * 0.52 - phase * 0.7) * (amp * 0.35);
-          const x = horizontal ? i : fixedPos + off;
-          const y = horizontal ? fixedPos + off : i;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+        if (edge === "top") {
+          ctx.moveTo(0, 0);
+          for (let i = 0; i <= span + step; i += step) {
+            const x = Math.min(i, span);
+            const w = Math.sin(x * layer.f1 + t * layer.s1 + layer.seed) * 0.62 +
+                      Math.cos(x * layer.f2 + t * layer.s2 + layer.seed * 1.4) * 0.38;
+            const depth = Math.max(8, baseDepth + w * amp);
+            ctx.lineTo(x, depth);
+          }
+          ctx.lineTo(span, 0);
+        } else if (edge === "bottom") {
+          ctx.moveTo(0, vh);
+          for (let i = 0; i <= span + step; i += step) {
+            const x = Math.min(i, span);
+            const w = Math.sin(x * layer.f1 - t * layer.s1 + layer.seed + 1.2) * 0.62 +
+                      Math.cos(x * layer.f2 + t * layer.s2 + layer.seed * 0.9) * 0.38;
+            const depth = Math.max(8, baseDepth + w * amp);
+            ctx.lineTo(x, vh - depth);
+          }
+          ctx.lineTo(span, vh);
+        } else if (edge === "left") {
+          ctx.moveTo(0, 0);
+          for (let i = 0; i <= span + step; i += step) {
+            const y = Math.min(i, span);
+            const w = Math.sin(y * layer.f1 + t * layer.s2 + layer.seed + 2.5) * 0.62 +
+                      Math.cos(y * layer.f2 - t * layer.s1 + layer.seed) * 0.38;
+            const depth = Math.max(8, baseDepth + w * amp);
+            ctx.lineTo(depth, y);
+          }
+          ctx.lineTo(0, span);
+        } else {
+          ctx.moveTo(vw, 0);
+          for (let i = 0; i <= span + step; i += step) {
+            const y = Math.min(i, span);
+            const w = Math.sin(y * layer.f1 - t * layer.s2 + layer.seed + 3.8) * 0.62 +
+                      Math.cos(y * layer.f2 + t * layer.s1 + layer.seed * 1.1) * 0.38;
+            const depth = Math.max(8, baseDepth + w * amp);
+            ctx.lineTo(vw - depth, y);
+          }
+          ctx.lineTo(vw, span);
         }
-        ctx.strokeStyle = strokeStyle;
-        ctx.lineCap = "round";
-        ctx.globalAlpha = 0.18;
-        ctx.lineWidth = 10;
-        ctx.stroke();
 
-        ctx.globalAlpha = 0.72;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
       };
 
+      const startTime = performance.now();
       const renderWaves = (now) => {
-        const t = (now - startTime) * 0.0022;
+        const ms = now - startTime;
+        const t = ms * 0.0014;
+        // Smooth easeOut bloom from 0 to 1 over first 750ms
+        const rawP = Math.min(1, ms / 750);
+        const swellScale = 1 - Math.pow(1 - rawP, 3);
+
         ctx.clearRect(0, 0, vw, vh);
-
+        const isDusk = document.documentElement.getAttribute("data-theme") === "dusk";
         const isMob = vw < 768;
-        const inset = isMob ? 13 : 17;
-        const ampA = isMob ? 4.5 : 6.5;
-        const ampB = isMob ? 3.2 : 4.5;
-        const step = isMob ? 18 : 14;
+        const reachH = isMob ? 56 : 88;
+        const reachV = isMob ? 46 : 82;
+        const alphaBase = isDusk ? 0.34 : 0.25;
 
-        // Layer 1 & Layer 2 hugging only the 4 screen borders
-        drawEdgeWave(true, inset, ampA, 0.022, t, step, hGrad);
-        drawEdgeWave(true, inset + 3, ampB, 0.031, -t * 1.2 + 1.4, step, hGrad);
-
-        drawEdgeWave(true, vh - inset, ampA, 0.022, -t + 2.1, step, hGrad);
-        drawEdgeWave(true, vh - inset - 3, ampB, 0.031, t * 1.15 + 0.5, step, hGrad);
-
-        drawEdgeWave(false, inset, ampA, 0.022, t * 0.95 + 0.8, step, vGrad);
-        drawEdgeWave(false, inset + 3, ampB, 0.03, -t * 1.1, step, vGrad);
-
-        drawEdgeWave(false, vw - inset, ampA, 0.022, -t + 3.0, step, vGrad);
-        drawEdgeWave(false, vw - inset - 3, ampB, 0.03, t * 1.1 + 1.7, step, vGrad);
-
-        // Travelling subtle 4px pixel sparkles riding the 4 borders
-        const dotCount = isMob ? 5 : 9;
-        for (let k = 0; k < dotCount; k++) {
-          ctx.fillStyle = pxColors[k % pxColors.length];
-          ctx.globalAlpha = 0.85;
-          const xTop = (((k / dotCount) * vw + t * 54) % vw);
-          const yTop = inset + Math.sin(xTop * 0.022 + t) * ampA;
-          ctx.fillRect(Math.round(xTop / 4) * 4, Math.round(yTop / 4) * 4 - 2, 4, 4);
-
-          const xBot = (((k / dotCount) * vw - t * 48 + vw * 10) % vw);
-          const yBot = (vh - inset) + Math.sin(xBot * 0.022 - t + 2.1) * ampA;
-          ctx.fillRect(Math.round(xBot / 4) * 4, Math.round(yBot / 4) * 4 - 2, 4, 4);
-        }
-        ctx.globalAlpha = 1;
+        layers.forEach((layer, idx) => {
+          const edgeAlpha = alphaBase - idx * 0.02;
+          drawFilledBorderSwell("top", reachH, swellScale, t, layer, edgeAlpha);
+          drawFilledBorderSwell("bottom", reachH, swellScale, t, layer, edgeAlpha);
+          drawFilledBorderSwell("left", reachV, swellScale, t, layer, edgeAlpha * 0.9);
+          drawFilledBorderSwell("right", reachV, swellScale, t, layer, edgeAlpha * 0.9);
+        });
 
         rafId = requestAnimationFrame(renderWaves);
       };
@@ -317,13 +332,14 @@
         dotEl.textContent = ".";
         dotEl.classList.add("is-visible");
       }
+      if (cursorEl) cursorEl.classList.add("is-hidden");
       if (prismBar) prismBar.classList.add("is-lit");
       finish();
     };
     curtain.addEventListener("click", skip, { once: true });
 
     typedEl.textContent = "";
-    let elapsed = 380;
+    let elapsed = 320;
     for (let i = 0; i < stem.length; i++) {
       const ch = stem[i];
       schedule(() => {
@@ -332,10 +348,10 @@
         span.textContent = ch;
         typedEl.appendChild(span);
       }, elapsed);
-      elapsed += 240;
+      elapsed += 165;
     }
 
-    elapsed += 120;
+    elapsed += 190;
     if (hasDot && dotEl) {
       schedule(() => {
         dotEl.textContent = ".";
@@ -343,8 +359,11 @@
       }, elapsed);
     }
 
-    schedule(() => { if (prismBar) prismBar.classList.add("is-lit"); }, elapsed + 220);
-    schedule(finish, elapsed + 1100);
+    schedule(() => {
+      if (cursorEl) cursorEl.classList.add("is-hidden");
+      if (prismBar) prismBar.classList.add("is-lit");
+    }, elapsed + 210);
+    schedule(finish, elapsed + 1160);
   }
 
   /* ---------- 2. Scroll-Morphing Pixel Polygons & Dynamic Background Tints ---------- */
